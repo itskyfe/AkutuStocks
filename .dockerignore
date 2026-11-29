@@ -1,0 +1,8 @@
+.git
+.venv
+.env
+__pycache__
+*.pyc
+notebooks
+data/arsip_v2
+docs/model/arsip_v2
