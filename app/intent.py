@@ -3,14 +3,14 @@ import sys
 from pathlib import Path
 from app.schemas import INTENTS
 
-# preprocess.py (dari Farris) ada di folder utama dan harus bisa di-import,
+# preprocess.py ada di folder utama dan harus bisa di-import,
 # karena model .joblib memanggilnya saat memuat dan memprediksi.
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 THRESHOLD = float(os.getenv("INTENT_THRESHOLD", "0.4"))
-_MODEL = None  # diisi saat model Farris sudah ada
+_MODEL = None  # dimuat saat pertama kali dipakai
 
 
 def _load_model():

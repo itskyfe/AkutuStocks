@@ -1,0 +1,101 @@
+text,intent,split
+format berkas kasir pintar yang benar seperti apa please,prosedur_stok,uji
+bisa tolong format berkas kasir pintar yang benar seperti apa?,prosedur_stok,uji
+bisa tolong ada selisih baru di gudang b gak?,status_selisih,uji
+kak jumlah stok PROD-171010 sekarang?,cek_stok,uji
+Femme Footwear Boot Collection Plsuhfoot di gdg A masih ada gak ya,cek_stok,uji
+"halo, apa itu penyesuaian stok",prosedur_stok,uji
+min berapa omzet penjualan bulan ini nih,di_luar_konteks,uji
+"halo, jumlah stok PROD-157428 sekarang",cek_stok,uji
+tolong jumlah stok FKS-SOCEGKQYHGGXAPGD sekarang?,cek_stok,uji
+jumlah stok PROD-103738 sekarang,cek_stok,uji
+coba bagaimana cara meinndaklanjuti selisih dong,prosedur_stok,uji
+tolong berapa kurs dolar hari ini sekarang,di_luar_konteks,uji
+coba berapa banyak Femme Footwear Boot Collection yang ada di gdg A dong,cek_stok,uji
+"halo, format berkas kasir pintar yang benar seperti apa nih",prosedur_stok,uji
+coba harga bitcoin sekarang berapa nih,di_luar_konteks,uji
+"halo, tampilkan riwayat Junior Apparel Denim Classics Varied di Gudang B sekarang",riwayat_aktivitas,uji
+min berapa banyak Junior Apparel Outer Shells yang ada di gudang a,cek_stok,uji
+bagaimana cara menindaklanjuti selisih tolong,prosedur_stok,uji
+min siapa yang memindahkan Scholar Footwear Hardcourt Zephyr ke Gudang C nih,riwayat_aktivitas,uji
+"halo, ada selisih baru di Gudang B gak dong",status_selisih,uji
+siapa yang memindahkan Junior Apparel Printed Tees Varied ke Gudang B sekarang,riwayat_aktivitas,uji
+tolong siapa yang memnidahkan Mayor Men's Ankle Length Socks ke gdg B please,riwayat_aktivitas,uji
+"halo, harga bitcoin sekarang berapa nih",di_luar_konteks,uji
+berapa banyak Junior Apparel Crew Tees yang ada di Gudang C ya,cek_stok,uji
+min Femme Footwear Modern Legend Summit di gudang b masih ada gak nih,cek_stok,uji
+siapa presiedn indonesia sekarang nih,di_luar_konteks,uji
+"halo, barang apa saja yang stoknya tidak cocok dengan kasir pintar please",status_selisih,uji
+bagaimana alur menangani selisih barang nih,prosedur_stok,uji
+kak selisih mana yang masih sedang dicek ulang tolong,status_selisih,uji
+kak berapa kurs dolar hari ini,di_luar_konteks,uji
+kak barang apa saja yang stoknya tidak cocok dengan kasir pintar ya,status_selisih,uji
+barang apa saja yang stoknya tidak cocok dengan kasir pintar ya,status_selisih,uji
+barang apa saja yang stoknya tidak cocok dengan kasir pintar sekarang,status_selisih,uji
+kak siapa yang terakhir mengubah stok Junior Apparel Cozy Trousers Varied,riwayat_aktivitas,uji
+bisa tolong format berkas kasir pintar yang benar seperti apa please,prosedur_stok,uji
+bisa tolong bagaimana alur menangani selisih barang nih,prosedur_stok,uji
+tolong stok kategori Scholar Footwear Boot Collection tersisa berapa please,cek_stok,uji
+ada berapa selisih yang belum dicek,status_selisih,uji
+coba format berkas kasir pintar yang benar seperti apa,prosedur_stok,uji
+"permisi, selisih mana yang masih sedang dicek ulang sekarang",status_selisih,uji
+siapa presiden indonesia sekarang tloong,di_luar_konteks,uji
+min stok kategori Junior Apparel Miscellany tersisa berapa?,cek_stok,uji
+"halo, siapa presiden indonesia sekarang",di_luar_konteks,uji
+prored Men's Printed No Show Socks di Gudang B masih ada gak,cek_stok,uji
+berapa banyak Femme Footwear Flight Classic yang ada di gudang c,cek_stok,uji
+"halo, kapan PROD-184561 terakhir dicek",riwayat_aktivitas,uji
+min siapa yang terakhir mengubah stok HANS Men's Crew Length Socks #DGFMF please,riwayat_aktivitas,uji
+"halo, cara mengemas dan mengirim paket nih",di_luar_konteks,uji
+"halo, ada selisih baru di gudang b gak ya",status_selisih,uji
+coba kapan PROD-123534 terakhir dicek nih,riwayat_aktivitas,uji
+"halo, kenapa barang keluar tidak bisa melebihi stok sekarang",prosedur_stok,uji
+bagaimana alur menangani selisih barang sekarang,prosedur_stok,uji
+berapa omzet penjualan bulan ini tolong,di_luar_konteks,uji
+kak tampilkan riwayat Junior Apparel Crop Pants Zephyr di gdg B,riwayat_aktivitas,uji
+kak siapa yang terakhir mengubah stok Femme Footwear Trailblazer Varied nih,riwayat_aktivitas,uji
+tolong siapa yang terakhir mengubah stok killys Men's Solid No Show Socks #ZYSKX ya,riwayat_aktivitas,uji
+format berkas kasir pintar yang benar seperti apa tolong,prosedur_stok,uji
+ada berapa selisih yang belum dicek ya,status_selisih,uji
+coba berapa omzet penjualan bulan ini dong,di_luar_konteks,uji
+coba ada berapa selisih yang belum dicek nih,status_selisih,uji
+siapa yang memindahkan Femme Footwear Boot Collection Plushfoot ke gdg B sekarang,riwayat_aktivitas,uji
+"halo, selisih mana yang masih sedang dicek ulang",status_selisih,uji
+kak ada selisih baru di Gudang C gak,status_selisih,uji
+coba cuaca besok di jakarta sekarang,di_luar_konteks,uji
+"halo, kenapa barang keluar tidak bisa melebihi stok dong",prosedur_stok,uji
+tolong apa itu machine learning,di_luar_konteks,uji
+jumlah stok PROD-176326 sekarang ya,cek_stok,uji
+"halo, bagaimana cara menindaklanjuti selisih dong",prosedur_stok,uji
+tolong selisih mana yang masih sedang dicek ulang,status_selisih,uji
+apa itu peneysuaian stok,prosedur_stok,uji
+"halo, harga bitcoin sekarang berapa",di_luar_konteks,uji
+min siapa yang memindahkan Junior Apparel Cozy Trousers Zephyr ke gudang b dong,riwayat_aktivitas,uji
+coba siapa yang terakhir mengubah stok Scholar Footwear Trailblazer Zephyr dong,riwayat_aktivitas,uji
+coba ada selisih baru di gdg C gak?,status_selisih,uji
+"halo, berapa kurs dolar hari ini?",di_luar_konteks,uji
+coba barang apa saja yang stoknya tidak cocok dengan kasir pintar,status_selisih,uji
+bisa tolong ada berapa selisih yang belum dicek sekarang,status_selisih,uji
+jumlah stok PROD-143185 sekarang,cek_stok,uji
+"halo, format berkas kasir pintar yang benar seperti apa tolong",prosedur_stok,uji
+coba apa itu penyesuaian stok ya,prosedur_stok,uji
+siapa yang terakihr mengubah stok Femme Footwear Retro Legend Summit,riwayat_aktivitas,uji
+min siapa yang memindahkan Femme Footwear Trailblazer Equilibrium ke gudang b please,riwayat_aktivitas,uji
+bisa tolong cara mengemas dan mengirim paket dong,di_luar_konteks,uji
+tolong jumlah stok PROD-168535 sekarang nih,cek_stok,uji
+coba jumlah stok PROD-148304 sekarang dong,cek_stok,uji
+tolong stok kategori Scholar Footwear Hardcourt tersisa berapa sekarang,cek_stok,uji
+coba siapa yang terakhir mengubah stok Scholar Footwear Boot Collection Woodland ya,riwayat_aktivitas,uji
+tolong format berkas kasir pintar yang benar seperti apa tolong,prosedur_stok,uji
+bisa tolong siapa yang terakhir mengubah stok Junior Apparel Cozy Trousers Varied please,riwayat_aktivitas,uji
+"permisi, harga bitcoin sekarang berapa",di_luar_konteks,uji
+bisa tolong ada selisih baru di gudang c gak dong,status_selisih,uji
+"halo, cara mengemas dan mengirim paket",di_luar_konteks,uji
+min ada selisih baru di Gudang A gak,status_selisih,uji
+bisa tolong Texlon Men's Mid-calf Length Sokcs di gudang a masih ada gak?,cek_stok,uji
+min siapa yang memindahkan Femme Footwear Boot Collection Plushfoot ke gudang c sekarang,riwayat_aktivitas,uji
+kak format berkas kasir pintar yang benar seperti apa?,prosedur_stok,uji
+bisa tolong Femme Foowtear Trailblazer Zephyr di gudang c masih ada gak dong,cek_stok,uji
+min kapan PROD-169487 terakhir dicek sekarang,riwayat_aktivitas,uji
+coba tips diet sehat?,di_luar_konteks,uji
+"halo, tips diet sehat dong",di_luar_konteks,uji

@@ -2,7 +2,7 @@
     pip install -r requirements-dev.txt
     python scripts/evaluasi.py
 Hasil: docs/model/hasil_evaluasi_v3.md, daftar_salah.csv, confusion_matrix_uji.png, metrik_v3.json.
-Ambang dan model TIDAK dipilih dari data uji; ambang berasal dari validasi silang (docs/model/farris_v3)."""
+Ambang dan model TIDAK dipilih dari data uji; ambang berasal dari validasi silang (docs/model/pelatihan_v3)."""
 import json
 import os
 import sys
@@ -28,11 +28,11 @@ LABELS = ["cek_stok", "status_selisih", "riwayat_aktivitas", "prosedur_stok", "d
 TH = float(os.getenv("INTENT_THRESHOLD", "0.4"))
 OUT = ROOT / "docs" / "model"
 SETS = {
-    "uji_rini_100": "Uji 100 kalimat, 20 per intent (tim Data Science)",
-    "uji_holdout_ooc_15": "15 pertanyaan di luar konteks, tidak ada di data latih",
-    "uji_mandiri_40": "40 pertanyaan bergaya staf yang ditulis terpisah",
+    "uji_intent_100": "Uji 100 kalimat, 20 per intent",
+    "uji_di_luar_konteks_15": "15 pertanyaan di luar konteks, tidak ada di data latih",
+    "uji_pertanyaan_staf_40": "40 pertanyaan bergaya staf yang ditulis terpisah",
 }
-V2 = {"uji_rini_100": "92 dari 100", "uji_holdout_ooc_15": "13 dari 15", "uji_mandiri_40": "34 dari 40"}
+V2 = {"uji_intent_100": "92 dari 100", "uji_di_luar_konteks_15": "13 dari 15", "uji_pertanyaan_staf_40": "34 dari 40"}
 
 model = _load_model()
 train = pd.read_csv(ROOT / "data" / "dataset_latih_gabungan.csv", encoding="utf-8-sig")
@@ -73,7 +73,7 @@ for k, d in tests.items():
     preds[k] = (raw, fin, skor)
     benar = int((fin == d.intent.values).sum())
     r = {"set uji": k, "jumlah": len(d), "benar (ambang)": benar, "benar (tanpa ambang)": int((raw == d.intent.values).sum()),
-         "accuracy": round(benar / len(d), 3), "pembanding v2": V2[k]}
+         "accuracy": round(benar / len(d), 3), "versi sebelumnya (v2)": V2[k]}
     r["macro-F1"] = round(f1_score(d.intent, fin, average="macro"), 3) if d.intent.nunique() > 1 else "n/a (satu kelas)"
     rows.append(r)
     for t, y, p, pr, s in zip(d.text, d.intent, fin, raw, skor):
@@ -83,16 +83,16 @@ hasil = pd.DataFrame(rows)
 salah_df = pd.DataFrame(salah, columns=["set_uji", "text", "intent_sebenarnya", "prediksi", "prediksi_tanpa_ambang", "skor"])
 salah_df.to_csv(OUT / "daftar_salah.csv", index=False, encoding="utf-8")
 
-# 3. Rincian uji_rini_100 (lima kelas seimbang) dan gabungan dua set 5-kelas
-d100 = tests["uji_rini_100"]
-fin100 = preds["uji_rini_100"][1]
+# 3. Rincian uji_intent_100 (lima kelas seimbang) dan gabungan dua set 5-kelas
+d100 = tests["uji_intent_100"]
+fin100 = preds["uji_intent_100"][1]
 f1_kelas = pd.DataFrame({"kelas": LABELS, "F1": [round(x, 3) for x in f1_score(d100.intent, fin100, labels=LABELS, average=None)]})
-gab = pd.concat([tests["uji_rini_100"], tests["uji_mandiri_40"]], ignore_index=True)
-gab_fin = np.concatenate([preds["uji_rini_100"][1], preds["uji_mandiri_40"][1]])
+gab = pd.concat([tests["uji_intent_100"], tests["uji_pertanyaan_staf_40"]], ignore_index=True)
+gab_fin = np.concatenate([preds["uji_intent_100"][1], preds["uji_pertanyaan_staf_40"][1]])
 cm = confusion_matrix(gab.intent, gab_fin, labels=LABELS)
 gab_acc = float(accuracy_score(gab.intent, gab_fin))
 gab_f1 = float(f1_score(gab.intent, gab_fin, average="macro"))
-pasangan = (salah_df[salah_df.set_uji.isin(["uji_rini_100", "uji_mandiri_40"])]
+pasangan = (salah_df[salah_df.set_uji.isin(["uji_intent_100", "uji_pertanyaan_staf_40"])]
             .groupby(["intent_sebenarnya", "prediksi"]).size().sort_values(ascending=False).reset_index(name="jumlah"))
 
 fig, ax = plt.subplots(figsize=(6.5, 5.5))
@@ -103,7 +103,7 @@ for i in range(5):
     for j in range(5):
         ax.text(j, i, cm[i, j], ha="center", va="center", color="white" if cm[i, j] > cm.max() / 2 else "black")
 ax.set_xlabel("prediksi"); ax.set_ylabel("sebenarnya")
-ax.set_title(f"Confusion matrix: uji_rini_100 + uji_mandiri_40 (n={len(gab)}, ambang {TH})")
+ax.set_title(f"Confusion matrix: uji_intent_100 + uji_pertanyaan_staf_40 (n={len(gab)}, ambang {TH})")
 fig.tight_layout(); fig.savefig(OUT / "confusion_matrix_uji.png", dpi=150); plt.close(fig)
 
 # 4. Sensitivitas ambang pada set uji (informasi saja, TIDAK dipakai memilih ambang)
@@ -121,19 +121,19 @@ n_bocor = len(bocor_df)
 n_uji_mirip = bocor_df.groupby("set_uji").uji.nunique().to_dict() if n_bocor else {}
 lap = f"""# Hasil Evaluasi Model Intent v3
 
-Model: pipeline scikit-learn yang diserahkan tim (LR tuned), dilatih pada {len(train)} kalimat sintetis berbasis template. `INTENT_THRESHOLD` = {TH}, dipilih dengan menimbang tabel validasi silang data latih (`farris_v3/tabel_ambang.csv`; tim model menyarankan 0,3), bukan dari data uji di bawah. Hasil ini belum membuktikan kinerja pada pertanyaan staf asli.
+Model: pipeline scikit-learn (LR tuned), dilatih pada {len(train)} kalimat sintetis berbasis template. `INTENT_THRESHOLD` = {TH}, dipilih dengan menimbang tabel validasi silang data latih (`pelatihan_v3/tabel_ambang.csv`; nilai yang disarankan saat pelatihan: 0,3), bukan dari data uji di bawah. Hasil ini belum membuktikan kinerja pada pertanyaan staf asli.
 
-Diproduksi oleh `scripts/evaluasi.py`. Set `uji_220` dan `uji_ooc_baru_30` yang disebut notebook v3 belum tersedia, jadi tidak ikut dievaluasi.
+Diproduksi oleh `scripts/evaluasi.py`. Set uji tambahan untuk pertanyaan di luar konteks yang mirip urusan stok belum tersedia, sehingga belum ikut dievaluasi.
 
 ## Hasil per set uji
 {md(hasil)}
 
 Pertanyaan di luar konteks dihitung benar bila diprediksi `di_luar_konteks`.
 
-## F1 per kelas (uji_rini_100)
+## F1 per kelas (uji_intent_100)
 {md(f1_kelas)}
 
-## Gabungan dua set lima kelas (uji_rini_100 + uji_mandiri_40, n={len(gab)})
+## Gabungan dua set lima kelas (uji_intent_100 + uji_pertanyaan_staf_40, n={len(gab)})
 Accuracy {gab_acc:.3f}, macro-F1 {gab_f1:.3f}.
 
 Confusion matrix: `confusion_matrix_uji.png`

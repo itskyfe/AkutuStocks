@@ -1,6 +1,6 @@
 # Kontrak API Layanan AI AkutuStocks (usulan, untuk disepakati dengan Full-Stack)
 
-Versi: 0.1 | Disusun: Rizky | Untuk: Ravina, Zahra
+Versi: 0.2 | Pemilik: layanan AI | Pengguna: back-end (Express)
 Layanan AI (FastAPI) **hanya dipanggil oleh back-end Express**. Front-end tidak memanggilnya langsung
 (API key dan URL layanan tetap di server).
 
