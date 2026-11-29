@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+google-genai
+scikit-learn==1.6.1
+joblib>=1.5

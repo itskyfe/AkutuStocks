@@ -1,0 +1,15 @@
+{
+  "versi_model": "v3",
+  "INTENT_THRESHOLD": 0.3,
+  "alasan_ambang": "Dipilih dari prediksi out-of-fold data latih dengan menimbang dua kesalahan sama berat. Pada ambang 0.3: 0.7% pertanyaan stok sah ikut ditolak (tanpa ambang 0.7%) dan 4.8% pertanyaan di luar konteks masih lolos (tanpa ambang 4.8%); macro-F1 OOF 0.958 (tanpa ambang 0.958; ambang dengan macro-F1 tertinggi: 0.35). Ambang ini menukar sedikit macro-F1 dengan lebih sedikit pertanyaan di luar konteks yang lolos.",
+  "labels": [
+    "cek_stok",
+    "status_selisih",
+    "riwayat_aktivitas",
+    "prosedur_stok",
+    "di_luar_konteks"
+  ],
+  "model": "LR tuned",
+  "versi_sklearn": "1.6.1",
+  "versi_python": "3.13.18"
+}

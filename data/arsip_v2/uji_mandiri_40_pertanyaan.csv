@@ -1,0 +1,41 @@
+﻿text,intent_diharapkan,prediksi_model,skor,sesuai
+kaos kaki sakura masih ada di gudang 1 nggak?,cek_stok,cek_stok,0.958,ya
+tolong cek sisa stok sarung tangan rajut semua gudang,cek_stok,cek_stok,0.979,ya
+brp pcs kaos kaki kucing yg ready,cek_stok,cek_stok,0.712,ya
+gudang 3 isinya apa aja sekarang,cek_stok,di_luar_konteks,0.433,tidak
+barang yg stoknya tinggal dikit apa aja,cek_stok,cek_stok,0.714,ya
+kaos kaki polos hitam ukuran 40 ada berapa,cek_stok,di_luar_konteks,0.348,tidak
+udah masuk belum stok gantungan kunci dari supplier,cek_stok,cek_stok,0.595,ya
+stk topi bucket di gdg 2 tinggal brp?,cek_stok,cek_stok,0.941,ya
+barang apa yang selisih sama hasil hitung kemarin,status_selisih,status_selisih,0.888,ya
+kok stok di aplikasi 5 tapi fisiknya 3,status_selisih,di_luar_konteks,0.427,tidak
+ada berapa selisih yang belum ditindaklanjuti,status_selisih,status_selisih,0.909,ya
+status selisih kaos kaki bunga udah selesai belum,status_selisih,status_selisih,0.972,ya
+selisih bulan ini paling banyak di gudang mana,status_selisih,status_selisih,0.944,ya
+penyesuaian stok yg ditolak spv apa aja,status_selisih,prosedur_stok,0.688,tidak
+tampilkan daftar barang yg datanya gak cocok,status_selisih,status_selisih,0.716,ya
+slsh stok gudang 2 udah dikoreksi?,status_selisih,status_selisih,0.935,ya
+siapa yang mindahin stok kaos kaki kucing ke gudang 3,riwayat_aktivitas,riwayat_aktivitas,0.916,ya
+riwayat barang keluar hari ini,riwayat_aktivitas,riwayat_aktivitas,0.984,ya
+kapan terakhir stok topi bucket ditambah,riwayat_aktivitas,riwayat_aktivitas,0.967,ya
+aktivitas staff andi minggu ini apa aja,riwayat_aktivitas,riwayat_aktivitas,0.973,ya
+lihat log perubahan stok tanggal 15 kemarin,riwayat_aktivitas,riwayat_aktivitas,0.969,ya
+barang masuk dari gudang 1 kemarin sore apa aja,riwayat_aktivitas,riwayat_aktivitas,0.944,ya
+siapa yang terakhir input hitung fisik gudang 2,riwayat_aktivitas,riwayat_aktivitas,0.947,ya
+catatan perpindahan antar gudang bulan lalu,riwayat_aktivitas,di_luar_konteks,0.42,tidak
+langkah menghitung stok fisik itu gimana,prosedur_stok,prosedur_stok,0.966,ya
+apa yang harus dilakukan kalau ketemu selisih,prosedur_stok,status_selisih,0.766,tidak
+sop pengecekan stok bulanan,prosedur_stok,cek_stok,0.901,tidak
+cara input barang masuk dari supplier,prosedur_stok,prosedur_stok,0.831,ya
+siapa yang boleh menyetujui penyesuaian stok,prosedur_stok,riwayat_aktivitas,0.848,tidak
+aturan masuk gudang apa saja,prosedur_stok,di_luar_konteks,0.472,tidak
+gimana cara memindahkan barang antar gudang di aplikasi,prosedur_stok,prosedur_stok,0.941,ya
+cara import file ekspor kasir pintar,prosedur_stok,prosedur_stok,0.909,ya
+rekomendasi tempat makan enak dekat toko,di_luar_konteks,di_luar_konteks,0.954,ya
+berapa harga bitcoin sekarang,di_luar_konteks,di_luar_konteks,0.958,ya
+tolong buatkan caption instagram buat promo,di_luar_konteks,di_luar_konteks,0.967,ya
+siapa pemain bola terbaik dunia,di_luar_konteks,di_luar_konteks,0.803,ya
+kamu bisa bahasa inggris?,di_luar_konteks,di_luar_konteks,0.957,ya
+besok hujan nggak ya,di_luar_konteks,di_luar_konteks,0.937,ya
+cara memperbaiki laptop yang lemot,di_luar_konteks,di_luar_konteks,0.918,ya
+ceritakan lelucon lucu,di_luar_konteks,di_luar_konteks,0.939,ya

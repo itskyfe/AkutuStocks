@@ -1,0 +1,21 @@
+set_uji,text,intent_sebenarnya,prediksi,prediksi_tanpa_ambang,skor
+uji_rini_100,format berkas kasir pintar yang benar seperti apa please,prosedur_stok,status_selisih,status_selisih,0.537
+uji_rini_100,bisa tolong format berkas kasir pintar yang benar seperti apa?,prosedur_stok,status_selisih,status_selisih,0.739
+uji_rini_100,"halo, format berkas kasir pintar yang benar seperti apa nih",prosedur_stok,status_selisih,status_selisih,0.543
+uji_rini_100,bisa tolong format berkas kasir pintar yang benar seperti apa please,prosedur_stok,status_selisih,status_selisih,0.654
+uji_rini_100,coba format berkas kasir pintar yang benar seperti apa,prosedur_stok,status_selisih,status_selisih,0.584
+uji_rini_100,"halo, cara mengemas dan mengirim paket nih",di_luar_konteks,prosedur_stok,prosedur_stok,0.728
+uji_rini_100,format berkas kasir pintar yang benar seperti apa tolong,prosedur_stok,status_selisih,status_selisih,0.742
+uji_rini_100,"halo, format berkas kasir pintar yang benar seperti apa tolong",prosedur_stok,status_selisih,status_selisih,0.659
+uji_rini_100,bisa tolong cara mengemas dan mengirim paket dong,di_luar_konteks,prosedur_stok,prosedur_stok,0.677
+uji_rini_100,tolong format berkas kasir pintar yang benar seperti apa tolong,prosedur_stok,status_selisih,status_selisih,0.772
+uji_rini_100,"halo, cara mengemas dan mengirim paket",di_luar_konteks,prosedur_stok,prosedur_stok,0.728
+uji_rini_100,kak format berkas kasir pintar yang benar seperti apa?,prosedur_stok,status_selisih,status_selisih,0.573
+uji_holdout_ooc_15,berapa tinggi gunung everest,di_luar_konteks,cek_stok,cek_stok,0.496
+uji_holdout_ooc_15,bagaimana cara memasak rendang,di_luar_konteks,prosedur_stok,prosedur_stok,0.903
+uji_holdout_ooc_15,cara kirim barang ke luar negeri,di_luar_konteks,prosedur_stok,prosedur_stok,0.829
+uji_mandiri_40,gudang 3 isinya apa aja sekarang,cek_stok,riwayat_aktivitas,riwayat_aktivitas,0.632
+uji_mandiri_40,kaos kaki polos hitam ukuran 40 ada berapa,cek_stok,di_luar_konteks,di_luar_konteks,0.809
+uji_mandiri_40,udah masuk belum stok gantungan kunci dari supplier,cek_stok,prosedur_stok,prosedur_stok,0.858
+uji_mandiri_40,penyesuaian stok yg ditolak spv apa aja,status_selisih,riwayat_aktivitas,riwayat_aktivitas,0.971
+uji_mandiri_40,siapa yang boleh menyetujui penyesuaian stok,prosedur_stok,riwayat_aktivitas,riwayat_aktivitas,0.625

@@ -1,0 +1,41 @@
+{
+  "versi_model": "v3",
+  "INTENT_THRESHOLD": 0.4,
+  "jumlah_latih": 1752,
+  "hasil_uji": [
+    {
+      "set uji": "uji_rini_100",
+      "jumlah": 100,
+      "benar (ambang)": 88,
+      "benar (tanpa ambang)": 88,
+      "accuracy": 0.88,
+      "pembanding v2": "92 dari 100",
+      "macro-F1": 0.876
+    },
+    {
+      "set uji": "uji_holdout_ooc_15",
+      "jumlah": 15,
+      "benar (ambang)": 12,
+      "benar (tanpa ambang)": 12,
+      "accuracy": 0.8,
+      "pembanding v2": "13 dari 15",
+      "macro-F1": "n/a (satu kelas)"
+    },
+    {
+      "set uji": "uji_mandiri_40",
+      "jumlah": 40,
+      "benar (ambang)": 35,
+      "benar (tanpa ambang)": 35,
+      "accuracy": 0.875,
+      "pembanding v2": "34 dari 40",
+      "macro-F1": 0.872
+    }
+  ],
+  "gabungan_5kelas": {
+    "n": 140,
+    "accuracy": 0.8786,
+    "macro_f1": 0.8764
+  },
+  "kebocoran_teks_sama": 0,
+  "kebocoran_mirip": 8
+}
