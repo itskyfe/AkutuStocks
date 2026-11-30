@@ -1,15 +1,15 @@
 # Hasil Evaluasi Model Intent v3
 
-Model: pipeline scikit-learn (LR tuned), dilatih pada 1752 kalimat sintetis berbasis template. `INTENT_THRESHOLD` = 0.4, dipilih dengan menimbang tabel validasi silang data latih (`pelatihan_v3/tabel_ambang.csv`; nilai yang disarankan saat pelatihan: 0,3), bukan dari data uji di bawah. Hasil ini belum membuktikan kinerja pada pertanyaan staf asli.
+Model: pipeline scikit-learn (LR tuned), dilatih pada 1752 kalimat sintetis berbasis template. `INTENT_THRESHOLD` = 0.4, dipilih dengan menimbang tabel validasi silang data latih (`pelatihan/tabel_ambang.csv`; nilai yang disarankan saat pelatihan: 0,3), bukan dari data uji di bawah. Hasil ini belum membuktikan kinerja pada pertanyaan Staff asli.
 
 Diproduksi oleh `scripts/evaluasi.py`. Set uji tambahan untuk pertanyaan di luar konteks yang mirip urusan stok belum tersedia, sehingga belum ikut dievaluasi.
 
 ## Hasil per set uji
-| set uji | jumlah | benar (ambang) | benar (tanpa ambang) | accuracy | versi sebelumnya (v2) | macro-F1 |
-|---|---|---|---|---|---|---|
-| uji_intent_100 | 100 | 88 | 88 | 0.88 | 92 dari 100 | 0.876 |
-| uji_di_luar_konteks_15 | 15 | 12 | 12 | 0.8 | 13 dari 15 | n/a (satu kelas) |
-| uji_pertanyaan_staf_40 | 40 | 35 | 35 | 0.875 | 34 dari 40 | 0.872 |
+| set uji | jumlah | benar (ambang) | benar (tanpa ambang) | accuracy | macro-F1 |
+|---|---|---|---|---|---|
+| uji_intent_100 | 100 | 88 | 88 | 0.88 | 0.876 |
+| uji_di_luar_konteks_15 | 15 | 12 | 12 | 0.8 | n/a (satu kelas) |
+| uji_pertanyaan_staf_40 | 40 | 35 | 35 | 0.875 | 0.872 |
 
 Pertanyaan di luar konteks dihitung benar bila diprediksi `di_luar_konteks`.
 
@@ -60,7 +60,7 @@ Teks sama persis: 0. Baris latih yang sama, berkerangka sama, atau sangat mirip 
 | 0.6 | 88/100 | 13/15 | 35/40 |
 
 ## Catatan
-- Datanya sintetis berbasis template, jadi hasil pada pertanyaan staf asli belum terbukti.
+- Datanya sintetis berbasis template, jadi hasil pada pertanyaan Staff asli belum terbukti.
 - Pertanyaan uji yang punya padanan sangat mirip di data latih (jumlah pertanyaan uji per set): {'uji_pertanyaan_staf_40': 3}. Hasil pada pertanyaan itu bisa terlalu optimis, sehingga set tersebut tidak sepenuhnya independen.
 - Kelemahan utama: `prosedur_stok`. Pertanyaan seperti "format berkas kasir pintar yang benar seperti apa" sering ditebak `status_selisih`.
 - Pertanyaan tentang pengemasan dan pengiriman (di luar cakupan) kadang ditebak `prosedur_stok`.

@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
-# Pra-pemrosesan teks intent StokKu. Dipakai sebagai `preprocessor` di dalam pipeline,
-# jadi berkas ini HARUS ikut dikirim dan bisa di-import (satu folder dengan models/).
+# Pra-pemrosesan teks untuk model intent. Model .joblib memanggil modul ini saat dimuat,
+# jadi berkas ini harus tetap berada di folder utama repositori.
 import re
 
 KAMUS = {

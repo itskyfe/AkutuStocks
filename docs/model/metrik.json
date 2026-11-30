@@ -9,7 +9,6 @@
       "benar (ambang)": 88,
       "benar (tanpa ambang)": 88,
       "accuracy": 0.88,
-      "versi sebelumnya (v2)": "92 dari 100",
       "macro-F1": 0.876
     },
     {
@@ -18,7 +17,6 @@
       "benar (ambang)": 12,
       "benar (tanpa ambang)": 12,
       "accuracy": 0.8,
-      "versi sebelumnya (v2)": "13 dari 15",
       "macro-F1": "n/a (satu kelas)"
     },
     {
@@ -27,7 +25,6 @@
       "benar (ambang)": 35,
       "benar (tanpa ambang)": 35,
       "accuracy": 0.875,
-      "versi sebelumnya (v2)": "34 dari 40",
       "macro-F1": 0.872
     }
   ],

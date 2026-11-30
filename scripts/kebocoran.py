@@ -1,13 +1,13 @@
-# -*- coding: utf-8 -*-
-"""Pembantu cek kebocoran data latih -> data uji & pengelompokan untuk cross-validation.
-Tidak ikut dipickle ke model; hanya dipakai saat menyiapkan data dan melatih."""
+"""Pembantu pengecekan kebocoran data latih ke data uji dan pengelompokan untuk validasi silang.
+
+Tidak disimpan di dalam model; hanya dipakai saat menyiapkan data dan melatih."""
 import re
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-# Token nama barang/merek/kode yang dianggap "isian" (bukan bagian pola kalimat)
+# Token nama barang, merek, dan kode yang dianggap isian, bukan pola kalimat
 ENTITAS = frozenset(['adja', 'aknle', 'aluminium', 'america', 'ankle', 'apparel', 'apprael', 'ardef', 'auraa', 'baby', 'bag', 'ban', 'bandai', 'beanie', 'belt', 'bgxpbzkg', 'bhwe', 'blind', 'bonjour', 'bonsai', 'booster', 'boot', 'box', 'boy', 'bundles', 'byvsnptp', 'caemy', 'calf', 'camey', 'canvas', 'carabiner', 'carhartt', 'casual', 'celana', 'chiikawa', 'cincin', 'classic', 'classics', 'clsasic', 'cmeqkcammg', 'cmexahfhj', 'collection', 'court', 'cozy', 'crew', 'crocs', 'crop', 'crybaby', 'denim', 'design', 'dgfmf', 'djy', 'dobule', 'dompet', 'double', 'drifter', 'ehhzkuf', 'eiger', 'equilibrium', 'era', 'erigo', 'family', 'fatf', 'feilne', 'feline', 'femme', 'figuarts', 'fks', 'flight', 'floral', 'fmxj', 'folral', 'footwaer', 'footwear', 'foowtear', 'fossil', 'funko', 'fwbtsgbt', 'gduang', 'gelang', 'gift', 'girl', 'goku', 'guadng', 'gudnag', 'gzhhep', 'hans', 'hardcourt', 'hello', 'herschel', 'hmns', 'holbrook', 'horse', 'jgvyu', 'jibbitz', 'jkrdjy', 'jnuior', 'jpefdvc', 'junior', 'kacamata', 'kalung', 'kanvas', 'keychain', 'kitty', 'kuromi', 'labubu', 'ladeis', 'ladies', 'lefjord', 'legend', 'lego', 'length', 'lentgh', 'light', 'line', 'little', 'man', 'manik', 'mart', 'mayor', 'men', 'mhx', 'mid', 'miku', 'miscelalny', 'miscellany', 'mode', 'modern', 'mon', 'nb', 'nba', 'nendoroid', 'new', 'nike', 'no', 'oakley', 'ole', 'orchid', 'outer', 'oversized', 'paisley', 'pants', 'parfum', 'patch', 'patns', 'pbzkg', 'pin', 'plsuhfoot', 'plushfoot', 'pok', 'pokemon', 'pop', 'print', 'printed', 'pullovers', 'pumpkin', 'qfefatf', 'qkhv', 'qnryu', 'qqp', 'quarter', 'quencher', 'rantai', 'ray', 'reebok', 'retro', 'rhosil', 'run', 'sandals', 'sanrio', 'schloar', 'schoalr', 'scholar', 'scoks', 'sehlls', 'self', 'shells', 'show', 'skullpanda', 'slayer', 'soce', 'socedfay', 'soceggmen', 'soceggvybtzpkxvp', 'soceggz', 'socegheyk', 'soceghezktyvjuwt', 'soceghfy', 'soceghh', 'soceghm', 'socegkqyhggxapgd', 'socegmxg', 'socehdgfumy', 'socehdgfyzuybz', 'socehfayxfj', 'socej', 'socejac', 'socejpt', 'socejzt', 'socks', 'sokcs', 'solid', 'son', 'sonpra', 'sonrpa', 'spider', 'stainless', 'stance', 'stanley', 'stiker', 'striped', 'styles', 'summit', 'sunpleon', 'swift', 'tbxhs', 'tees', 'texlon', 'titanium', 'tote', 'trailbalzer', 'trailblaezr', 'trailblazer', 'trailblzaer', 'trainer', 'traliblazer', 'trident', 'trousers', 'tsgbt', 'tuku', 'tumbler', 'uf', 'ugyx', 'uniqlo', 'ut', 'vareid', 'varied', 'vgxdgfmf', 'vhz', 'vuaktk', 'wayfarer', 'women', 'woodland', 'woven', 'wvoen', 'y2k', 'ybz', 'ydsz', 'yga', 'yyctbxhs', 'zdczyskx', 'zephyr', 'zr', 'zyskx', 'zz'])
-# Kata pembuka/penutup yang tidak mengubah makna kalimat
+# Kata pembuka dan penutup yang tidak mengubah makna kalimat
 FILLER = frozenset({"halo", "permisi", "tolong", "kak", "min", "coba", "bisa", "please", "dong", "nih", "ya", "deh", "sih", "mohon", "sekarang", "yaa", "woi", "tlg", "thx", "gan", "bang", "mba", "mbak", "mas", "sis", "bro", "makasih", "terima", "kasih"})
 SINGKATAN_AMAN = {"SOP", "PDF", "SPV", "API", "QRIS", "CEO", "TCG", "COD", "WA"}
 

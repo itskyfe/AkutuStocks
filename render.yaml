@@ -16,4 +16,6 @@ services:
       - key: MODEL_PATH
         value: models/intent_model.joblib
       - key: GEMINI_API_KEY
-        sync: false   # isi manual di dashboard Render, jangan ditulis di sini
+        sync: false   # isi manual di dashboard, jangan ditulis di sini
+      - key: SERVICE_API_KEY
+        sync: false   # kunci bersama dengan back-end Express

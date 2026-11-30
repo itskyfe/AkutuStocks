@@ -1,8 +1,8 @@
 """Evaluasi model intent pada set uji yang tersedia. Jalankan dari folder utama repo:
     pip install -r requirements-dev.txt
     python scripts/evaluasi.py
-Hasil: docs/model/hasil_evaluasi_v3.md, daftar_salah.csv, confusion_matrix_uji.png, metrik_v3.json.
-Ambang dan model TIDAK dipilih dari data uji; ambang berasal dari validasi silang (docs/model/pelatihan_v3)."""
+Hasil: docs/model/hasil_evaluasi.md, daftar_salah.csv, confusion_matrix_uji.png, metrik.json.
+Ambang dan model TIDAK dipilih dari data uji; ambang berasal dari validasi silang (docs/model/pelatihan)."""
 import json
 import os
 import sys
@@ -30,9 +30,8 @@ OUT = ROOT / "docs" / "model"
 SETS = {
     "uji_intent_100": "Uji 100 kalimat, 20 per intent",
     "uji_di_luar_konteks_15": "15 pertanyaan di luar konteks, tidak ada di data latih",
-    "uji_pertanyaan_staf_40": "40 pertanyaan bergaya staf yang ditulis terpisah",
+    "uji_pertanyaan_staf_40": "40 pertanyaan bergaya Staff yang ditulis terpisah",
 }
-V2 = {"uji_intent_100": "92 dari 100", "uji_di_luar_konteks_15": "13 dari 15", "uji_pertanyaan_staf_40": "34 dari 40"}
 
 model = _load_model()
 train = pd.read_csv(ROOT / "data" / "dataset_latih_gabungan.csv", encoding="utf-8-sig")
@@ -73,7 +72,7 @@ for k, d in tests.items():
     preds[k] = (raw, fin, skor)
     benar = int((fin == d.intent.values).sum())
     r = {"set uji": k, "jumlah": len(d), "benar (ambang)": benar, "benar (tanpa ambang)": int((raw == d.intent.values).sum()),
-         "accuracy": round(benar / len(d), 3), "versi sebelumnya (v2)": V2[k]}
+         "accuracy": round(benar / len(d), 3)}
     r["macro-F1"] = round(f1_score(d.intent, fin, average="macro"), 3) if d.intent.nunique() > 1 else "n/a (satu kelas)"
     rows.append(r)
     for t, y, p, pr, s in zip(d.text, d.intent, fin, raw, skor):
@@ -121,7 +120,7 @@ n_bocor = len(bocor_df)
 n_uji_mirip = bocor_df.groupby("set_uji").uji.nunique().to_dict() if n_bocor else {}
 lap = f"""# Hasil Evaluasi Model Intent v3
 
-Model: pipeline scikit-learn (LR tuned), dilatih pada {len(train)} kalimat sintetis berbasis template. `INTENT_THRESHOLD` = {TH}, dipilih dengan menimbang tabel validasi silang data latih (`pelatihan_v3/tabel_ambang.csv`; nilai yang disarankan saat pelatihan: 0,3), bukan dari data uji di bawah. Hasil ini belum membuktikan kinerja pada pertanyaan staf asli.
+Model: pipeline scikit-learn (LR tuned), dilatih pada {len(train)} kalimat sintetis berbasis template. `INTENT_THRESHOLD` = {TH}, dipilih dengan menimbang tabel validasi silang data latih (`pelatihan/tabel_ambang.csv`; nilai yang disarankan saat pelatihan: 0,3), bukan dari data uji di bawah. Hasil ini belum membuktikan kinerja pada pertanyaan Staff asli.
 
 Diproduksi oleh `scripts/evaluasi.py`. Set uji tambahan untuk pertanyaan di luar konteks yang mirip urusan stok belum tersedia, sehingga belum ikut dievaluasi.
 
@@ -149,16 +148,16 @@ Teks sama persis: {len(sama)}. Baris latih yang sama, berkerangka sama, atau san
 {md(sens)}
 
 ## Catatan
-- Datanya sintetis berbasis template, jadi hasil pada pertanyaan staf asli belum terbukti.
+- Datanya sintetis berbasis template, jadi hasil pada pertanyaan Staff asli belum terbukti.
 - Pertanyaan uji yang punya padanan sangat mirip di data latih (jumlah pertanyaan uji per set): {n_uji_mirip}. Hasil pada pertanyaan itu bisa terlalu optimis, sehingga set tersebut tidak sepenuhnya independen.
 - Kelemahan utama: `prosedur_stok`. Pertanyaan seperti "format berkas kasir pintar yang benar seperti apa" sering ditebak `status_selisih`.
 - Pertanyaan tentang pengemasan dan pengiriman (di luar cakupan) kadang ditebak `prosedur_stok`.
 - Daftar lengkap pertanyaan yang salah: `daftar_salah.csv`.
 """
-(OUT / "hasil_evaluasi_v3.md").write_text(lap, encoding="utf-8")
+(OUT / "hasil_evaluasi.md").write_text(lap, encoding="utf-8")
 json.dump({"versi_model": "v3", "INTENT_THRESHOLD": TH, "jumlah_latih": len(train),
            "hasil_uji": hasil.to_dict("records"), "gabungan_5kelas": {"n": len(gab), "accuracy": round(gab_acc, 4), "macro_f1": round(gab_f1, 4)},
            "kebocoran_teks_sama": len(sama), "kebocoran_mirip": n_bocor},
-          open(OUT / "metrik_v3.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+          open(OUT / "metrik.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 print(hasil.to_string(index=False))
 print(f"gabungan 5 kelas: accuracy {gab_acc:.3f}, macro-F1 {gab_f1:.3f} | kebocoran sama={len(sama)}, mirip={n_bocor}")
