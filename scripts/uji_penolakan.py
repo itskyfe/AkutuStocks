@@ -4,8 +4,10 @@ dan TANPA data. Hasil yang benar: source = "refusal" dan intent = "di_luar_konte
 
 Lokal (tanpa server):      python scripts/uji_penolakan.py
 Layanan yang sudah deploy:  python scripts/uji_penolakan.py https://alamat-layanan
+  (jika layanan memakai SERVICE_API_KEY, isi variabel yang sama di lingkungan atau .env)
 Hasil: docs/model/uji_penolakan.md dan docs/model/uji_penolakan.csv"""
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
@@ -13,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from dotenv import load_dotenv
-load_dotenv(override=True)
+load_dotenv()
 
 import pandas as pd
 
@@ -29,8 +31,12 @@ def ask_lokal(q):
 
 
 def ask_http(q):
+    headers = {"Content-Type": "application/json"}
+    kunci = os.getenv("SERVICE_API_KEY")
+    if kunci:
+        headers["X-API-Key"] = kunci
     req = urllib.request.Request(BASE + "/ask", data=json.dumps({"question": q}).encode("utf-8"),
-                                 headers={"Content-Type": "application/json"}, method="POST")
+                                 headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=90) as resp:
         return json.loads(resp.read().decode("utf-8"))
 

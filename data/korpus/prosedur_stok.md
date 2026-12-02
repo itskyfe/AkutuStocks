@@ -1,7 +1,7 @@
 # Panduan penggunaan sistem stok AkutuStocks
 
-Status: draf buatan tim berdasarkan Project Plan, perlu divalidasi PIC AkutuSocks sebelum dipakai sebagai panduan resmi.
-Isi di bawah ini bukan SOP asli toko. Setiap bagian diawali judul level dua (##) dan menjadi satu potongan untuk pencarian.
+Status: disusun tim berdasarkan Project Plan dan dikonfirmasi PIC AkutuSocks untuk mengikuti rancangan tim.
+Isi di bawah ini bukan SOP tertulis milik toko. Setiap bagian diawali judul level dua (##) dan menjadi satu potongan untuk pencarian.
 
 ## Peran pengguna dan alur kerja
 Sistem punya tiga peran: Owner, SPV, dan Staff. Owner membuat akun SPV dan Staff. Staff mencatat barang masuk, barang keluar, perpindahan antar gudang, dan hasil hitung stok fisik. SPV mengunggah berkas ekspor Kasir Pintar, menerima atau menolak aktivitas Staff, dan memantau selisih. Semua peran dapat melihat riwayat, dashboard, dan laporan sesuai hak aksesnya.

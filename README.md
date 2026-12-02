@@ -16,7 +16,9 @@ Layanan hanya dipanggil oleh back-end (Express), bukan langsung oleh front-end, 
 | Dokumen | Untuk siapa | Isi |
 |---|---|---|
 | [`docs/panduan-integrasi-fullstack.md`](docs/panduan-integrasi-fullstack.md) | tim Full-stack | alur pemanggilan, data per intent, contoh kode Express, penanganan error, log inferensi |
+| [`docs/brief-pencocokan-barang-gudang.md`](docs/brief-pencocokan-barang-gudang.md) | tim Full-stack | brief pencarian barang dan gudang dari teks pertanyaan |
 | [`docs/kontrak-api.md`](docs/kontrak-api.md) | tim Full-stack dan AI | spesifikasi endpoint, format permintaan dan respons, kode error |
+| [`docs/panduan-deploy-vercel.md`](docs/panduan-deploy-vercel.md) | tim AI | langkah deploy dan pemeriksaan setelah deploy |
 | [`docs/spesifikasi-model.md`](docs/spesifikasi-model.md) | tim AI | spesifikasi model intent |
 | [`docs/model/`](docs/model) | tim AI | hasil evaluasi, uji penolakan, uji RAG |
 
@@ -169,7 +171,7 @@ Gabungan uji intent dan pertanyaan Staff (140 pertanyaan): accuracy 0,879, macro
 - Kelas terlemah adalah `prosedur_stok`, yang sering tertukar dengan `status_selisih`.
 - Beberapa pertanyaan di set pertanyaan Staff punya padanan sangat mirip di data latih, sehingga hasil set itu bisa terlalu optimis.
 - Set uji penolakan hanya 10 pertanyaan, jadi belum mewakili ragam pertanyaan di luar konteks yang sebenarnya.
-- Korpus RAG (`data/korpus/prosedur_stok.md`) adalah draf tim berdasarkan Project Plan, bukan SOP resmi, dan perlu divalidasi PIC AkutuSocks sebelum dipakai.
+- Korpus RAG (`data/korpus/prosedur_stok.md`) disusun tim dari Project Plan dan PIC AkutuSocks menyerahkan isinya kepada tim, jadi bukan SOP tertulis milik toko. Isinya perlu diperbarui bila prosedur nyata berbeda.
 - Korpus belum memuat langkah rinci di aplikasi (menu dan tombol), sehingga pertanyaan "bagaimana cara..." hanya dijawab sebatas yang tertulis. Tanpa indeks vektor, layanan memakai TF-IDF yang lebih lemah pada parafrasa.
 - Ambang `RAG_MIN_SKOR_VEKTOR` (0,65) dikalibrasi pada hanya 20 pertanyaan, jadi perlu dicek ulang dengan pertanyaan nyata.
 
@@ -204,7 +206,17 @@ Pertanyaan berintent `prosedur_stok` dijawab dari korpus `data/korpus/prosedur_s
 
 **Mengubah isi korpus:** edit `data/korpus/prosedur_stok.md`, jalankan `python scripts/bangun_indeks.py` (butuh `GEMINI_API_KEY`), lalu commit folder `data/indeks/`. Indeks yang tidak cocok dengan korpus ditolak otomatis dan layanan memakai TF-IDF sampai indeks dibangun ulang.
 
-Hasil uji pencarian (`python scripts/uji_rag.py`, 14 pertanyaan dalam panduan dan 6 di luar panduan):
+Komponen RAG:
+
+| Komponen | Yang dipakai | Berkas |
+|---|---|---|
+| Model generation | Gemini API (`GEMINI_MODEL`) | `app/gemini.py`, `app/prompts.py` |
+| Model embedding | `gemini-embedding-001` (768 dimensi) | `app/gemini.py` |
+| Vector database | FAISS (`IndexFlatIP`), indeks tersimpan di `data/indeks/` | `app/rag.py`, `scripts/bangun_indeks.py` |
+
+`GET /health` menampilkan `rag.faiss` dan `rag.vektor_siap`; keduanya harus `true` pada layanan yang berjalan.
+
+Hasil uji pencarian (`python scripts/uji_rag.py, 14 pertanyaan dalam panduan dan 6 di luar panduan):
 
 | Metode | Potongan benar di peringkat 1 | Di 3 teratas | Pertanyaan di luar panduan ditolak |
 |---|---|---|---|
@@ -224,21 +236,24 @@ scripts/        evaluasi, uji penolakan, uji RAG, pembangun indeks, cek Gemini
 tests/          uji otomatis tanpa memanggil Gemini asli
 notebooks/      notebook pelatihan model
 preprocess.py   pra-pemrosesan teks (harus di folder utama)
-render.yaml     konfigurasi deploy Render
+vercel.json     konfigurasi deploy Vercel
 ```
 
 ## Deploy
 
-Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/health`. `render.yaml` disediakan untuk Render. Variabel `GEMINI_API_KEY` dan `SERVICE_API_KEY` diisi di dashboard hosting dan tidak disimpan di repositori. Pada free tier, layanan bisa tidur saat sepi sehingga permintaan pertama lambat. Panduan integrasi untuk tim back-end: [`docs/panduan-integrasi-fullstack.md`](docs/panduan-integrasi-fullstack.md).
+Layanan dideploy ke Vercel sebagai satu Vercel Function (entrypoint `app/main.py`, konfigurasi di `vercel.json`). `GEMINI_API_KEY` dan `SERVICE_API_KEY` diisi di dashboard Vercel dan tidak disimpan di repositori. Permintaan pertama setelah sepi bisa lebih lambat karena model dan indeks dimuat ulang. Langkah lengkap dan pemeriksaan setelah deploy: [`docs/panduan-deploy-vercel.md`](docs/panduan-deploy-vercel.md). Panduan integrasi untuk tim back-end: [`docs/panduan-integrasi-fullstack.md`](docs/panduan-integrasi-fullstack.md).
+
+Untuk menjalankan di server lain, start command-nya `uvicorn app.main:app --host 0.0.0.0 --port $PORT` dengan health check `/health`.
 
 ## Status
 
 - [x] Model intent, `/predict-intent`, `/ask` dengan penanganan kegagalan dan kuota, Swagger
-- [ ] Deploy publik dan integrasi dengan back-end beserta log inferensi
+- [ ] Deploy ke Vercel, integrasi dengan back-end, dan log inferensi
 - [x] Pengujian penolakan pertanyaan di luar konteks (10 pertanyaan), diuji lokal; belum diulang pada layanan yang sudah deploy
 - [x] Kode RAG untuk `prosedur_stok` (korpus, pencarian, jawaban, uji offline)
 - [x] Indeks vektor dibangun dengan embedding Gemini dan diuji dengan `scripts/uji_rag.py`
-- [ ] Validasi korpus oleh PIC AkutuSocks dan penambahan langkah penggunaan di aplikasi
+- [x] Isi korpus dikonfirmasi PIC AkutuSocks (mengikuti rancangan tim)
+- [ ] Penambahan langkah penggunaan di aplikasi (menu dan tombol) ke korpus setelah UI final
 
 ## Sumber dan library
 

@@ -21,7 +21,7 @@ Angka selalu berasal dari database. Gemini hanya merangkai kalimat dari `data` (
 - `data`: maksimal 200 baris dan 100.000 karakter JSON. Gemini hanya memakai 30 baris pertama, jadi kirim baris yang paling relevan.
 - Intent valid: `cek_stok`, `status_selisih`, `riwayat_aktivitas`, `prosedur_stok`, `di_luar_konteks`.
 - **Autentikasi:** jika layanan dijalankan dengan `SERVICE_API_KEY`, setiap panggilan ke `/predict-intent` dan `/ask` wajib membawa header `X-API-Key` dengan nilai yang sama. `/health` dan `/docs` tidak memerlukannya.
-- **Batas waktu:** layanan di free tier bisa tertidur. Panggilan pertama setelah tidur dapat memakan waktu hingga satu menit. Gunakan batas waktu 30 detik, dan 60 detik untuk panggilan pertama atau setelah `/health` gagal.
+- **Batas waktu:** permintaan pertama setelah layanan sepi lebih lambat karena model dan indeks dimuat ulang (cold start). Gunakan batas waktu 30 detik dan satu kali coba ulang.
 
 ## GET /health
 200 bila model intent termuat, 503 bila tidak:
