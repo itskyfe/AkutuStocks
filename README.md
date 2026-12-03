@@ -318,7 +318,7 @@ Untuk menjalankan di server lain, start command-nya `uvicorn app.main:app --host
 | Item | Sumber |
 |---|---|
 | Kalimat latih dan uji intent | Sintetis, disusun tim berbasis template. Bukan data operasional AkutuSocks |
-| Nama barang pada kalimat latih dan uji | Data retail contoh. **Sumber (nama dataset dan tautan) dilengkapi oleh Farris** |
+| Nama barang pada kalimat latih dan uji | Dataset Rini (880 latih, 220 uji): nama barang dari data contoh tim DS yang diolah dari dataset publik Kaggle `retail_inventory`, `retail_sales` [ISI: judul dan tautan keduanya], serta Flipkart Products oleh PromptCloud (https://www.kaggle.com/datasets/PromptCloudHQ/flipkart-products) [ISI: lisensi dari halaman Kaggle]. Dataset Farris (960 latih): nama produk aksesoris dan merchandise (mis. Funko, Pop Mart, Stanley) disusun sendiri oleh tim lewat skrip template dengan bantuan asisten AI; bukan dari dataset publik. Semuanya data contoh, bukan data operasional AkutuSocks |
 | Pertanyaan bergaya Staff (`uji_pertanyaan_staf_40.csv`) dan pertanyaan di luar konteks | Ditulis tim secara terpisah dari data latih. **Penulis dan cara penyusunan dilengkapi oleh Farris** |
 | Korpus RAG (`data/korpus/prosedur_stok.md`) | Disusun tim dari Project Plan, isinya dikonfirmasi PIC AkutuSocks |
 | Model bahasa untuk jawaban | Gemini API (Google), model `gemini-3.5-flash-lite` |
