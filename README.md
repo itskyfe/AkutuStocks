@@ -6,7 +6,6 @@ Layanan ini berupa REST API (FastAPI) dengan tiga kemampuan:
 
 1. **Klasifikasi intent** pertanyaan pengguna dengan model machine learning yang dilatih sendiri.
 2. **Penyusunan jawaban** dengan Gemini, hanya dari data yang sudah diambil back-end dari database.
-
 3. **Jawaban prosedur** dari panduan penggunaan (RAG), tanpa mengarang di luar panduan.
 
 Layanan hanya dipanggil oleh back-end (Express), bukan langsung oleh front-end, sehingga API key tetap berada di sisi server.
@@ -28,6 +27,45 @@ Layanan hanya dipanggil oleh back-end (Express), bukan langsung oleh front-end, 
 - **Masalah:** stok yang tercatat di aplikasi kasir (Kasir Pintar) sering berbeda dengan stok fisik. Memeriksa stok, selisih, atau riwayat perubahan menuntut pencarian manual.
 - **Cara sebelumnya:** pencatatan lewat Kasir Pintar, penghitungan fisik manual, dan pertanyaan lewat chat kepada orang yang memegang data.
 - **Solusi:** pengguna bertanya dengan bahasa sehari-hari, dan sistem menjawab dari data stok terkini.
+
+## Tech stack
+
+Sistem AkutuStocks terdiri dari tiga lapisan. Repositori ini hanya berisi layanan AI; lapisan lain dikerjakan tim Full-stack di repositori terpisah.
+
+| Lapisan | Teknologi | Dikerjakan oleh | Hosting |
+|---|---|---|---|
+| Front-end | React + Vite | tim Full-stack | - |
+| Back-end | Express (REST API `/api/v1`) | tim Full-stack | - |
+| Database | PostgreSQL (Supabase) | tim Full-stack | Supabase |
+| **Layanan AI** | **Python 3.13, FastAPI, Uvicorn, Pydantic** | **tim Gen AI (repositori ini)** | **Vercel** |
+
+Hanya back-end yang memanggil layanan AI. Front-end tidak pernah memanggilnya langsung.
+
+### Komponen layanan AI
+
+| Kebutuhan | Teknologi | Versi | Berkas |
+|---|---|---|---|
+| Kerangka REST API | FastAPI, Uvicorn | 0.165.0, 0.30+ | `app/main.py` |
+| Validasi data | Pydantic | 2.14.4 | `app/schemas.py` |
+| Klasifikasi intent | scikit-learn (TF-IDF + Logistic Regression), joblib | 1.6.1, 1.5+ | `app/intent.py`, `preprocess.py`, `models/` |
+| Model generation (jawaban) | Gemini API lewat `google-genai` | 3.6.1, model `gemini-3.5-flash-lite` | `app/gemini.py`, `app/prompts.py` |
+| Model embedding (RAG) | `gemini-embedding-001`, 768 dimensi | - | `app/gemini.py` |
+| Vector database (RAG) | FAISS (`faiss-cpu`, `IndexFlatIP`), cadangan numpy dan TF-IDF | 1.11+ | `app/rag.py`, `data/indeks/` |
+| Konfigurasi | python-dotenv | 1.2.4 | `.env` |
+| Evaluasi (pengembangan saja) | pandas, matplotlib | 2.2.3 | `scripts/`, `requirements-dev.txt` |
+| Deploy | Vercel Function (Python 3.13) | - | `vercel.json`, `.python-version` |
+
+Versi lengkap ada di `requirements.txt`. Model intent dilatih sendiri; Gemini dipakai hanya untuk menyusun kalimat jawaban dan embedding, bukan untuk menentukan intent.
+
+### Kesesuaian dengan ketentuan RAG
+
+| Ketentuan | Yang dipakai |
+|---|---|
+| Model generation | Gemini (`GEMINI_MODEL`) |
+| Model embedding | `gemini-embedding-001` |
+| Vector database | FAISS, indeks tersimpan di `data/indeks/` |
+
+`GET /health` menampilkan `rag.faiss` dan `rag.vektor_siap`; keduanya harus `true` pada layanan yang berjalan.
 
 ## Arsitektur
 
@@ -126,6 +164,8 @@ python scripts/evaluasi.py         # evaluasi model pada data uji
 
 ## Model intent
 
+**Masalah yang diselesaikan.** Staf bertanya dengan bahasa sehari-hari, sedangkan data yang dicari berbeda-beda: stok, selisih, riwayat, atau prosedur. Model intent mengenali maksud pertanyaan (lima kelas) agar back-end mengambil data yang tepat dan pertanyaan di luar urusan stok ditolak sebelum memanggil Gemini.
+
 **Data.** Seluruh data berupa kalimat sintetis berbasis template, dengan nama barang dari data retail contoh. Data ini bukan data operasional AkutuSocks.
 
 | Berkas | Isi |
@@ -206,17 +246,9 @@ Pertanyaan berintent `prosedur_stok` dijawab dari korpus `data/korpus/prosedur_s
 
 **Mengubah isi korpus:** edit `data/korpus/prosedur_stok.md`, jalankan `python scripts/bangun_indeks.py` (butuh `GEMINI_API_KEY`), lalu commit folder `data/indeks/`. Indeks yang tidak cocok dengan korpus ditolak otomatis dan layanan memakai TF-IDF sampai indeks dibangun ulang.
 
-Komponen RAG:
+Komponen RAG (model generation, model embedding, vector database) tercantum di bagian [Tech stack](#tech-stack).
 
-| Komponen | Yang dipakai | Berkas |
-|---|---|---|
-| Model generation | Gemini API (`GEMINI_MODEL`) | `app/gemini.py`, `app/prompts.py` |
-| Model embedding | `gemini-embedding-001` (768 dimensi) | `app/gemini.py` |
-| Vector database | FAISS (`IndexFlatIP`), indeks tersimpan di `data/indeks/` | `app/rag.py`, `scripts/bangun_indeks.py` |
-
-`GET /health` menampilkan `rag.faiss` dan `rag.vektor_siap`; keduanya harus `true` pada layanan yang berjalan.
-
-Hasil uji pencarian (`python scripts/uji_rag.py, 14 pertanyaan dalam panduan dan 6 di luar panduan):
+Hasil uji pencarian (`python scripts/uji_rag.py`, 14 pertanyaan dalam panduan dan 6 di luar panduan):
 
 | Metode | Potongan benar di peringkat 1 | Di 3 teratas | Pertanyaan di luar panduan ditolak |
 |---|---|---|---|
@@ -224,6 +256,31 @@ Hasil uji pencarian (`python scripts/uji_rag.py, 14 pertanyaan dalam panduan dan
 | Vektor (ambang 0,65) | 12 dari 14 | 14 dari 14 | 5 dari 6 |
 
 Rincian: [`docs/model/uji_rag.md`](docs/model/uji_rag.md).
+
+## Prompt terstruktur
+
+Prompt disusun di `app/prompts.py` dengan struktur tetap agar jawaban konsisten dan bergaya asisten toko AkutuSocks:
+
+1. **Peran dan aturan.** Asisten stok toko AkutuSocks. Jawaban hanya dari data atau panduan yang diberikan, tanpa menambah angka, nama barang, atau langkah. Bahasa Indonesia yang sopan dan ringkas (maksimal 3 kalimat untuk data, 5 untuk panduan), tanpa markdown.
+2. **Petunjuk jenis pertanyaan** sesuai intent (`PETUNJUK_INTENT`).
+3. **Contoh (few-shot)** satu jawaban berisi data dan satu jawaban ketika data kosong (`CONTOH`).
+4. **Masukan** dalam tag `<pertanyaan>` dan `<data>` (atau `<panduan>` untuk RAG). Tag dalam teks pengguna dibersihkan dan prompt menyuruh model mengabaikan perintah di dalamnya.
+
+Ada dua template: `ATURAN` untuk jawaban dari database dan `ATURAN_RAG` untuk jawaban dari panduan. Untuk RAG, jika panduan hanya memuat sebagian jawaban, asisten menyampaikan bagian itu lalu menyarankan bertanya ke SPV.
+
+## Penanganan kegagalan
+
+| Kondisi | Respons layanan | Yang dilihat pengguna |
+|---|---|---|
+| Input tidak valid (kosong, terlalu panjang, intent tidak dikenal) | HTTP 400, `code: INVALID_INPUT` | pesan kesalahan yang menyebut bagian input yang salah |
+| `X-API-Key` salah atau tidak ada | HTTP 401, `code: UNAUTHORIZED` | pesan umum (kesalahan konfigurasi back-end) |
+| Model intent tidak termuat | HTTP 503, `code: MODEL_UNAVAILABLE` | pesan bahwa layanan AI belum tersedia |
+| Kesalahan tak terduga | HTTP 500, `code: INTERNAL_ERROR` | pesan umum, rincian teknis tidak dibocorkan |
+| Kuota Gemini habis | HTTP 200, `source: fallback`, `notice_code: QUOTA_EXCEEDED` | data ditampilkan apa adanya dengan catatan "layanan AI sedang sibuk" |
+| Gemini lambat atau gagal | HTTP 200, `source: fallback`, `notice_code: AI_UNAVAILABLE` | data ditampilkan apa adanya dengan catatan ringkasan AI tidak tersedia |
+| Embedding atau indeks RAG gagal | beralih ke pencarian TF-IDF | jawaban tetap diberikan |
+
+Panggilan Gemini dibatasi `GEMINI_TIMEOUT_MS` per panggilan dan `GEMINI_TOTAL_BUDGET_S` per jawaban, dengan model cadangan opsional (`GEMINI_MODEL_FALLBACK`). Format error lengkap: [`docs/kontrak-api.md`](docs/kontrak-api.md).
 
 ## Struktur repositori
 
@@ -241,14 +298,15 @@ vercel.json     konfigurasi deploy Vercel
 
 ## Deploy
 
-Layanan dideploy ke Vercel sebagai satu Vercel Function (entrypoint `app/main.py`, konfigurasi di `vercel.json`). `GEMINI_API_KEY` dan `SERVICE_API_KEY` diisi di dashboard Vercel dan tidak disimpan di repositori. Permintaan pertama setelah sepi bisa lebih lambat karena model dan indeks dimuat ulang. Langkah lengkap dan pemeriksaan setelah deploy: [`docs/panduan-deploy-vercel.md`](docs/panduan-deploy-vercel.md). Panduan integrasi untuk tim back-end: [`docs/panduan-integrasi-fullstack.md`](docs/panduan-integrasi-fullstack.md).
+Layanan production: **https://akutustocks.vercel.app** (Swagger di `/docs`, status di `/health`). Dideploy ke Vercel sebagai satu Vercel Function (entrypoint `app/main.py`, konfigurasi di `vercel.json`). `GEMINI_API_KEY` dan `SERVICE_API_KEY` diisi di dashboard Vercel dan tidak disimpan di repositori. Permintaan pertama setelah sepi bisa lebih lambat karena model dan indeks dimuat ulang. Langkah lengkap dan pemeriksaan setelah deploy: [`docs/panduan-deploy-vercel.md`](docs/panduan-deploy-vercel.md). Panduan integrasi untuk tim back-end: [`docs/panduan-integrasi-fullstack.md`](docs/panduan-integrasi-fullstack.md).
 
 Untuk menjalankan di server lain, start command-nya `uvicorn app.main:app --host 0.0.0.0 --port $PORT` dengan health check `/health`.
 
 ## Status
 
 - [x] Model intent, `/predict-intent`, `/ask` dengan penanganan kegagalan dan kuota, Swagger
-- [ ] Deploy ke Vercel, integrasi dengan back-end, dan log inferensi
+- [x] Deploy ke Vercel (https://akutustocks.vercel.app), autentikasi `X-API-Key` aktif, dokumen diserahkan ke tim Full-stack
+- [ ] Integrasi dengan back-end dan log inferensi
 - [x] Pengujian penolakan pertanyaan di luar konteks (10 pertanyaan), diuji lokal; belum diulang pada layanan yang sudah deploy
 - [x] Kode RAG untuk `prosedur_stok` (korpus, pencarian, jawaban, uji offline)
 - [x] Indeks vektor dibangun dengan embedding Gemini dan diuji dengan `scripts/uji_rag.py`
@@ -257,4 +315,15 @@ Untuk menjalankan di server lain, start command-nya `uvicorn app.main:app --host
 
 ## Sumber dan library
 
-FastAPI, Uvicorn, Pydantic, python-dotenv, scikit-learn, joblib, NumPy, FAISS, google-genai (Gemini API untuk jawaban dan embedding), pandas dan matplotlib (hanya untuk evaluasi). Model intent dilatih sendiri; Gemini tidak menggantikannya.
+| Item | Sumber |
+|---|---|
+| Kalimat latih dan uji intent | Sintetis, disusun tim berbasis template. Bukan data operasional AkutuSocks |
+| Nama barang pada kalimat latih dan uji | Data retail contoh. **Sumber (nama dataset dan tautan) dilengkapi oleh Farris** |
+| Pertanyaan bergaya Staff (`uji_pertanyaan_staf_40.csv`) dan pertanyaan di luar konteks | Ditulis tim secara terpisah dari data latih. **Penulis dan cara penyusunan dilengkapi oleh Farris** |
+| Korpus RAG (`data/korpus/prosedur_stok.md`) | Disusun tim dari Project Plan, isinya dikonfirmasi PIC AkutuSocks |
+| Model bahasa untuk jawaban | Gemini API (Google), model `gemini-3.5-flash-lite` |
+| Model embedding | `gemini-embedding-001` (Google) |
+| Vector database | FAISS (`faiss-cpu`) |
+| Library | FastAPI, Uvicorn, Pydantic, python-dotenv, scikit-learn, joblib, NumPy, google-genai, pandas dan matplotlib (hanya untuk evaluasi) |
+
+Model intent dilatih sendiri; Gemini tidak menggantikannya.
