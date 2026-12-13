@@ -1,0 +1,22 @@
+{
+  "model": "gemini-embedding-001",
+  "dim": 768,
+  "hash_korpus": "e275f7e030c6d0f6ce5f5ff5ef7787aacdcc1cfb119f0e53dfe33ba822637d6d",
+  "ids": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15"
+  ]
+}

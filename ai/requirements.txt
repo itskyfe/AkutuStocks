@@ -1,0 +1,8 @@
+fastapi==0.165.0
+uvicorn[standard]>=0.30
+pydantic==2.14.4
+python-dotenv==1.2.4
+google-genai==3.6.1
+scikit-learn==1.6.1
+joblib>=1.5
+faiss-cpu>=1.11

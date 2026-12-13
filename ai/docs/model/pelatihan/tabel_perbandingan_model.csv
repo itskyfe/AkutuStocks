@@ -1,0 +1,6 @@
+Model,CV macro-F1
+LR baseline (C=1),0.9379
+"SVM baseline (C=1, dikalibrasi)",0.9508
+LR tuned,0.9547
+SVM tuned (dikalibrasi),0.9508
+ComplementNB tuned,0.8981

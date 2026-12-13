@@ -1,0 +1,22 @@
+[
+  {
+    "text": "stok kaos kaki motif X di gudang 2 berapa?",
+    "intent_diharapkan": "cek_stok"
+  },
+  {
+    "text": "kenapa jumlah di sistem beda sama hasil hitung fisik",
+    "intent_diharapkan": "status_selisih"
+  },
+  {
+    "text": "siapa yang terakhir ngubah data tas Eiger",
+    "intent_diharapkan": "riwayat_aktivitas"
+  },
+  {
+    "text": "gimana cara mencatat barang keluar?",
+    "intent_diharapkan": "prosedur_stok"
+  },
+  {
+    "text": "bagaimana cara membuat kue brownies",
+    "intent_diharapkan": "di_luar_konteks"
+  }
+]

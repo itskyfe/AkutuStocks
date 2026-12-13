@@ -1,0 +1,1753 @@
+﻿text,intent,split
+"halo, selisih PROD-181295 sudah beres belum gan",status_selisih,latih
+tolong langkah membuat penyesuaian stk yaa,prosedur_stok,latih
+"halo, cek status selisih Scholar Footwear Flight Classic Zephyr",status_selisih,latih
+woi bagaimana cara mengekspor laporan?,prosedur_stok,latih
+tlg slsh Scholar Footwear Trailblazer yg msh kebuka apa aja yaa,status_selisih,latih
+kak siapa yg boleh menghapus barang tlg,prosedur_stok,latih
+tlg gdg mana yg stok PROD-161819 paling sedikit yaa,cek_stok,latih
+"halo, history Scholar Footwear Boot Collection Woodland di gudang a ya",riwayat_aktivitas,latih
+kak kalo aktivitas ditolak spv hrs gmn ya,prosedur_stok,latih
+min gudang mana yang stok PROD-165932 paling sedikit gan,cek_stok,latih
+"halo, cara memasang aplikasi kasir di toko baru gan",di_luar_konteks,latih
+kode PROD-141953 stoknya tinggal brp ya,cek_stok,latih
+coba slsh brg PROD-129490 udh dicek ulang blm tolong,status_selisih,latih
+tlg lihat siapa yg mengubah PROD-169352 hari ini please,riwayat_aktivitas,latih
+"permisi, brg apa yg stknya tipis di gdg B please",cek_stok,latih
+coba history stk PROD-106598 nih,riwayat_aktivitas,latih
+bang ada slsh baru gk di gdg b dong,status_selisih,latih
+bisa tolong selisih Junior Apparel Cozy Pullovers yang masih terbuka apa saja nih,status_selisih,latih
+kpn PROD-190496 terakhir keluar yaa,riwayat_aktivitas,latih
+coba hitsory stok PROD-165941 thx,riwayat_aktivitas,latih
+tampilkan semua aktviitas yg masih diajukan yaa,riwayat_aktivitas,latih
+tlg cuaca hr ini gmn gan,di_luar_konteks,latih
+tlg gmn cara berjualan lewat whatsapp tolong,di_luar_konteks,latih
+"halo, bagaimana cara mengisi haisl hitung fisik thx",prosedur_stok,latih
+jadwal bioskop malam ini dong,di_luar_konteks,latih
+min cara menambah barang baru ke daftar ya,prosedur_stok,latih
+catatan perpindahan Texlon Men's Ankle Length Socks antar gudang,riwayat_aktivitas,latih
+"permisi, brp ongkos kirim ke jakarta",di_luar_konteks,latih
+bisa tolong selisih stok Camey Men's Quarter Length Socks #YBZ3T di gdg C berapa sekarang,status_selisih,latih
+apa yang harus dilakukan kalau aktivitas saya ditolak spv tolong,prosedur_stok,latih
+kak lihat siapa yang mengubah FKS-SOCEJPT5YDSZ7QQP hari ini thx,riwayat_aktivitas,latih
+tlg siapa pemenang pilaa dunia terakhir yaa,di_luar_konteks,latih
+cara menambah barang baru ke daftar min,prosedur_stok,latih
+bang cek apakah PROD-166172 cocok dengan kasir yaa,status_selisih,latih
+kak daftar selisih yang menunggu validasi?,status_selisih,latih
+tlg stk PROD-123534 di gdg b cukup gk nih,cek_stok,latih
+woi buatkan caption instagram untuk produk tolong,di_luar_konteks,latih
+coba slsh Junior Apparel Cozy Pullovers Varied gmn statusnya sekarang,status_selisih,latih
+bang sisa PROD-169470 berapa,cek_stok,latih
+tolong hitung 125 dikali 8 nih,di_luar_konteks,latih
+"permisi, selisih di gdg A yang blm selesai ada brp dong",status_selisih,latih
+kak cara menambah brg baru ke daftar yaa,prosedur_stok,latih
+coba selisih di gudang c sudah beres belum thx,status_selisih,latih
+coba cara mengaktifkan akun lewat email gan,prosedur_stok,latih
+woi siapa supplier termurah untuk kaos kaki yaa,di_luar_konteks,latih
+tlg stok total Junior Apparel Crop Pants berapa yaa,cek_stok,latih
+lht riwayat Femme Footwear Trailblazer Zephyr di gudang a,riwayat_aktivitas,latih
+tinggal berapa Mode Men's Floral Print Crew Length Socks #ADJA5 di gdg A yaa,cek_stok,latih
+bang aktiivtas staff di gudang a tadi apa aja min,riwayat_aktivitas,latih
+tolong ada stok Femme Footwear Trailbalzer Zephyr atau sudah habis?,cek_stok,latih
+kode PROD-181249 stoknya tinggal berapa min,cek_stok,latih
+"permisi, barang mana yang selisihnya paling besar gan",status_selisih,latih
+"permisi, selisih di gdg A yang belum selesai ada berapa sekarang",status_selisih,latih
+tlg selisih mana yang perlu saya validasi thx,status_selisih,latih
+bisa tolong cek stok PROD-156277 please,cek_stok,latih
+min brg mana yg stoknya di bawah minimum tolong,cek_stok,latih
+bisa tolong bagaimana cara berjualan lewat whatsapp,di_luar_konteks,latih
+"permisi, info stok PROD-159575 di gudang c?",cek_stok,latih
+"halo, cara menolak aktivitas staff bagi spv",prosedur_stok,latih
+"halo, riwayat retur HANS Men's Crew Length Socks #DGFMF gan",riwayat_aktivitas,latih
+bisa tlg gmn cara membuat akun staff,prosedur_stok,latih
+cara membuat logo toko ya,di_luar_konteks,latih
+bisa tolong kapan saya harus membuat penyesuaian stok thx,prosedur_stok,latih
+"permisi, riwayat penyesuaian stok Pumpkin Patch Baby Girl's, Baby Boy's Self Design Crew Length Socks",riwayat_aktivitas,latih
+tlg slsh Femme Footwear Boot Collection yang masih terbuka apa saja please,status_selisih,latih
+coba aktviitas staff di gudang a tadi apa aja sekarang,riwayat_aktivitas,latih
+mba tampilkan semua selisih yg belum selesai please,status_selisih,latih
+tlg brg apa yg stknya tipis di gdg B sekarang,cek_stok,latih
+mba kenapa stok PROD-112071 beda dengan kasir pintar gan,status_selisih,latih
+coba apa arti status diajukan diterima dan ditolak?,prosedur_stok,latih
+woi berapa harga sepatu di tokopedia yaa,di_luar_konteks,latih
+bisa tolong history brg PROD-172108 gmn ya,riwayat_aktivitas,latih
+slsh Scholar Footwear Trailblazer yg msh kebuka apa aja min,status_selisih,latih
+bang ajarkan saya bahasa jepang dong,di_luar_konteks,latih
+tlg laporan keuangan bulan lalu min,di_luar_konteks,latih
+"permisi, cek ketersediaan PROD-179268 dong",cek_stok,latih
+kak barang apa yang stoknya kosong tolong,cek_stok,latih
+buat jadwal belajar bahasa inggris nih,di_luar_konteks,latih
+min barang apa yang perlu direstok di gdg A,cek_stok,latih
+mba kapan stok dianggap menipis min,prosedur_stok,latih
+"halo, cuaca hr ini gmn ya",di_luar_konteks,latih
+min apa yg terjadi kalau brg keluar melebihi stk min,prosedur_stok,latih
+cara mengaktifkan akun lewat email,prosedur_stok,latih
+coba tolong cek jumlah stok Mode Men's Floral Print Crew Length Socks #QKHV2 di gudang b tolong,cek_stok,latih
+"halo, bagaimana cara mengubah password ya",prosedur_stok,latih
+"halo, apa itu stk terverfiikasi please",prosedur_stok,latih
+tlg yg ditolak spv apa aja tolong,riwayat_aktivitas,latih
+mba killys Men's Solid No Show Socks #ZYSKX msh ada gk yaa,cek_stok,latih
+"permisi, bagaimana cara menghitung ulang stok fisik di gudang?",prosedur_stok,latih
+tlg history stok PROD-168773 yaa,riwayat_aktivitas,latih
+tolong tolong hitung diskon 20 persen dari 150000 dong,di_luar_konteks,latih
+min cara memperbaiki laptop yg lambat,di_luar_konteks,latih
+min selisih Scholar Footwear Canvas Styles yang masih terbuka apa saja,status_selisih,latih
+woi berapa harga sepatu di tokopedia ya,di_luar_konteks,latih
+coba prosedur memindahkan barang dari satu gudang ke gudang lain tolong,prosedur_stok,latih
+tolong siapa yg input brg msauk PROD-175422,riwayat_aktivitas,latih
+"permisi, Femme Footwear Boot Collection Plushfoot msh ada gk thx",cek_stok,latih
+history stok PROD-175922,riwayat_aktivitas,latih
+bisa tolong bagaimana cara menghitung ulang stok fisik di gudang min,prosedur_stok,latih
+mba lihat siapa yang mengubah PROD-184553 hari ini min,riwayat_aktivitas,latih
+"permisi, berapa selisih kasir pintar untuk Texlon Men's Mid-calf Length Socks thx",status_selisih,latih
+"permisi, kapan terakhir Pumpkin Patch Baby Girl's, Baby Boy's Self Design Crew Length Socks keular dari gudang a min",riwayat_aktivitas,latih
+jumlah slsh yang sudah selesai ada brp,status_selisih,latih
+bisa tolong cek status selisih Femme Footwear Trailblazer Varied,status_selisih,latih
+apa bedanya stok sistem dan stok fisik,prosedur_stok,latih
+woi siapa yang input barang masuk Femme Footwear Court Casual Zephyr ya,riwayat_aktivitas,latih
+woi siapa yang menolak aktivitas PROD-160853 thx,riwayat_aktivitas,latih
+woi catatan retur PROD-104234 gan,riwayat_aktivitas,latih
+brp kali Junior Apparel Crop Pants Zephyr keluar dr Gudang A bulan ini gan,riwayat_aktivitas,latih
+bang kapan stok fisik harus dihitung,prosedur_stok,latih
+tolong apa kabar hari ini tolong,di_luar_konteks,latih
+bang cara menolak aktivitas staff bagi spv sekarang,prosedur_stok,latih
+daftar selisih yang menunggu validasi sekarang,status_selisih,latih
+cara mebmuat kue bolu dong,di_luar_konteks,latih
+bisa tlg siapa yg menolak aktivitas PROD-168782 ya,riwayat_aktivitas,latih
+coba apa bedanya diajukan sm diterima please,prosedur_stok,latih
+bang slsh Femme Footwear Court Casual yg masih terbuka apa saja?,status_selisih,latih
+bang history brg PROD-175758 gmn yaa,riwayat_aktivitas,latih
+cara ganti password gmn nih,prosedur_stok,latih
+bisa tolong prosedur memindahkan barang dari satu gudang ke gudang lain sekarang,prosedur_stok,latih
+"halo, apa bedanya stok ssitem dan stok fisik?",prosedur_stok,latih
+apa arti status diajukan diterima dan ditolak?,prosedur_stok,latih
+"permisi, Femme Foowtear Trailblazer Swift Run ready gk di Gudang C please",cek_stok,latih
+woi apakah riwayat aktivitas bisa dihapus,prosedur_stok,latih
+"permisi, slsh Junior Apparel Crop Pants yg msh kebuka apa aja sekarang",status_selisih,latih
+bang stk PROD-180706 kok beda sm kasir pintar?,status_selisih,latih
+woi slsh Scholar Footwear Flight Classic Zephyr gmn statusnya nih,status_selisih,latih
+sisa PROD-160889 bearpa please,cek_stok,latih
+"permisi, brg mana yg selisihnya paling bsear",status_selisih,latih
+tlg lagu populer minggu ini,di_luar_konteks,latih
+tlg cara menambah barang baru ke daftar yaa,prosedur_stok,latih
+bang cara memasang aplikasi kasir di toko baru dong,di_luar_konteks,latih
+siapa yang input barang masuk Femme Footwear Court Casual Trident nih,riwayat_aktivitas,latih
+tlg info stk PROD-146038 di Gduang B gan,cek_stok,latih
+tolong cek Femme Footwear Court Casual Zephyr di Gudang A min,cek_stok,latih
+"permisi, Mode Men's Floral Print Crew Lentgh Socks #QKHV2 ready gak di Gudang A",cek_stok,latih
+tlg tampilkan riwayat perpindahan Mayor Men's Ankle Length Socks please,riwayat_aktivitas,latih
+kak selisih stok Mode Men's Floral Print Crew Length Socks #Z7QQP di Gudang C brp ya,status_selisih,latih
+"halo, lht riwayat Sonpra Men's Mid-calf Length Socks di gdg a nih",riwayat_aktivitas,latih
+bisa tolong stok killys Men's Solid No Show Socks #TSGBT aman please,cek_stok,latih
+ada stok HANS Men's Crew Length Socks #FATF4 atau sudah habis please,cek_stok,latih
+gmn cara mencatat brg masuk please,prosedur_stok,latih
+tlg bikinin caption ig thx,di_luar_konteks,latih
+kalo aktivitas ditolak spv hrs gmn ya,prosedur_stok,latih
+tampilin riwayat Scholar Footwear Court Casual Zephyr di gdg c,riwayat_aktivitas,latih
+"permisi, selisih kategori Femme Footwear Court Casual brp banyak min",status_selisih,latih
+min riwayat retur Scholar Footwear Trailblazer Feline nih,riwayat_aktivitas,latih
+mba slsh di Gudang C sudah beres belum,status_selisih,latih
+"min berapa selisih kasir pintar untuk Auraa Men's, Women's Solid No Show Socks gan",status_selisih,latih
+mba slsh Femme Footwear Boot Collection yg msh kebuka apa aja gan,status_selisih,latih
+kak cuaca hari ini bagaimana tolong,di_luar_konteks,latih
+"permisi, barang yang stoknya habis di gudang b apa saja ya",cek_stok,latih
+"halo, stok Femme Footwear Trailblazer Varied di gdg B berapa?",cek_stok,latih
+bisa tlg lihat stok Scholar Footwear Boot Collection Plushfoot per gudang gan,cek_stok,latih
+bisa tlg ada slsh baru gk di gdg B,status_selisih,latih
+min tolong catat penjualan hari ini?,di_luar_konteks,latih
+riwayat PROD-168473 bulan ini tolong,riwayat_aktivitas,latih
+"halo, cek sisa stok semua barang Junior Apparel Cozy Trousers nih",cek_stok,latih
+bang selisih PROD-169487 udh beres blm min,status_selisih,latih
+kak gmn cara jualan di tiktok dong,di_luar_konteks,latih
+mba ajarkan saya bahasa jepang nih,di_luar_konteks,latih
+"halo, siapa yg input brg masuk PROD-154479 ya",riwayat_aktivitas,latih
+siapa yang menyetujui aktivitas FKS-SOCE7732ARDEF7UF,riwayat_aktivitas,latih
+selisih Scholar Footwear Retro Legend yang masih terbuka apa saja sekarang,status_selisih,latih
+tolong cek jumlah stok Junior Apparel Printed Tees Varied di gudang a,cek_stok,latih
+tolong Mode Men's Floral Print Crew Length Socks #ADJA5 ready gak di Gudang A dong,cek_stok,latih
+siapa yang boleh menerima atau menolak aktivitas staff min,prosedur_stok,latih
+bagaimana cara mengunggah berkas kasir pintar tolong,prosedur_stok,latih
+tolong daftar brg yang gk ditemukan di berkas kasir pintar tlg,status_selisih,latih
+mba siapa yang terakhir menyesuaikan stok PROD-179243 nih,riwayat_aktivitas,latih
+kak siapa pemenang piala dunia terakhir gan,di_luar_konteks,latih
+min siapa yang menyeutjui aktivitas PROD-100358 tolong,riwayat_aktivitas,latih
+bagaimana cara mengekspor laporan nih,prosedur_stok,latih
+gimana cara mencatat retur dari pelanggan yaa,prosedur_stok,latih
+siapa yg terakhir ubah stk Scholar Footwear Sandals Varied ya,riwayat_aktivitas,latih
+tolong ada brp slsh yg masih terubka,status_selisih,latih
+"permisi, berapa selisih kasir pintar untuk killys Men's Solid No Show Socks #TSGBT ya",status_selisih,latih
+"permisi, tolong hitung diskon 20 persen dari 150000 tolong",di_luar_konteks,latih
+cek status slsh Junior Apparel Cozy Pullovers Varied,status_selisih,latih
+bisa tlg apa ibu kota prancis please,di_luar_konteks,latih
+cara mengaktifkan akun lewat email min,prosedur_stok,latih
+tlg bagaimana cara mengekspor laporan thx,prosedur_stok,latih
+woi cek ketersdeiaan PROD-179167,cek_stok,latih
+tlg stk PROD-163276 kok beda sm kasir pintar sekarang,status_selisih,latih
+catatan perpindahan Camey Men's Quarter Length Socks #5M4D3 antar gudang tolong,riwayat_aktivitas,latih
+woi lihat stok Scholar Footwear Canvas Styles Drifter per gudang please,cek_stok,latih
+tolong perubahan stok Femme Footwear Boot Collection Plushfoot minggu lalu tolong,riwayat_aktivitas,latih
+bisa tolong bagaimana cara membuat website dong,di_luar_konteks,latih
+tolong brp stk PROD-170961 di gdg A gan,cek_stok,latih
+bang gmn cara catat brg masuk please,prosedur_stok,latih
+coba tampilkan semua selisih yg blm selesai?,status_selisih,latih
+kak berapa sisa stok Scholar Footwear Hardcourt Zephyr ya,cek_stok,latih
+woi selisih Junior Apparel Crew Tees yang masih terbuka apa saja nih,status_selisih,latih
+"permisi, berapa sleisih kasir pintar untuk Scholar Footwear Boot Collection Plushfoot gan",status_selisih,latih
+status hitung ulang PROD-166367 gmiana min,status_selisih,latih
+min hasil pencocokan kasir pintar untuk PROD-172108 bagaimana dong,status_selisih,latih
+woi langkah membuat penyesuaian stk plaese,prosedur_stok,latih
+tlg cara ganti password gmn,prosedur_stok,latih
+bang gmn cara upload file kasir pintar min,prosedur_stok,latih
+tlg slsh brg PROD-165591 udh dicek ulang blm min,status_selisih,latih
+coba jumlah stok PROD-159671 sekraang ya,cek_stok,latih
+coba tampilkan aktivitas terakhir di Gudang A dong,riwayat_aktivitas,latih
+woi kapan stok fisik harus dihitung,prosedur_stok,latih
+"halo, tolong ringkas berita hari ini?",di_luar_konteks,latih
+tolong selisih mana yang perlu saya validasi?,status_selisih,latih
+min siapa yg input brg masuk PROD-169470 min,riwayat_aktivitas,latih
+"halo, aktivitas terakhir Junior Apparel Outer Shells di gudang b sekarang",riwayat_aktivitas,latih
+berapa selisih kasir pintar untuk Scholar Footwear Boot Collection Plushfoot,status_selisih,latih
+bisa tlg gmn cara mengunggah berkas kasir pintar,prosedur_stok,latih
+mba lihat siapa yang mengubah PROD-160856 hari ini,riwayat_aktivitas,latih
+bang riwayat retur Mode Men's Floral Print Crew Length Socks #JGVYU tolong,riwayat_aktivitas,latih
+min sipaa pemilik toko pesaing?,di_luar_konteks,latih
+bang slsh Junior Apparel Printed Tees yg msh kebuka apa aja yaa,status_selisih,latih
+"halo, bagaimana cara membuat website",di_luar_konteks,latih
+min apa bedanya stok sistem dan stok fisik gan,prosedur_stok,latih
+woi kapan stok dianggap menipis,prosedur_stok,latih
+tlg aktivitas staff di gudang c tadi apa aja nih,riwayat_aktivitas,latih
+tlg rekomen resto enak dong min,di_luar_konteks,latih
+tlg tolong hitung diskon 20 persen dari 150000 sekarang,di_luar_konteks,latih
+bagaimana cara membuat akun stfaf ya,prosedur_stok,latih
+bang cara ngitnug stk fisik gmn,prosedur_stok,latih
+tolong stok total Femme Footwear Court Casual berapa thx,cek_stok,latih
+mba barang yang stoknya habis di gdg C apa saja sekarang,cek_stok,latih
+tlg tampilkan riwayat perpindahan Femme Footwear Flight Classic Varied ya,riwayat_aktivitas,latih
+min selisih stok Femme Footwear Boot Collection Plushfoot di Gudang A berapa thx,status_selisih,latih
+mba slsh brg PROD-179178 udh dicek ulang blm nih,status_selisih,latih
+tlg apa bedanya diajukan sm diterima ya,prosedur_stok,latih
+kak apakah riwayat atkivitas bisa dihapus min,prosedur_stok,latih
+min slsh Scholar Footwear Hardcourt yg msh kebuka apa aja,status_selisih,latih
+tlg catat penjualan hari ini thx,di_luar_konteks,latih
+tlg riwayat PROD-139834 bulan ini yaa,riwayat_aktivitas,latih
+brp total keuntungan minggu ini thx,di_luar_konteks,latih
+"halo, slsh Femme Footwear Modern Legend yg msh kebuka apa aja",status_selisih,latih
+kak tlg bikinin caption ig,di_luar_konteks,latih
+mba hasil pencocokan kasir pintar untuk PROD-152173 gmn thx,status_selisih,latih
+tlg ada slsh baru gk di gdg B min,status_selisih,latih
+"halo, lht riwayat Junior Apparel Outer Shells Varied di gdg c min",riwayat_aktivitas,latih
+bang selisih mana yang pelru saya validasi sekarang,status_selisih,latih
+woi berapa total keuntungan minggu ini gan,di_luar_konteks,latih
+siapa pemilik toko pesaing,di_luar_konteks,latih
+berapa kali Scholar Footwear Trailblazer Zephyr keluar dari gudang c bulan ini dong,riwayat_aktivitas,latih
+kak lht riwayat LefJord Men's Ankle Length Socks di gudang a?,riwayat_aktivitas,latih
+bisa tolong stok total Scholar Footwear Court Casual berapa,cek_stok,latih
+tlg brp stk PROD-169470 di gdg A dong,cek_stok,latih
+"halo, jumlah stk PROD-179243 skrg dong",cek_stok,latih
+coba gimana cara mencatat retur dari pelanggan?,prosedur_stok,latih
+"halo, ada selisih minus di gdg B gak ya",status_selisih,latih
+kak perubahan stk Junior Apparel Outer Shells Varied minggu lalu yaa,riwayat_aktivitas,latih
+min selisih FKS-SOCEGKQYHGGXAPGD statusnya apa sekarang yaa,status_selisih,latih
+"halo, tinggal berapa Junior Apparel Crop Pants Zephyr di Gudang B gan",cek_stok,latih
+sisa PROD-152565 berapa gan,cek_stok,latih
+rekomen resto enak dong skrg,di_luar_konteks,latih
+bisa tlg ada stok killys Men's Solid No Show Socks #TSGBT atau sudah habis nih,cek_stok,latih
+kpn Junior Apparel Gift Bundles Varied terakhir keluar dr gudang a please,riwayat_aktivitas,latih
+tlg perubahan stk Mayor Men's Crew Length Socks minggu lalu,riwayat_aktivitas,latih
+bagaimana cara mengubah password skrg,prosedur_stok,latih
+selisih apa yang masih menunggu hitung ulang tolong,status_selisih,latih
+berapa kali prored Men's Printed No Show Socks keluar dari gudang b bulan ini please,riwayat_aktivitas,latih
+min daftar barang yang tidak ditemukan di berkas kasir pintar?,status_selisih,latih
+"halo, cek sisa stk semua brg Femme Foowtear Court Casual tlg",cek_stok,latih
+bisa tolong cek status selisih Scholar Footwear Trailblazer Feline ya,status_selisih,latih
+"permisi, cara melihat catatan penolakan dari spv gan",prosedur_stok,latih
+mba stok PROD-160149 di gdg C cukup gak yaa,cek_stok,latih
+tlg gmn cara mengekspor laporan nih,prosedur_stok,latih
+tlg selisih PROD-157417 statusnya apa sekarang ya,status_selisih,latih
+riwayat penyesuaian stok Junior Apparel Crew Tees Varied ya,riwayat_aktivitas,latih
+woi total stk Junior Apparel Cozy Trousers Family Line di semua gdg skrg,cek_stok,latih
+tampilkan semua selisih yang belum selesai yaa,status_selisih,latih
+tlg bagaimana cara input stk fisik,prosedur_stok,latih
+kak selisih di Gudang C yang belum selesai ada berapa ya,status_selisih,latih
+min kapan terakhir NBA Women's Solid Ankle Length Socks keluar dr Gudang B ya,riwayat_aktivitas,latih
+tlg selisih stok Junior Apparel Cozy Pullovers Varied di Gudang C berapa sekarang,status_selisih,latih
+"halo, selisih PROD-123476 udh beres blm",status_selisih,latih
+total stok Scholar Footwear Hardcourt Zephyr di semua gudang gan,cek_stok,latih
+mba ceritakan lelucon lucu,di_luar_konteks,latih
+mba kenapa stok FKS-SOCEJPT5BGXPBZKG beda dengan kasir pintar?,status_selisih,latih
+aktivitas staff di gudang b tadi apa aja sekarang,riwayat_aktivitas,latih
+brg apa yg stknya tipis di gdg C min,cek_stok,latih
+tlg kalo aktivitas ditolak spv hrs gmn yaa,prosedur_stok,latih
+lihat riwayat brg masuk di gdg C min,riwayat_aktivitas,latih
+"halo, siapa supplier termurah untuk kaos kaki ya",di_luar_konteks,latih
+lihat stok Scholar Footwear Trainer Zephyr per gdg ya,cek_stok,latih
+bang ada brp slsh yg belum dicek ya,status_selisih,latih
+coba selisih di gudang b yg belum selesai ada berapa gan,status_selisih,latih
+kpn PROD-129490 terakhir dicek?,riwayat_aktivitas,latih
+bang selisih kategori Scholar Footwear Boot Collection berapa banyak tolong,status_selisih,latih
+tlg jumlah slsh yg sudah selesai ada brp,status_selisih,latih
+"halo, barang apa yang stoknya kosong min",cek_stok,latih
+gmn cara upload file kasir pintar thx,prosedur_stok,latih
+bang tlg ringkas berita hari ini,di_luar_konteks,latih
+tlg cara menghitung pajak penjualan gan,di_luar_konteks,latih
+tlg catatan penyesuaian di gdg A tolong,riwayat_aktivitas,latih
+siapa pemilik toko pesaing tolong,di_luar_konteks,latih
+coba tolong cek jumlah stok Scholar Footwear Boot Collection Woodland di Gudang B,cek_stok,latih
+kak riwayat retur Scholar Footwear Court Casual Trident ya,riwayat_aktivitas,latih
+tolong gmn cara catat brg masuk,prosedur_stok,latih
+yg ditolak spv apa aja nih,riwayat_aktivitas,latih
+bang apa ibu kota prancis min,di_luar_konteks,latih
+"permisi, cara menghitung pajak penjualan",di_luar_konteks,latih
+gdg mana yang stk PROD-134867 paling sedikit thx,cek_stok,latih
+coba gmn cara catat brg masuk gan,prosedur_stok,latih
+woi cara menolak aktivitas staff bagi spv skrg,prosedur_stok,latih
+bisa tlg hasil pencocokan kasir pintar untuk PROD-190487 gmn dong,status_selisih,latih
+tips menata etalase toko gan,di_luar_konteks,latih
+siapa yang terakhir menyesuaikan stok PROD-138968 tlg,riwayat_aktivitas,latih
+mba bagaimana cara mencatat barang masuk,prosedur_stok,latih
+bang cara ganti password gmn tlg,prosedur_stok,latih
+apa yang dimaksud minimum stok,prosedur_stok,latih
+kak lht riwayat Femme Footwaer Modern Legend Summit di gdg A sekarang,riwayat_aktivitas,latih
+mba siapa yang boleh menerima atau menolak aktivitas staff min,prosedur_stok,latih
+tolong prosedur memindahkan barang dari satu gudang ke gudang lain,prosedur_stok,latih
+woi aktivitas staff hari ini apa saja tlg,riwayat_aktivitas,latih
+tolong tampiklan riwayat perpindahan Femme Footwear Flight Classic Varied gan,riwayat_aktivitas,latih
+"permisi, apa ibu kota prancis plaese",di_luar_konteks,latih
+"halo, siapa yang terakhir menyesuaikan stok FKS-SOCEHDGFUMY5M4D3?",riwayat_aktivitas,latih
+tolong kalo aktivitas ditolak spv hrs gmn tolong,prosedur_stok,latih
+kapan saya haurs membuat penyesuaian stok dong,prosedur_stok,latih
+tolong bagaimana cara membuat iklan di instagram tlg,di_luar_konteks,latih
+tlg brg yg stoknya habis di Gudang A apa saja nih,cek_stok,latih
+tolong hasil pencocokan kasir pintar untuk PROD-165563 bagaimana dong,status_selisih,latih
+bang sisa brg Kaos Kaki di gdg A brp tolong,cek_stok,latih
+bang barang mana yang stoknya di bawah minmium gan,cek_stok,latih
+cek status slsh Scholar Footwear Trailblazer Swift Run ya,status_selisih,latih
+history stok PROD-162214 yaa,riwayat_aktivitas,latih
+tlg gmn cara mengubah password,prosedur_stok,latih
+history HANS Men's Crew Length Socks #DJY33 di gdg A yaa,riwayat_aktivitas,latih
+kak tolong cek jumlah stok Scholar Footwear Hardcourt Zephyr di gudang a nih,cek_stok,latih
+"permisi, cek stok FKS-SOCEGGMEN3VUAKTK",cek_stok,latih
+min gimana cara mencatat retur dr pelanggan,prosedur_stok,latih
+tlg kenapa aktivitas saya berstatus diajukan dong,prosedur_stok,latih
+woi kenapa stk PROD-175965 beda dgn kasir pintar,status_selisih,latih
+woi brg mana yg selisihnya paling besar nih,status_selisih,latih
+"permisi, cara menolak aktivitas satff bagi spv tolong",prosedur_stok,latih
+bisa tolong apa ibu kota prancis sekarang,di_luar_konteks,latih
+bang bagaimana cara deep clenaing gudang nih,di_luar_konteks,latih
+brp sisa stk Mode Men's Floral Print Crew Length Socks #4BHWE tlg,cek_stok,latih
+bisa tlg slsh Scholar Footwear Retro Legend yg msh kebuka apa aja,status_selisih,latih
+kak stk fisik Scholar Footwear Boot Collection Woodland sm dengan catatan gk thx,status_selisih,latih
+bisa tolong slsh brg PROD-188459 udh dicek ulang blm ya,status_selisih,latih
+tolong siapa supplier termurah untuk kaos kaki min,di_luar_konteks,latih
+min siapa yg menyeutjui aktivitas PROD-179160 dong,riwayat_aktivitas,latih
+gmn cara melihat riwayat brg thx,prosedur_stok,latih
+woi aktivitas terakhir Femme Footwear Trailblazer di gdg C,riwayat_aktivitas,latih
+bang gmn cara input stk fisik gan,prosedur_stok,latih
+mba lagu populer mniggu ini nih,di_luar_konteks,latih
+kak tolong catat penjualan hari ini tolong,di_luar_konteks,latih
+min brp stk PROD-101296 di gudang a tolong,cek_stok,latih
+min tolong ringkas berita hari ini dong,di_luar_konteks,latih
+kak stok HANS Men's Crew Length Socks #FATF4 aman?,cek_stok,latih
+"permisi, cara menghitung pajak penjualan nih",di_luar_konteks,latih
+kak cek stok PROD-170826?,cek_stok,latih
+daftar selisih yang menunggu validasi ya,status_selisih,latih
+bisa tlg cuaca hari ini gmn dong,di_luar_konteks,latih
+mba bagaimana cara mengatur jadwal shift karyawan min,di_luar_konteks,latih
+"halo, selisih apa yang masih menunggu hitung ulang",status_selisih,latih
+tolong stok Scholar Footwear Trailblazer Swift Run aman sekarang,cek_stok,latih
+mba stk PROD-163821 kok beda sm kasir pintar gan,status_selisih,latih
+"permisi, stk PROD-170557 kok beda sm kasir pintar please",status_selisih,latih
+tlg buatkan caption instagram untuk produk?,di_luar_konteks,latih
+"halo, slsh brg PROD-158672 udh dicek ulang blm nih",status_selisih,latih
+mba barang yang stoknya habis di gudang a apa saja min,cek_stok,latih
+min history Texlon Men's Mid-calf Length Scoks di Gudang C,riwayat_aktivitas,latih
+tolong bagaimana cara membuat ilkan di instagram,di_luar_konteks,latih
+"halo, kapan terakhir killys Men's Solid No Show Scoks #TBXHS keluar dari gudang b",riwayat_aktivitas,latih
+cara menloak aktivitas staff bagi spv?,prosedur_stok,latih
+coba sisa PROD-142514 berapa ya,cek_stok,latih
+prored Men's Printed No Show Socks ready gk di gdg A ya,cek_stok,latih
+coba total stok Femme Footwear Trailblazer Equilibrium di semua gudang sekarang,cek_stok,latih
+buatkan caption instagram untuk produk?,di_luar_konteks,latih
+tolong catatan reutr PROD-175760 please,riwayat_aktivitas,latih
+siapa yang terakhir menyesuaikan stok PROD-184561,riwayat_aktivitas,latih
+bisa tolong bagaimana prosedur opname stok min,prosedur_stok,latih
+tolong yg ditolak spv apa aja please,riwayat_aktivitas,latih
+woi aktivitas terakhir Scholar Footwear Canvas Styles di gdg C,riwayat_aktivitas,latih
+woi cek Junior Apparel Light Shells Varied di gdg a,cek_stok,latih
+"permisi, apa bedanya diajukan sm diterima please",prosedur_stok,latih
+coba tlg cek jumlah stk Junior Apparel Printed Tees Varied di gdg C,cek_stok,latih
+tolong kpn stok fisik harus dihitung,prosedur_stok,latih
+tinggal berapa Junior Apparel Printed Tees Varied di Gudang B thx,cek_stok,latih
+woi siapa yg menolak aktivitas PROD-166367 thx,riwayat_aktivitas,latih
+bisa tolong cara ganti password gmn yaa,prosedur_stok,latih
+history Junior Apparel Cozy Trousers Zephyr di Gudang C tolong,riwayat_aktivitas,latih
+history Scholar Footwear Hardcourt Zephyr di gudang c dong,riwayat_aktivitas,latih
+bang siapa yang input barang masuk SUNPLEON Men's Mid-calf Length Socks?,riwayat_aktivitas,latih
+woi aktivitas terakhir Scholar Footwear Flight Classic di Gudang C,riwayat_aktivitas,latih
+"halo, tlg buatkan puisi tentang hujan",di_luar_konteks,latih
+woi slsh di Gudang B sudah beres blm yaa,status_selisih,latih
+"permisi, cara menghitung pajak penjualan skrg",di_luar_konteks,latih
+tlg cek apakah PROD-175317 cocok dgn kasir,status_selisih,latih
+riwayat penyesuaian stok Junior Apparel Trousers Varied yaa,riwayat_aktivitas,latih
+tlg dafatr barang yang tidak ditemukan di berkas kasir pintar,status_selisih,latih
+kak gmn cara jualan di tiktok,di_luar_konteks,latih
+tlg siapa yg menyetujui aktivitas PROD-167187,riwayat_aktivitas,latih
+tlg ada barang yang jumlahnya beda dengan kaisr pintar?,status_selisih,latih
+woi stok total Femme Footwear Retro Legend berapa yaa,cek_stok,latih
+tolong stok Texlon Men's Ankle Length Socks aman yaa,cek_stok,latih
+tlg cara membuat kue bolu ya,di_luar_konteks,latih
+"permisi, cara ganti password gmn please",prosedur_stok,latih
+coba resep nasi goreng yang enak sekarang,di_luar_konteks,latih
+tolong apa yang terjadi kalau barang keluar melebihi stok,prosedur_stok,latih
+daftar barnag yang tidak ditemukan di berkas kasir pintar yaa,status_selisih,latih
+"halo, gmn cara catat brg masuk thx",prosedur_stok,latih
+tolong aktivitas terakhir Scholar Footwear Boot Collection di Gudang B tolong,riwayat_aktivitas,latih
+coba kapan terakhir Mayor Men's Mid-calf Length Socks keluar dari gudang c,riwayat_aktivitas,latih
+tlg ringkas berita hari ini,di_luar_konteks,latih
+woi kpn stok dianggap menipis?,prosedur_stok,latih
+bisa tolong history Texlon Men's Mid-calf Lentgh Socks di Gudang C min,riwayat_aktivitas,latih
+coba ada slsh baru gk di gdg B,status_selisih,latih
+jumlah selisih yang sudah selesai ada berapa dong,status_selisih,latih
+coba stok PROD-139834 di gdg A cukup gak dong,cek_stok,latih
+min perubahan stok Scholar Footwear Hardcourt Zephyr minggu lalu gan,riwayat_aktivitas,latih
+mba bagaimana cara mengekspor laporan tolong,prosedur_stok,latih
+"halo, slsh Kaos Kaki yg msh kebuka apa aja dong",status_selisih,latih
+bang histroy stok PROD-175758 ya,riwayat_aktivitas,latih
+woi gmn cara mengekspor lapoarn thx,prosedur_stok,latih
+tlg tampilkan semua selisih yang belum selesai,status_selisih,latih
+"permisi, cara memperbaiki laptop yang lambat sekarang",di_luar_konteks,latih
+coba sisa PROD-157428 brp gan,cek_stok,latih
+min gudang mana yang stok PROD-184561 paling sedikit,cek_stok,latih
+tolong siapa yg input barang masuk Sonpra Men's Mid-calf Length Socks thx,riwayat_aktivitas,latih
+bisa tolong daftar selisih yang menunggu validasi min,status_selisih,latih
+aktivitas staff hari ini apa saja gan,riwayat_aktivitas,latih
+cara memperbaiki laptop yang lambat,di_luar_konteks,latih
+mba siapa pemliik toko pesaing yaa,di_luar_konteks,latih
+bagaimana cara mengunggah berkas kasir pintar dong,prosedur_stok,latih
+kalo aktivitas ditolak spv hrs gmn?,prosedur_stok,latih
+cek slsh Junior Apparel Crew Tees Zephyr dong ya,status_selisih,latih
+stk Junior Apparel Printed Tees Varied brp nih,cek_stok,latih
+tolong kapan stk dianggap menipis,prosedur_stok,latih
+coba cek status selisih Junior Apparel Miscellany Varied yaa,status_selisih,latih
+bagaimana cara berjaulan lewat whatsapp gan,di_luar_konteks,latih
+coba stok Femme Footwear Traliblazer Swift Run aman nih,cek_stok,latih
+woi gudang mana yang stok Mode Men's Floral Print Crew Length Socks #JGVYU paling banyak thx,cek_stok,latih
+lihat riwayat barang masuk di gudang a,riwayat_aktivitas,latih
+mba cara ngitung stk fisik gmn tlg,prosedur_stok,latih
+"permisi, cara membuat kue bolu yaa",di_luar_konteks,latih
+bang siapa yg input brg masuk PROD-166163 toolng,riwayat_aktivitas,latih
+kalo aktivitas ditolak spv hrs gmn please,prosedur_stok,latih
+bisa tolong hasil pencocokan kasir pintar untuk PROD-154466 bagaimana min,status_selisih,latih
+bisa tolong siapa yang terakhir menyesuaikan stok PROD-100359 nih,riwayat_aktivitas,latih
+woi berapa ongkos kirim ke jakarta tolong,di_luar_konteks,latih
+woi bagaimana cara menguabh password sekarang,prosedur_stok,latih
+coba ada stok Junior Apparel Printed Tees Varied atau sudah habis ya,cek_stok,latih
+"halo, tolong hitung diskon 20 persen dari 150000 sekarang",di_luar_konteks,latih
+tlg gudang mana yang stok FKS-SOCEGHEYK3GZHHEP paling sedikit min,cek_stok,latih
+bang apa tren fashion tahun ini min,di_luar_konteks,latih
+"permisi, ada berapa selisih yang masih terbuka min",status_selisih,latih
+bisa tolong selisih di gudang a sudah beres belum nih,status_selisih,latih
+"permisi, Mayor Men's Ankle Length Socks abis gk di gdg A thx",cek_stok,latih
+coba cek Mode Men's Floral Print Crew Length Socks #QKHV2 di Gudang C dong,cek_stok,latih
+lihat aktivitas staff di Guadng B kmrn gan,riwayat_aktivitas,latih
+min tinggal brp Junior Apparel Crop Pants Varied di gdg A min,cek_stok,latih
+bang slsh Junior Apparel Light Shells yg msh kebuka apa aja,status_selisih,latih
+bang catatan perpindahan NBA Women's Solid Ankle Length Socks antar gudang tolong,riwayat_aktivitas,latih
+bang tlg hitung 125 dikali 8 ya,di_luar_konteks,latih
+bang liaht siapa yg mengubah PROD-165077 hari ini nih,riwayat_aktivitas,latih
+tlg bikinin caption ig nih,di_luar_konteks,latih
+mba resep nasi goreng yg enak?,di_luar_konteks,latih
+woi bagaimana cara mengubah password nih,prosedur_stok,latih
+kak cara melihat catatan penolakan dari spv?,prosedur_stok,latih
+info stok PROD-168094 di gdg A yaa,cek_stok,latih
+lht riwayat Reebok Men's Ankle Length Socks di gdg A,riwayat_aktivitas,latih
+"halo, gmn cara melihat riwayat brg skrg",prosedur_stok,latih
+kak barang mana yang stoknya di bawah minimum,cek_stok,latih
+bagaimana cara deep cleaning gudang min,di_luar_konteks,latih
+tampilkan semua aktivitas yg masih diajukan?,riwayat_aktivitas,latih
+mba bagaimana cara input stok fisik sekarang,prosedur_stok,latih
+woi perubahan stk Junior Apparel Cozy Trousers Zephyr minggu lalu?,riwayat_aktivitas,latih
+bang selisih PROD-100805 sudah beres belum nih,status_selisih,latih
+stok Scholar Footwear Canvas Styles Drifter di gudang a berapa,cek_stok,latih
+bisa tolong selisih apa yang masih menunggu hitung ulang?,status_selisih,latih
+bang brp stk PROD-138970 di gudang a min,cek_stok,latih
+tlg berapa pcs Junior Apparel Trousers Varied yang tresedia ya,cek_stok,latih
+bang berapa harga sepatu di tokopedia min,di_luar_konteks,latih
+"permisi, siapa persiden indonesia skrg",di_luar_konteks,latih
+bisa tolong kapan hari libur nasional berikutnya?,di_luar_konteks,latih
+bisa tlg slsh brg PROD-153840 udh dieck ulang blm nih,status_selisih,latih
+coba siapa yg input brg masuk Scholar Footwear Trailblzaer Varied min,riwayat_aktivitas,latih
+tlg apa yang dimaksud minimum stok gan,prosedur_stok,latih
+min selisih kategori Scholar Footwear Sandals berapa banyak?,status_selisih,latih
+tlg stok fiisk Texlon Men's Mid-calf Length Socks sama dengan catatan gak,status_selisih,latih
+tlg langkah membuat penyesuaian stok?,prosedur_stok,latih
+min daftar barang yang tidak ditemukan di berkas kasir pintar min,status_selisih,latih
+"permisi, cek Femme Footwear Retro Legend Summit di Gudang A yaa",cek_stok,latih
+tlg gdg mana yg stok PROD-153840 paling sedikit,cek_stok,latih
+tlg cara menghitung pajak penjualan nih,di_luar_konteks,latih
+kak apa bedanya stok sistem dan stok fisik thx,prosedur_stok,latih
+min info stk PROD-171847 di gdg A skrg,cek_stok,latih
+coba cek status selisih Caemy Men's Quarter Length Socks #5M4D3 thx,status_selisih,latih
+berapa ongkos kirim ke jakarta,di_luar_konteks,latih
+"halo, riwayat PROD-160239 bulan ini sekarang",riwayat_aktivitas,latih
+bisa tolong siapa yang input barang masuk Scholar Footwear Trailblazer Feilne min,riwayat_aktivitas,latih
+tolong kenapa stok FKS-SOCEJPT5BGXPBZKG beda dengan kasir pintar dong,status_selisih,latih
+kak apa arti status selesai pada slsh thx,prosedur_stok,latih
+bisa tolong barang yang stoknya habis di Gudang C apa saja sekarang,cek_stok,latih
+bang kapan saya harus membuat penyesuaian stok,prosedur_stok,latih
+min rekomendasi tempat makan di samarinda please,di_luar_konteks,latih
+tlg cek status slsh Junior Apparel Outer Shells Varied?,status_selisih,latih
+"halo, apa tren fahsion tahun ini",di_luar_konteks,latih
+kak apa yang dimaksud minimum stok,prosedur_stok,latih
+min stok PROD-179167 gudang b ada berapa thx,cek_stok,latih
+tlg Junior Apparel Crop Pants Zephyr ready gak di gudang a sekarang,cek_stok,latih
+"permisi, cara mneolak aktivitas staff bagi spv min",prosedur_stok,latih
+kak rekomen resto enak dong tolong,di_luar_konteks,latih
+bang tinggal brp Schoalr Footwear Flight Classic Zephyr di Gudang C,cek_stok,latih
+"halo, gmn cara mengisi hasil hitung fisik thx",prosedur_stok,latih
+"halo, cek status selisih DOUBLE HORSE Men's Solid No Show Socks",status_selisih,latih
+mba history stok PROD-168840 sekarang,riwayat_aktivitas,latih
+coba siapa yang boleh menghapus barang,prosedur_stok,latih
+bisa tolong cara menolak aktivitas staff bagi spv gan,prosedur_stok,latih
+bisa tolong siapa yang input barang masuk Junior Apparel Trousers Varied gan,riwayat_aktivitas,latih
+min rekomen resto enak dong tlg,di_luar_konteks,latih
+coba gudang mana yang stok Mode Men's Floral Print Crew Length Scoks #Z7QQP paling banyak?,cek_stok,latih
+"permisi, barang mana yang selisihnya paling besar yaa",status_selisih,latih
+tlg sipaa yang boleh menghapus barang?,prosedur_stok,latih
+barnag yg stoknya habis di Gudang C apa saja dong,cek_stok,latih
+tlg siapa pemenang piala dunia terakhir sekarang,di_luar_konteks,latih
+min riwayat penyesuaian stok Junior Apparel Crop Pants Varied min,riwayat_aktivitas,latih
+tlg Mode Men's Floral Print Crew Length Socks #Z7QQP ada selisihnya gak thx,status_selisih,latih
+tolong bagaimana cara mengubah password,prosedur_stok,latih
+tlg aktivitas terakhir Femme Footwear Boot Collection di gdg B sekarang,riwayat_aktivitas,latih
+bisa tolong slsh Femme Footwear Trailblaezr Zephyr gmn statusnya please,status_selisih,latih
+"permisi, siapa yang menloak aktivitas FKS-SOCEGHM6JKRDJY33",riwayat_aktivitas,latih
+brp pcs Junior Apparel Trousers Varied yg tersedia thx,cek_stok,latih
+coba Scholar Footwear Sandals Varied msh ada gk nih,cek_stok,latih
+tlg history stk PROD-162214 thx,riwayat_aktivitas,latih
+min apa itu inflasi min,di_luar_konteks,latih
+tolong tampilkan aktivitas terakhir di Gudang A nih,riwayat_aktivitas,latih
+cara ngitung stk fisik gmn,prosedur_stok,latih
+tolong tlg hitung 125 dikali 8 ya,di_luar_konteks,latih
+kak brg mana yang sleisihnya paling besar yaa,status_selisih,latih
+woi rekomen resto enak dong skrg,di_luar_konteks,latih
+coba kapan saya harus membuat penyesuaian stok dong,prosedur_stok,latih
+bisa tlg tolong cek jumlah stk Femme Footwear Boot Collection Plushfoot di Gudang C min,cek_stok,latih
+bang daftar selisih yang menunggu validasi?,status_selisih,latih
+woi brp omzet kmrn yaa,di_luar_konteks,latih
+selisih FKS-SOCEJAC9BYVSNPTP sudah beres blm,status_selisih,latih
+gudang mana yang stok Scholar Footwear Sandals Varied paling banyak yaa,cek_stok,latih
+bang cara mengaktifkan akun lewat email ya,prosedur_stok,latih
+min rekomen retso enak dong,di_luar_konteks,latih
+tlg slsh Junior Apparel Light Shells yang masih terbuka apa saja gan,status_selisih,latih
+tlg lht riwayat Scholar Footwear Court Casual Trident di gudang b please,riwayat_aktivitas,latih
+"permisi, cara membuat logo toko yaa",di_luar_konteks,latih
+"halo, kapan stok dianggap menpiis",prosedur_stok,latih
+"permisi, tolong hitung diskon 20 persen dari 150000 yaa",di_luar_konteks,latih
+bisa tolong laporan keuangan bulan lalu gan,di_luar_konteks,latih
+mba apa yang dimaksud minimum stok,prosedur_stok,latih
+cek ketersediaan PROD-161861 nih,cek_stok,latih
+tolong buatkan puisi tentang hujan min,di_luar_konteks,latih
+"halo, buatkan caption instagram untuk produk yaa",di_luar_konteks,latih
+apa itu inflsai ya,di_luar_konteks,latih
+cara membuat kue bolu ya,di_luar_konteks,latih
+tlg apakah riwayat aktivitas bisa dihapus,prosedur_stok,latih
+cara membuat kue bolu thx,di_luar_konteks,latih
+"permisi, cek stok PROD-145911 sekarang",cek_stok,latih
+bisa tolong bagaimana cara input stok fisik,prosedur_stok,latih
+bisa tolong cara melihat catatan penolakan dr spv tlg,prosedur_stok,latih
+tlg cek sisa stok seuma brg Scholar Footwear Modern Legend ya,cek_stok,latih
+tlg gmn cara catat brg masuk,prosedur_stok,latih
+"permisi, siapa pemenang piala dunia terakhir ya",di_luar_konteks,latih
+ada slsh baru gk di gdg C sekarang,status_selisih,latih
+gmn cara catat brg masuk please,prosedur_stok,latih
+coba cek status selisih Junior Apparel Crew Tees Varied ya,status_selisih,latih
+coba selisih PROD-193600 statusnya apa sekarang thx,status_selisih,latih
+"permisi, berapa jmulah penduduk indonesia thx",di_luar_konteks,latih
+cara mencatat brg keluar gmn please,prosedur_stok,latih
+tolong Junior Apparel Printed Tees Varied abis gk di gdg A yaa,cek_stok,latih
+stk total Junior Apparel Miscellany berapa?,cek_stok,latih
+min lihat stok Mayor Men's Ankle Length Socks per gudang gan,cek_stok,latih
+selisih mana yang masih sedang dicek ulnag tolong,status_selisih,latih
+woi kapan tahun baru imlek dong,di_luar_konteks,latih
+min brg apa yg perlu direstok di Gudang B,cek_stok,latih
+lihat siapa yang mengubah FKS-SOCEJPT5YDSZ7QQP hari ini?,riwayat_aktivitas,latih
+coba siapa pemilik toko pesaing thx,di_luar_konteks,latih
+bisa tolong lihat stok Scholar Footwear Canvas Styles Drifter per gudang,cek_stok,latih
+catatan perpindahan Sonrpa Men's Mid-calf Length Socks antar gdg tolong,riwayat_aktivitas,latih
+tlg history stok FKS-SOCEGHFY7ZZ9G48G sekarang,riwayat_aktivitas,latih
+"permisi, barang mana yang selisihnya paling besar",status_selisih,latih
+kak tolong buatkan puisi tentang hujan gan,di_luar_konteks,latih
+coba aktivitas terakhir Scholar Footwear Modern Legend di gudang a sekarang,riwayat_aktivitas,latih
+tlg siapa yg menolak aktivitas PROD-190490 ya,riwayat_aktivitas,latih
+bang bagaimana cara menghitung ulang stok fisik di gudang gan,prosedur_stok,latih
+mba gmn cara julaan di tiktok tolong,di_luar_konteks,latih
+kak catatan penyesuaian di Gudang A dong,riwayat_aktivitas,latih
+woi tampilkan semua selisih yang belum selesai?,status_selisih,latih
+min jadwal bioskop malam ini sekarang,di_luar_konteks,latih
+"halo, kapan stok fisik harus dihitung please",prosedur_stok,latih
+woi perubahan stk Scholar Footwear Boot Collection Woodland minggu lalu tlg,riwayat_aktivitas,latih
+coba cara memasang aplikasi kasir di toko baru,di_luar_konteks,latih
+siapa yang menyetujui aktivitas PROD-159366 please,riwayat_aktivitas,latih
+min kpn stok dianggap menipis tlg,prosedur_stok,latih
+bisa tolong kode PROD-161870 stoknya tinggal berapa nih,cek_stok,latih
+sisa PROD-148304 berapa,cek_stok,latih
+min gmn cara upload file kasir pintar min,prosedur_stok,latih
+status hitung ulang PROD-124440 gimana tolong,status_selisih,latih
+mba kpn tahun baru imlek,di_luar_konteks,latih
+mba cara menghitung pjaak penjualan please,di_luar_konteks,latih
+"halo, kenapa stok PROD-167784 beda dengan kasir pintar yaa",status_selisih,latih
+tolong tolong tampilkan stok FKS-SOCEGMXG4JPEFDVC per gdg please,cek_stok,latih
+barang apa yang perlu direstok di gudang a nih,cek_stok,latih
+bang buat jadwal belajar bahasa inggris sekarang,di_luar_konteks,latih
+siapa yang terakhir menyesuaikan stk PROD-170535 thx,riwayat_aktivitas,latih
+aktivitas stfaf di gudang b tadi apa aja,riwayat_aktivitas,latih
+kak kenapa aktivitas saya berstatus diajukan ya,prosedur_stok,latih
+"halo, daftar barang yang tidak ditemukan di berkas kasir pintar min",status_selisih,latih
+coba daftar barang yang tidak ditemukan di berkas kasir pintar,status_selisih,latih
+bang ceritakan lelucon lucu tolong,di_luar_konteks,latih
+ada barang yang jumlahnya beda dengan ksair pintar gan,status_selisih,latih
+cek sisa stok semua brg Femme Footwear Boot Collection tolong,cek_stok,latih
+bang cek ketresediaan FKS-SOCEGGMEN3VUAKTK tolong,cek_stok,latih
+tlg stok PROD-164929 Gudang A ada berapa thx,cek_stok,latih
+coba ada berapa slsh yang maish terbuka?,status_selisih,latih
+woi daftar selisih yang menunggu validasi min,status_selisih,latih
+coba gmn cara jualan di tiktok sekarang,di_luar_konteks,latih
+woi kpn hari libur nasional berikutnya tlg,di_luar_konteks,latih
+lagu populer minggu ini please,di_luar_konteks,latih
+cuaca hari ini gmn tolong,di_luar_konteks,latih
+min brg apa yg stknya tipis di gdg C nih,cek_stok,latih
+ada berapa unit Mayor Men's Crew Length Socks di gdg C,cek_stok,latih
+"permisi, riwayat retur Scholar Footwear Court Casual Trident",riwayat_aktivitas,latih
+"halo, Junior Apparel Outer Shells Varied ada selisihnya gak tolong",status_selisih,latih
+tlg catat penjualan hari ini?,di_luar_konteks,latih
+woi gimana cara mencatat retur dr pelanggan,prosedur_stok,latih
+woi bagaimana cara input stok fisik,prosedur_stok,latih
+mba rwiayat PROD-170510 dong gan,riwayat_aktivitas,latih
+mba siapa pemenang piala dunia terakhir tolong,di_luar_konteks,latih
+"halo, total stok Junior Apparel Crop Pants Zephyr di semua gudang yaa",cek_stok,latih
+kpn PROD-163268 terakhir dicek thx,riwayat_aktivitas,latih
+cara membuat logo toko thx,di_luar_konteks,latih
+jadwal bioskop mlaam ini ya,di_luar_konteks,latih
+woi slsh Scholar Footwear Flight Classic Zephyr gmn statsunya gan,status_selisih,latih
+kak apa kabar hari ini ya,di_luar_konteks,latih
+coba tolong ringkas berita hari ini,di_luar_konteks,latih
+"permisi, kpn PROD-181844 treakhir dicek",riwayat_aktivitas,latih
+kak cara menambah brg baru ke daftar,prosedur_stok,latih
+"halo, toatl stok SUNPLEON Men's Mid-calf Length Socks di semua gudang",cek_stok,latih
+kak cara ngitung stk fisik gmn yaa,prosedur_stok,latih
+tampilkan semua selisih yang belum selesai nih,status_selisih,latih
+coba siapa yg menyetujui aktivitas FKS-SOCEJAC9BYVSNPTP,riwayat_aktivitas,latih
+woi selisih stok Femme Footwear Boot Collection Plushfoot di Gudang B berapa,status_selisih,latih
+woi apa yang dimaksud minmium stok,prosedur_stok,latih
+mba apa arti sttaus selesai pada selisih?,prosedur_stok,latih
+tlg cara membuat logo toko please,di_luar_konteks,latih
+barang mana yang selisihnya paling besar please,status_selisih,latih
+gmn cara catat brg masuk yaa,prosedur_stok,latih
+siapa yang mencatat barang keluar PROD-145803?,riwayat_aktivitas,latih
+coba cek apakah FKS-SOCEJPT5ZR5ADJA5 cocok dengan kasir nih,status_selisih,latih
+"halo, siapa pemilik toko pesaing min",di_luar_konteks,latih
+mba apa arti status selesai pada selisih,prosedur_stok,latih
+min selisih kategori Junior Apparel Crew Tees berapa banyak,status_selisih,latih
+tlg bagaimana cara mengisi hasil hitung fsiik gan,prosedur_stok,latih
+mba catatan retur PROD-154448,riwayat_aktivitas,latih
+siapa yang mencatat barang keluar PROD-146002 nih,riwayat_aktivitas,latih
+tlg stok fisik Scholar Footwear Trailblazer Equilibrium sm dgn cattaan gak yaa,status_selisih,latih
+cek apakah PROD-184460 cocok dengan kasir?,status_selisih,latih
+woi cara memperbaiki laptop yang lambat min,di_luar_konteks,latih
+tolnog rekomen resto enak dong min,di_luar_konteks,latih
+min catatan perpindahan Scholar Footwear Boot Collection Plushfoot antar gudang sekarang,riwayat_aktivitas,latih
+bisa tolong jumlah selisih yang sudah selesai ada berapa,status_selisih,latih
+bang lht riwayat Femme Footwear Retro Legend Summit di gudang a?,riwayat_aktivitas,latih
+tips menata etalsae toko dong,di_luar_konteks,latih
+cara ganti password gmn thx,prosedur_stok,latih
+bisa tolong stk PROD-170888 kok beda sm kasir pintar,status_selisih,latih
+bang aktivitas terakhir Junior Apparel Crop Pants di gdg C,riwayat_aktivitas,latih
+"permisi, cuaca hr ini gmn sekarang",di_luar_konteks,latih
+bisa tolong tolong catat penjualan hari ini,di_luar_konteks,latih
+bang catatan retur PROD-168858 nih,riwayat_aktivitas,latih
+mba cara memasang aplikasi kasir di toko baru nih,di_luar_konteks,latih
+woi siapa yg input brg masuk PROD-171024 nih,riwayat_aktivitas,latih
+bang bagaimana cara mencatat barang masuk,prosedur_stok,latih
+tolong history stok PROD-168535 yaa,riwayat_aktivitas,latih
+"permisi, gudang mana yang stok PROD-159671 paling sedikit",cek_stok,latih
+tlg selisih di gdg B sudah beres belum yaa,status_selisih,latih
+info stok PROD-162196 di gdg A,cek_stok,latih
+tolong brp kali Texlon Men's Ankle Length Socks keluar dr gdg A bulan ini yaa,riwayat_aktivitas,latih
+"halo, stk Junior Apparel Denim Classics Varied brp",cek_stok,latih
+bang catatan penyesuaian di gdg A ya,riwayat_aktivitas,latih
+tlg info stok PROD-106598 di Gudang A ya,cek_stok,latih
+tolong kapan terakhir Scholar Foowtear Retro Legend Summit keluar dari gdg C please,riwayat_aktivitas,latih
+bang cara ganti password gmn ya,prosedur_stok,latih
+min berapa jumlah penduduk indonesia gan,di_luar_konteks,latih
+apa yang terjadi kalau barang keluar melebihi stok dong,prosedur_stok,latih
+brp harga sepatu di tokopedia nih,di_luar_konteks,latih
+woi berapa sisa stok Junior Apparel Cozy Trousers Varied,cek_stok,latih
+mba apa arti status diajukan diterima dan ditolak nih,prosedur_stok,latih
+woi apa arti status selesai pada selisih yaa,prosedur_stok,latih
+tolong lihat siapa yang mengubah PROD-190490 hari ini ya,riwayat_aktivitas,latih
+coba bagaimana cara membuat website,di_luar_konteks,latih
+mba catatan penyesuaian di gdg B please,riwayat_aktivitas,latih
+apa itu stok terverifikasi min,prosedur_stok,latih
+bang gudang mana yang stok PROD-145803 paling sedikit?,cek_stok,latih
+coba kapan stok fisik harus dihitung thx,prosedur_stok,latih
+bang apa yg terjadi kalau brg keluar melebihi stk nih,prosedur_stok,latih
+coba daftar brg yg gk ditemukan di berkas kasir pintar thx,status_selisih,latih
+"permisi, bagaimana cara mengunggah berkas kasir pintar ya",prosedur_stok,latih
+tlg buatkan puisi tentang hujan dong,di_luar_konteks,latih
+"halo, barang mana yang stoknya di bawah minimum",cek_stok,latih
+tlg langkah membuat penyesuaian stok dong,prosedur_stok,latih
+min kapan terakhir Scholar Footwear Modern Legend Summit keluar dari gdg B gan,riwayat_aktivitas,latih
+woi history brg PROD-160856 gmn tolong,riwayat_aktivitas,latih
+coba bagaimana cara membuat website gan,di_luar_konteks,latih
+woi siapa yang mencatat barnag keluar PROD-181848 please,riwayat_aktivitas,latih
+bisa tolong berapa harga sepatu di toko sebelah dong,di_luar_konteks,latih
+min berapa ongkos kirim ke jakarta min,di_luar_konteks,latih
+bang bagaimana cara membuat akun staff dong,prosedur_stok,latih
+kak stok PROD-168793 di Gudang C ckuup gak,cek_stok,latih
+tolong siapa yg input barang masuk Junior Apparel Outer Shells Varied min,riwayat_aktivitas,latih
+min ada barang yg jumlahnya beda dgn kasir pintar yaa,status_selisih,latih
+"halo, cek ketersediaan PROD-100358",cek_stok,latih
+"halo, barang apa yang stoknya kosong sekarang",cek_stok,latih
+gmn cara jualan di tiktok,di_luar_konteks,latih
+woi bagaimana cara mengekspor laporan thx,prosedur_stok,latih
+siapa yang boleh menerima atau menolak aktivitas staff yaa,prosedur_stok,latih
+coba Scholar Footwear Modern Legend Summit msh ada gk thx,cek_stok,latih
+tolong Mayor Men's Mid-calf Length Socks abis gk di gudang a please,cek_stok,latih
+ada stok Femme Footwear Trailblazer Swift Run atau sudah habis thx,cek_stok,latih
+"halo, stok fisik Mode Men's Floral Print Crew Length Socks #QKHV2 sama dengan catatan gak gan",status_selisih,latih
+kak sipaa yg terakhir ubah stk Mode Men's Floral Print Crew Length Socks #Z7QQP please,riwayat_aktivitas,latih
+coba gmn cara membuat akun staff tolong,prosedur_stok,latih
+bang slsh brg PROD-160694 udh dicek ulang blm sekarang,status_selisih,latih
+mba gmn cara upload file kasir pintar,prosedur_stok,latih
+kak killys Men's Solid No Show Socks #TSGBT ada selisihnya gak,status_selisih,latih
+tlg aktivitas terakhir Junior Apparel Light Sehlls di gdg b gan,riwayat_aktivitas,latih
+tlg kapan PROD-168536 terakhir keluar please,riwayat_aktivitas,latih
+tlg cek ketresediaan PROD-168534,cek_stok,latih
+siapa yg input barang masuk Junior Apparel Crop Pants Zephyr,riwayat_aktivitas,latih
+tlg cek slsh Scholar Footwear Hardcourt Zephyr dong dong,status_selisih,latih
+min barang apa yang perlu direstok di gudang a,cek_stok,latih
+"permisi, bagaimana cara melihat riwayat barang?",prosedur_stok,latih
+bang apa yang terjadi kalau barang keluar melebihi stok ya,prosedur_stok,latih
+apa bedanya diajukan sm diterima thx,prosedur_stok,latih
+bang selisih apa yg masih menunggu hitung ulang,status_selisih,latih
+brp ongkos kirim ke jakarta,di_luar_konteks,latih
+coba berapa total keuntungan minggu ini dong,di_luar_konteks,latih
+tinggal berapa Junior Apparel Cozy Trousers Family Line di gudang b,cek_stok,latih
+"halo, bagaimana cara mencatat barang masuk",prosedur_stok,latih
+woi selisih Scholar Footwear Trainer yang masih terbuka apa saja nih,status_selisih,latih
+kak siapa yang boleh menghapus barang dong,prosedur_stok,latih
+bang riwayat retur Scholar Footwear Boot Collection Plushfoot min,riwayat_aktivitas,latih
+min kapan hari libur nasional berikutnya nih,di_luar_konteks,latih
+mba rkeomen resto enak dong,di_luar_konteks,latih
+woi stk Mayor Men's Mid-calf Length Socks brp,cek_stok,latih
+woi tinggal berapa Femme Footwear Retro Legend Summit di gdg C please,cek_stok,latih
+gmn cara catat brg masuk thx,prosedur_stok,latih
+siapa yg terakhir ubah stk Femme Footwear Boot Collection Plushfoot tolong,riwayat_aktivitas,latih
+"permisi, kpaan tahun baru imlek",di_luar_konteks,latih
+"halo, jadwal bioskop malam ini",di_luar_konteks,latih
+woi apa itu stok terverifikasi,prosedur_stok,latih
+min braang apa yang stoknya kosong,cek_stok,latih
+woi selisih PROD-188459 sudah beres belum tolong,status_selisih,latih
+mba stk Scholar Footwear Retro Legend Summit brp?,cek_stok,latih
+bang gmn cara catat brg masuk dong,prosedur_stok,latih
+berapa sisa stok Junior Apparel Light Shells Varied gan,cek_stok,latih
+bagaimana cara menghitung ulang stok fisik di gudang tolong,prosedur_stok,latih
+woi yg ditolak spv apa aja thx,riwayat_aktivitas,latih
+kak ceritakan lelucon lucu min,di_luar_konteks,latih
+"permisi, apa itu stok terverifikasi",prosedur_stok,latih
+mba tlg hitung 125 dikali 8 please,di_luar_konteks,latih
+"halo, stk Jnuior Apparel Crew Tees Varied brp skrg",cek_stok,latih
+min berapa ongkos kirim ke jakarta,di_luar_konteks,latih
+bagaimana cara melihat riwayat barang tolong,prosedur_stok,latih
+kak bagaimana cara menghitung ulang stok fisik di gudang ya,prosedur_stok,latih
+kapan saya harus membuat penyesuaian stok,prosedur_stok,latih
+bisa tolong berapa selisih kasir pintar untuk Femme Footwear Court Casual Zephyr gan,status_selisih,latih
+"halo, gudang mana yang stok Junior Apparel Miscellany Varied paling banyak gan",cek_stok,latih
+tloong kapan FKS-SOCEGHEYK3GZHHEP terakhir dicek,riwayat_aktivitas,latih
+min tolong ringkas berita hari ini tolong,di_luar_konteks,latih
+min slsh di gudang b yang bleum selesai ada berapa please,status_selisih,latih
+"permisi, cara menambah barang baru ke daftar",prosedur_stok,latih
+bang selsiih mana yang perlu saya validasi thx,status_selisih,latih
+woi apa yg harus dilakukan kalau atkivitas saya ditolak spv gan,prosedur_stok,latih
+min brp stk PROD-166362 di gdg b thx,cek_stok,latih
+tolong apa bedanya stok sistem dan stok fisik,prosedur_stok,latih
+woi info stok PROD-175389 di gudang b gan,cek_stok,latih
+min slsh Scholar Footwear Modern Legend Summit gmn statusnya tolong,status_selisih,latih
+riwayat retur Mode Men's Floral Print Crew Length Socks #JGVYU tolong,riwayat_aktivitas,latih
+woi stok PROD-168863 Gudang A ada berapa,cek_stok,latih
+bagaimana cara membuat iklan di instagram,di_luar_konteks,latih
+gmn cara jualan di tiktok yaa,di_luar_konteks,latih
+"permisi, apakah riwayat aktivitas bisa dihapus gan",prosedur_stok,latih
+Tolong tampilkan riwayat perpindahan barang dari Gudang 3 ke Gudang 2.,riwayat_aktivitas,latih
+gmn cara mbuat web?,di_luar_konteks,latih
+"udah input barang masuk Labubu keychain, lanjut apa lagi?",prosedur_stok,latih
+hrga okley holbrok di shope brp?,di_luar_konteks,latih
+Saya ingin mengetahui jumlah Nendoroid Miku yang tersisa.,cek_stok,latih
+cek qty kaos Uniqlo UT Pokemon gdg 1,cek_stok,latih
+Apakah hasil stok fisik gelang manik di Gudang 2 sesuai dengan data sistem?,status_selisih,latih
+gelng manik msh redy gk di gudamg 2,cek_stok,latih
+sisa beanie Carhartt tinggal berapa nih,cek_stok,latih
+brg keluar hari ini apa aja?,riwayat_aktivitas,latih
+Bagaimana langkah-langkah membuat kue bolu?,di_luar_konteks,latih
+cara opnam stok fisik gimna yaa,prosedur_stok,latih
+carabiner aluminium ori apa kw?,di_luar_konteks,latih
+bikinin caption jualan kaos erigoo,di_luar_konteks,latih
+aturan import data kasir pintar?,prosedur_stok,latih
+cara retur barang ke supplier gimana sih?,prosedur_stok,latih
+"stok fisik Stanley Quencher ketemu berapa, cocok gak?",status_selisih,latih
+kalo mau hapus data barang langkahnya apa aja?,prosedur_stok,latih
+sop barng rusk gmn?,prosedur_stok,latih
+prosedur ubah pw akun gmn?,prosedur_stok,latih
+ada selsih gak di rantay celana?,status_selisih,latih
+ada panduan buat ajuin penyesuaian stok gak?,prosedur_stok,latih
+masih ada kaos Uniqlo UT Pokemon gak?,cek_stok,latih
+selisih cincin titanium itu kurang atau lebih?,status_selisih,latih
+stok parfum HMNS di gudang dua berapa?,cek_stok,latih
+Apakah Stanley Quencher cocok dipakai ke acara formal?,di_luar_konteks,latih
+Apa saja syarat sebelum melakukan penyesuaian stok?,prosedur_stok,latih
+Apakah selisih slayer paisley sudah ditindaklanjuti oleh SPV?,status_selisih,latih
+Berapa total kasus selisih yang belum ditindaklanjuti?,status_selisih,latih
+siapa sih yang ngubah stok LEGO Orchid tadi?,riwayat_aktivitas,latih
+Oakley Holbrook lebih berapa ya dibanding data kasir?,status_selisih,latih
+"Berapa total stok blind box Crybaby di Gudang 1, Gudang 2, dan Gudang 3?",cek_stok,latih
+Apa yang harus saya lakukan jika data import tidak cocok?,prosedur_stok,latih
+stok tas Eiger di gudang 3 berapa?,cek_stok,latih
+"Setelah mencatat barang masuk Nendoroid Miku, apa langkah selanjutnya?",prosedur_stok,latih
+berapa slisih kaos uniqlo pokemn dgn kasir pintr,status_selisih,latih
+yang mindahin beanie Carhartt dari gudang 2 ke gudang 3 siapa?,riwayat_aktivitas,latih
+Apa perbedaan antara virus dan bakteri?,di_luar_konteks,latih
+Berapa harga tumbler Tuku di marketplace?,di_luar_konteks,latih
+slsh web vs kasir Labubu keychain?,status_selisih,latih
+sisa LEGO Orchid tinggal berapa nih,cek_stok,latih
+tumbler Tuku ready gak di gudang 1?,cek_stok,latih
+Kapan topi New Era akan merilis seri terbaru?,di_luar_konteks,latih
+Siapa yang melakukan penyesuaian stok pin Chiikawa?,riwayat_aktivitas,latih
+langkah ajukan penyesuaian stk?,prosedur_stok,latih
+belt y2k lgi viral gk,di_luar_konteks,latih
+Bagaimana mekanisme menangani barang hilang?,prosedur_stok,latih
+slisih lego orchit lebih apa kurang,status_selisih,latih
+siapa sih yang ngubah stok gelang manik tadi?,riwayat_aktivitas,latih
+Apa saja langkah menghapus data barang?,prosedur_stok,latih
+atran lapor aktifitas ke spv gmn,prosedur_stok,latih
+panduan ajuin penyesuain stok dong,prosedur_stok,latih
+Tolong tampilkan perbedaan jumlah carabiner aluminium antara sistem dan Kasir Pintar.,status_selisih,latih
+Tolong tampilkan perbedaan jumlah Funko Spider-Man antara sistem dan Kasir Pintar.,status_selisih,latih
+ada brang kurang gk di gudamg 2,status_selisih,latih
+liat histori stok blindbox crybabi,riwayat_aktivitas,latih
+siapa edit booster box Pokemon?,riwayat_aktivitas,latih
+bikinin caption jualan topi new eraa,di_luar_konteks,latih
+booster box Pokemon bagus gak sih menurut lu?,di_luar_konteks,latih
+ada brang kurang gk di gudan 1,status_selisih,latih
+"ada stok kaos Uniqlo UT Pokemon gak, kalo ada di gudang mana?",cek_stok,latih
+"stok fisik stiker Sanrio ketemu berapa, cocok gak?",status_selisih,latih
+tahapan tangani brg hilang?,prosedur_stok,latih
+histori pindah barang bulan ini dong,riwayat_aktivitas,latih
+cek qty Stanley Quencher G2,cek_stok,latih
+Bagaimana ketersediaan pin Chiikawa di Gudang 1?,cek_stok,latih
+habis ngeluarin kaos kaki Stance apa yang harus gue lakuin?,prosedur_stok,latih
+stok tote bag kanvas?,cek_stok,latih
+last update parfum HMNS kapan?,riwayat_aktivitas,latih
+kapan trakhir pin chikawa msuk?,riwayat_aktivitas,latih
+siapa yg trakhir mindahin blindbox crybabi,riwayat_aktivitas,latih
+yang mindahin Jibbitz Hello Kitty dari gudang 2 ke gudang 1 siapa?,riwayat_aktivitas,latih
+cek persedian labubu kycn,cek_stok,latih
+langkahnya apa aja buat lapor aktivitas ke spv?,prosedur_stok,latih
+stok kacamata Ray-Ban di gudang 3 berapa?,cek_stok,latih
+cincin titanium lagi viral gak sih?,di_luar_konteks,latih
+brg keluar bulan ini apa aja?,riwayat_aktivitas,latih
+review Labubu keychain?,di_luar_konteks,latih
+booster box Pokemon ready gak di gudang 1?,cek_stok,latih
+topi New Era ori apa kw?,di_luar_konteks,latih
+Apakah jumlah Funko Spider-Man di website sama dengan hasil stok fisik?,status_selisih,latih
+stok topi new eraa masi ada gak,cek_stok,latih
+yang mindahin beanie Carhartt dari gudang 3 ke gudang dua siapa?,riwayat_aktivitas,latih
+Apakah stok rantai celana sudah mencapai batas minimum?,cek_stok,latih
+Apa aktivitas terakhir yang tercatat pada Funko Spider-Man?,riwayat_aktivitas,latih
+riwayat keluar carabiner aluminium minggu ini,riwayat_aktivitas,latih
+log aktivitas Rina kemarin,riwayat_aktivitas,latih
+qty pin Chiikawa di G3?,cek_stok,latih
+aturannya kalo bikin penyesuaian stok gimana?,prosedur_stok,latih
+Tolong tampilkan perbedaan jumlah cincin titanium antara sistem dan Kasir Pintar.,status_selisih,latih
+Apa itu kecerdasan buatan?,di_luar_konteks,latih
+riwayt aktifitas topi new eraa dong,riwayat_aktivitas,latih
+kacamata Ray-Ban aman gak stoknya?,cek_stok,latih
+Nendoroid Miku tinggal berapa pcs ya?,cek_stok,latih
+kaos Uniqlo UT Pokemon ready gak di gudang 3?,cek_stok,latih
+Tampilkan seluruh perubahan stok booster box Pokemon hari ini.,riwayat_aktivitas,latih
+slsh web vs kasir parfum HMNS?,status_selisih,latih
+Apa saja syarat sebelum melakukan stok opname?,prosedur_stok,latih
+ada gak slayer pasley di gudang2? sisanya brp,cek_stok,latih
+Apakah selisih belt Y2K sudah ditindaklanjuti oleh SPV?,status_selisih,latih
+Siapa yang melakukan penyesuaian stok cincin titanium?,riwayat_aktivitas,latih
+stck kaos erigoo di gdung 3 brapa?,cek_stok,latih
+kaos Uniqlo UT Pokemon G3 ready?,cek_stok,latih
+gimana cara jago main mobile legends?,di_luar_konteks,latih
+stok belt y2k kok gak sama ama kasir pintar,status_selisih,latih
+"Setelah mencatat barang masuk carabiner aluminium, apa langkah selanjutnya?",prosedur_stok,latih
+Bagaimana cara membuat surat lamaran pekerjaan?,di_luar_konteks,latih
+histori pindah barang minggu ini dong,riwayat_aktivitas,latih
+barang keluar 7 hari terakhir apa aja?,riwayat_aktivitas,latih
+kok jumlah kaos Erigo oversized di aplikasi beda sama yang di rak?,status_selisih,latih
+Bagaimana ketentuan mencatat barang masuk?,prosedur_stok,latih
+bikinin caption jualan slayer pasley,di_luar_konteks,latih
+hrga kaos uniqlo pokemn di shope brp?,di_luar_konteks,latih
+prosedur ganti pasword gmna?,prosedur_stok,latih
+kapan trakhir funko spidrman msuk?,riwayat_aktivitas,latih
+cek persedian rantay celana,cek_stok,latih
+Tolong tampilkan total stok carabiner aluminium di seluruh gudang.,cek_stok,latih
+stat diajukan/diterima/ditolak artinya?,prosedur_stok,latih
+Apa ibu kota Australia?,di_luar_konteks,latih
+histori pindah barang hari ini dong,riwayat_aktivitas,latih
+Tampilkan daftar kasus selisih stok yang masih terbuka.,status_selisih,latih
+habis ngeluarin kalung stainless apa yang harus gue lakuin?,prosedur_stok,latih
+Barang apa saja yang mengalami kekurangan stok?,status_selisih,latih
+Tampilkan laporan aktivitas yang berstatus ditolak minggu ini.,riwayat_aktivitas,latih
+Tolong tampilkan stok pin Chiikawa per gudang.,cek_stok,latih
+kaos Erigo oversized gdg 3 ready?,cek_stok,latih
+ready stock tote bag kanvas gdg 3,cek_stok,latih
+Apa saja ketentuan cuti tahunan karyawan swasta?,di_luar_konteks,latih
+crnya pindahin blindbox crybabi ke gdung 3 gimana,prosedur_stok,latih
+prosedur tangani brg rusak gmn?,prosedur_stok,latih
+Tolong tampilkan riwayat perpindahan barang dari Gudang 2 ke Gudang 3.,riwayat_aktivitas,latih
+Bagaimana riwayat perubahan stok Stanley Quencher di Gudang 2?,riwayat_aktivitas,latih
+Apa pendapat Anda tentang pemilihan umum?,di_luar_konteks,latih
+sisa stk beanie Carhartt di G2?,cek_stok,latih
+Ceritakan sejarah Candi Borobudur.,di_luar_konteks,latih
+stok pin Chiikawa G3 brp?,cek_stok,latih
+tmpt wisata murah di jogja?,di_luar_konteks,latih
+Kapan Labubu keychain terakhir keluar dari Gudang 3?,riwayat_aktivitas,latih
+kasus selisih yang masih kebuka berapa?,status_selisih,latih
+yang ready cuma berapa stiker Sanrio?,cek_stok,latih
+Kapan barang masuk terakhir untuk rantai celana?,riwayat_aktivitas,latih
+selisih kaos Uniqlo UT Pokemon udah beres belum?,status_selisih,latih
+"stok fisik gelang manik ketemu berapa, cocok gak?",status_selisih,latih
+cek qty kaos kaki Stance gdg 1,cek_stok,latih
+aktifitas Dimas minggu ini apa aja,riwayat_aktivitas,latih
+slisih kaos uniqlo pokemn lebih apa kurang,status_selisih,latih
+yang ready cuma berapa Funko Spider-Man?,cek_stok,latih
+aturannya kalo nanganin barang yang hilang gimana?,prosedur_stok,latih
+cek stok Oakley Holbrook dong,cek_stok,latih
+riwayt barng keluar minggu ini,riwayat_aktivitas,latih
+SOP input brg masuk?,prosedur_stok,latih
+"kalo Labubu keychain rusak, aturannya gimana?",prosedur_stok,latih
+hrg gelang manik di tokped brp?,di_luar_konteks,latih
+"stok fisik pin Chiikawa ketemu berapa, cocok gak?",status_selisih,latih
+Apakah hasil stok fisik belt Y2K di Gudang 3 sesuai dengan data sistem?,status_selisih,latih
+ceritain lawak dong,di_luar_konteks,latih
+langkahnya apa aja buat nanganin barang yang hilang?,prosedur_stok,latih
+yang mindahin pin Chiikawa dari gudang 3 ke gudang satu siapa?,riwayat_aktivitas,latih
+brang yg slisih gudan 1 apa aja,status_selisih,latih
+Bagaimana riwayat perubahan stok slayer paisley di Gudang 2?,riwayat_aktivitas,latih
+yang ready cuma berapa dompet Fossil?,cek_stok,latih
+brang yg slisih gudamg 2 apa aja,status_selisih,latih
+rantay celana msh redy gk di gudamg 2,cek_stok,latih
+Bagaimana prosedur memindahkan kaos Uniqlo UT Pokemon dari Gudang 3 ke Gudang 1?,prosedur_stok,latih
+beda stok Stanley Quencher web vs fisik?,status_selisih,latih
+kalo mau mindahin barang antar gudang langkahnya apa aja?,prosedur_stok,latih
+gmn cra nanganin barng ilang?,prosedur_stok,latih
+stok jibitz hello kity gk cocok ama fisik,status_selisih,latih
+cerita horor singkat dong,di_luar_konteks,latih
+Apa aktivitas terakhir yang tercatat pada tote bag kanvas?,riwayat_aktivitas,latih
+stok topi new eraa gdung 3 berapaa,cek_stok,latih
+Sebutkan urutan langkah mencocokkan data Kasir Pintar.,prosedur_stok,latih
+Bagaimana ketentuan menambah data barang baru?,prosedur_stok,latih
+Stanley Quencher G3 ready?,cek_stok,latih
+SOP import data kasir pintar?,prosedur_stok,latih
+Mohon informasikan sisa stok tas Eiger pada Gudang 2.,cek_stok,latih
+siapa yg ngeluarin parpum hmns kemrin?,riwayat_aktivitas,latih
+stok gelng manik kok gak sama ama kasir pintar,status_selisih,latih
+"kak, stiker Sanrio yang di gudang dua sisa berapa ya",cek_stok,latih
+gimana cara mindahin tumbler Tuku ke gudang dua?,prosedur_stok,latih
+siapa yg trakhir mindahin kacamta rayban,riwayat_aktivitas,latih
+Barang gelang manik di Gudang 1 tersisa berapa unit?,cek_stok,latih
+slsh gdg 1?,status_selisih,latih
+cek stok slayer paisley total smua gudang,cek_stok,latih
+hrga kaos erigoo di shope brp?,di_luar_konteks,latih
+Siapa pencipta lagu Indonesia Raya?,di_luar_konteks,latih
+tumbler Tuku aman gak stoknya?,cek_stok,latih
+"abis parfum HMNS masuk ke gudang, langkah selanjutnya apa?",prosedur_stok,latih
+dompet Fossil ada selisihnya gak sih?,status_selisih,latih
+kenapa stok kaos kaki Stance gak cocok sama hasil opname?,status_selisih,latih
+tadi siapa yang ngeluarin booster box Pokemon?,riwayat_aktivitas,latih
+cek stok Labubu keychain total smua gudang,cek_stok,latih
+Apakah cincin titanium cocok dipakai ke acara formal?,di_luar_konteks,latih
+aktivitas gdg 3 kemarin,riwayat_aktivitas,latih
+riwayt barng keluar kemarin,riwayat_aktivitas,latih
+Tolong tampilkan perbedaan jumlah kaos kaki Stance antara sistem dan Kasir Pintar.,status_selisih,latih
+kacamata Ray-Ban ada selisihnya gak sih?,status_selisih,latih
+beda stok tote bag kanvas web vs fisik?,status_selisih,latih
+stok bosster box pokemon gk cocok ama fisik,status_selisih,latih
+Bagaimana riwayat perubahan stok gelang manik di Gudang 1?,riwayat_aktivitas,latih
+kapan trakhir kacamta rayban msuk?,riwayat_aktivitas,latih
+Apa saja yang perlu disiapkan sebelum mencocokkan data Kasir Pintar?,prosedur_stok,latih
+ada selsih gak di dompet fosil?,status_selisih,latih
+"kalo Jibbitz Hello Kitty rusak, aturannya gimana?",prosedur_stok,latih
+Rekomendasikan tempat wisata di Yogyakarta.,di_luar_konteks,latih
+Apa aturan yang berlaku saat menghapus data barang?,prosedur_stok,latih
+atran main catur gmn,di_luar_konteks,latih
+pin Chiikawa lebih berapa ya dibanding data kasir?,status_selisih,latih
+ada gak rantay celana di gudng 3? sisanya brp,cek_stok,latih
+Rekomendasikan cara memadukan Funko Spider-Man untuk kuliah.,di_luar_konteks,latih
+"kalo pin Chiikawa rusak, aturannya gimana?",prosedur_stok,latih
+Jelaskan cara kerja mesin mobil.,di_luar_konteks,latih
+Kapan Hari Raya Idul Fitri tahun depan?,di_luar_konteks,latih
+ada selsih gak di jibitz hello kity?,status_selisih,latih
+Bagaimana prosedur memindahkan carabiner aluminium dari Gudang 3 ke Gudang 1?,prosedur_stok,latih
+review kaos Erigo oversized?,di_luar_konteks,latih
+Apakah selisih kaos Erigo oversized sudah ditindaklanjuti oleh SPV?,status_selisih,latih
+brang yg slisih gudang2 apa aja,status_selisih,latih
+ada brang kurang gk di gudng 3,status_selisih,latih
+siapa edit blind box Skullpanda?,riwayat_aktivitas,latih
+ada gak tas eigr di gdung 3? sisanya brp,cek_stok,latih
+stok dompet Fossil di gudang 2 berapa?,cek_stok,latih
+belt y2k bgus gk sih?,di_luar_konteks,latih
+Berapa jumlah stok Jibbitz Hello Kitty di Gudang 1?,cek_stok,latih
+brang yg slisih gudng 3 apa aja,status_selisih,latih
+Tampilkan seluruh perubahan stok belt Y2K bulan ini.,riwayat_aktivitas,latih
+selisih LEGO Orchid itu kurang atau lebih?,status_selisih,latih
+aturan input brg keluar?,prosedur_stok,latih
+cara tangani brg hilang?,prosedur_stok,latih
+Kapan kacamata Ray-Ban terakhir dipindahkan antar gudang?,riwayat_aktivitas,latih
+ada brang kurang gk di gudang2,status_selisih,latih
+Siapa yang menemukan listrik?,di_luar_konteks,latih
+Apa saja aktivitas yang dilakukan Dimas minggu ini?,riwayat_aktivitas,latih
+hitungan fisik dompet Fossil sama sistem sama gak?,status_selisih,latih
+outfit buat dipadu sama pin Chiikawa apa ya?,di_luar_konteks,latih
+Tolong tampilkan perbedaan jumlah gelang manik antara sistem dan Kasir Pintar.,status_selisih,latih
+cek slsh stok carabiner aluminium,status_selisih,latih
+Apakah jumlah kacamata Ray-Ban di website sama dengan hasil stok fisik?,status_selisih,latih
+bikinin puisi tntang cinta dong,di_luar_konteks,latih
+riwayt barng keluar hari ini,riwayat_aktivitas,latih
+atran terima barng dari suplier gmn,prosedur_stok,latih
+stok kalung stainless gdg 1 brp?,cek_stok,latih
+outfit buat dipadu sama Oakley Holbrook apa ya?,di_luar_konteks,latih
+stok kaoskaki stance masi ada gak,cek_stok,latih
+kapan film marvel terbaru tayang?,di_luar_konteks,latih
+kapan terakhir Nendoroid Miku diubah?,riwayat_aktivitas,latih
+tote bag kanvas aman gak stoknya?,cek_stok,latih
+slayer paisley tinggal berapa pcs ya?,cek_stok,latih
+selisih pin Chiikawa udah beres belum?,status_selisih,latih
+Berapa hasil dari 245 dikali 18?,di_luar_konteks,latih
+Tolong tampilkan stok blind box Crybaby per gudang.,cek_stok,latih
+Tata cara melakukan stok opname seperti apa?,prosedur_stok,latih
+cek qty tote bag kanvas gdg 3,cek_stok,latih
+selisih blind box Skullpanda itu kurang atau lebih?,status_selisih,latih
+Tolong tampilkan total stok cincin titanium di seluruh gudang.,cek_stok,latih
+outfit buat dipadu sama parfum HMNS apa ya?,di_luar_konteks,latih
+Barang Nendoroid Miku di Gudang 1 tersisa berapa unit?,cek_stok,latih
+log aktivitas Dimas minggu ini,riwayat_aktivitas,latih
+booster box Pokemon lebih berapa ya dibanding data kasir?,status_selisih,latih
+aktifitas staff hari ini apa aja,riwayat_aktivitas,latih
+alur validasi lpran staff gmn?,prosedur_stok,latih
+topi New Era aman gak stoknya?,cek_stok,latih
+cek persedian lego orchit,cek_stok,latih
+slsh web vs kasir tumbler Tuku?,status_selisih,latih
+harga tas Eiger di shopee berapa ya?,di_luar_konteks,latih
+hrg Funko Spider-Man di tokped brp?,di_luar_konteks,latih
+selisih parfum HMNS gdg 1 brp?,status_selisih,latih
+Berapa jumlah stok Funko Spider-Man di Gudang 3?,cek_stok,latih
+Funko Spider-Man terakhir keluar kapan?,riwayat_aktivitas,latih
+stanley quencer msh redy gk di gudng 3,cek_stok,latih
+Berapa jumlah stok pin Chiikawa di Gudang 2?,cek_stok,latih
+sisa blind box Crybaby tinggal berapa nih,cek_stok,latih
+cek slsh stok dompet Fossil,status_selisih,latih
+Tolong buatkan puisi tentang hujan.,di_luar_konteks,latih
+alur input brg masuk gmn?,prosedur_stok,latih
+Bagaimana SOP mencatat barang keluar di perusahaan kita?,prosedur_stok,latih
+stok jibitz hello kity masi ada gak,cek_stok,latih
+Apakah jumlah Jibbitz Hello Kitty di website sama dengan hasil stok fisik?,status_selisih,latih
+Mohon cek apakah dompet Fossil sudah habis.,cek_stok,latih
+Informasikan posisi stok Funko Spider-Man di setiap gudang.,cek_stok,latih
+selisih pin Chiikawa itu kurang atau lebih?,status_selisih,latih
+slsh G2?,status_selisih,latih
+kapan sih lebaran?,di_luar_konteks,latih
+slsh G3?,status_selisih,latih
+blind box Skullpanda lagi viral gak sih?,di_luar_konteks,latih
+langkh nanganin barng rusak apa aja,prosedur_stok,latih
+Dimas 7 hari terakhir ngapain aja di sistem?,riwayat_aktivitas,latih
+Apa aturan yang berlaku saat mencocokkan data Kasir Pintar?,prosedur_stok,latih
+Apa saja langkah melakukan penyesuaian stok?,prosedur_stok,latih
+siapa yg ngeluarin gelng manik kemrin?,riwayat_aktivitas,latih
+langkah lapor barang hilang?,prosedur_stok,latih
+aktivitas G2 minggu ini,riwayat_aktivitas,latih
+slsh gdg 3?,status_selisih,latih
+gmn cra retur barng ke suplier?,prosedur_stok,latih
+tahapan aktivasi akun?,prosedur_stok,latih
+riwayt aktifitas dompet fosil dong,riwayat_aktivitas,latih
+"Apa arti status Diajukan, Diterima, dan Ditolak pada laporan?",prosedur_stok,latih
+Barang tumbler Tuku di Gudang 3 tersisa berapa unit?,cek_stok,latih
+Tolong tunjukkan hasil pencocokan stok website dan Kasir Pintar.,status_selisih,latih
+tolong jelasin apa itu blockchain,di_luar_konteks,latih
+cincin titanium ori apa kw?,di_luar_konteks,latih
+Kapan rantai celana terakhir keluar dari Gudang 2?,riwayat_aktivitas,latih
+blind box Skullpanda viral gk?,di_luar_konteks,latih
+Kapan tote bag kanvas terakhir keluar dari Gudang 1?,riwayat_aktivitas,latih
+Apa saja syarat sebelum menangani barang hilang?,prosedur_stok,latih
+kamu bisa nyanyi gak?,di_luar_konteks,latih
+gimana sih cara bikin video tiktok viral?,di_luar_konteks,latih
+stck topi new eraa di gudang2 brapa?,cek_stok,latih
+siapa edit gelang manik?,riwayat_aktivitas,latih
+ada gak jibitz hello kity di gdung 3? sisanya brp,cek_stok,latih
+review carabiner aluminium?,di_luar_konteks,latih
+tumbler Tuku lagi viral gak sih?,di_luar_konteks,latih
+laporan ditolk spv trus gmn,prosedur_stok,latih
+"kak, carabiner aluminium yang di gudang satu sisa berapa ya",cek_stok,latih
+parfum HMNS lebih berapa ya dibanding data kasir?,status_selisih,latih
+stok pin chikawa gudng 3 berapaa,cek_stok,latih
+log aktivitas Rina 7 hari terakhir,riwayat_aktivitas,latih
+tadi siapa yang ngeluarin Jibbitz Hello Kitty?,riwayat_aktivitas,latih
+kaos Erigo oversized bagus gak sih menurut lu?,di_luar_konteks,latih
+Berapa jumlah stok carabiner aluminium di Gudang 2?,cek_stok,latih
+Tolong buatkan caption Instagram untuk liburan di pantai.,di_luar_konteks,latih
+riwayat keluar booster box Pokemon 7 hari terakhir,riwayat_aktivitas,latih
+Apakah hasil stok fisik tumbler Tuku di Gudang 2 sesuai dengan data sistem?,status_selisih,latih
+dompet fosil bgus gk sih?,di_luar_konteks,latih
+Oakley Holbrook cocok gak sm kasir?,status_selisih,latih
+"lagi bosen nih, ada game seru gak?",di_luar_konteks,latih
+"ada stok slayer paisley gak, kalo ada di gudang mana?",cek_stok,latih
+siapa sih yang ngubah stok tas Eiger tadi?,riwayat_aktivitas,latih
+Apakah jumlah blind box Skullpanda di website sama dengan hasil stok fisik?,status_selisih,latih
+beanie Carhartt ori apa kw?,di_luar_konteks,latih
+kasih tips tidur nyenyak dong,di_luar_konteks,latih
+hitungan fisik Labubu keychain sama sistem sama gak?,status_selisih,latih
+slisih okley holbrok lebih apa kurang,status_selisih,latih
+Bagaimana cara menambah data barang baru?,prosedur_stok,latih
+Mohon jelaskan SOP mengimpor data Kasir Pintar.,prosedur_stok,latih
+blindbox crybabi bgus gk sih?,di_luar_konteks,latih
+Siapa penulis novel Laskar Pelangi?,di_luar_konteks,latih
+Bagaimana prosedur mengajukan penyesuaian stok?,prosedur_stok,latih
+Apakah booster box Pokemon cocok dipakai ke acara formal?,di_luar_konteks,latih
+Bagaimana cara membuat akun Instagram?,di_luar_konteks,latih
+Apa saja aktivitas yang dilakukan Dimas bulan ini?,riwayat_aktivitas,latih
+Mohon informasikan sisa stok Jibbitz Hello Kitty pada Gudang 1.,cek_stok,latih
+kapan terakhir tumbler Tuku diubah?,riwayat_aktivitas,latih
+berapa slisih okley holbrok dgn kasir pintr,status_selisih,latih
+Apa arti kata serendipity?,di_luar_konteks,latih
+aktifitas staff minggu ini apa aja,riwayat_aktivitas,latih
+slisih labubu kycn lebih apa kurang,status_selisih,latih
+Apakah kaos kaki Stance masih tersedia di Gudang 3?,cek_stok,latih
+Apakah rantai celana cocok dipakai ke acara formal?,di_luar_konteks,latih
+stok kaos kaki Stance?,cek_stok,latih
+Apakah selisih rantai celana sudah ditindaklanjuti oleh SPV?,status_selisih,latih
+bikinin caption jualan tumbler Tuku dong,di_luar_konteks,latih
+boleh gak staff ngubah stok langsung? aturannya gimana?,prosedur_stok,latih
+Saya ingin mengetahui jumlah tumbler Tuku yang tersisa.,cek_stok,latih
+prosedur opname stk gmn?,prosedur_stok,latih
+liat histori stok stiker sanrio,riwayat_aktivitas,latih
+cek persedian slayer pasley,cek_stok,latih
+Tampilkan seluruh perubahan stok blind box Crybaby hari ini.,riwayat_aktivitas,latih
+panduan inport data kasir pintr dong,prosedur_stok,latih
+gimana cara catat barang masuk?,prosedur_stok,latih
+langkah bikin kue bolu gimana?,di_luar_konteks,latih
+ready stock kalung stainless G2,cek_stok,latih
+step tambah brg baru?,prosedur_stok,latih
+Bagaimana ketersediaan kaos Uniqlo UT Pokemon di Gudang 1?,cek_stok,latih
+kalo mau ajuin penyesuaian stok langkahnya apa aja?,prosedur_stok,latih
+step penyesuaian stk?,prosedur_stok,latih
+Tampilkan riwayat aktivitas stok pin Chiikawa.,riwayat_aktivitas,latih
+"ada stok tumbler Tuku gak, kalo ada di gudang mana?",cek_stok,latih
+beda stok blind box Crybaby web vs fisik?,status_selisih,latih
+stok Jibbitz Hello Kitty?,cek_stok,latih
+cincin titanium ready gak di gudang 3?,cek_stok,latih
+cara hemat uang bulanan gimana?,di_luar_konteks,latih
+ada panduan buat mindahin barang antar gudang gak?,prosedur_stok,latih
+cara tambah brg baru?,prosedur_stok,latih
+langkh bikin kue bolu gmn,di_luar_konteks,latih
+tumbler Tuku tinggal berapa pcs ya?,cek_stok,latih
+Mohon cek apakah kaos Erigo oversized sudah habis.,cek_stok,latih
+kenapa stok Labubu keychain gak cocok sama hasil opname?,status_selisih,latih
+kurs usd hr ini?,di_luar_konteks,latih
+log aktivitas Anita bulan ini,riwayat_aktivitas,latih
+siapa yg ngeluarin nendoroid mikuu kemrin?,riwayat_aktivitas,latih
+Tampilkan laporan aktivitas yang berstatus ditolak 7 hari terakhir.,riwayat_aktivitas,latih
+Di gudang mana selisih kaos kaki Stance ditemukan?,status_selisih,latih
+Berapa unit booster box Pokemon yang tersedia di seluruh gudang?,cek_stok,latih
+Rekomendasikan cara memadukan carabiner aluminium untuk kuliah.,di_luar_konteks,latih
+cek stok Stanley Quencher total smua gudang,cek_stok,latih
+cek stok LEGO Orchid dong,cek_stok,latih
+hitungan fisik tas Eiger sama sistem sama gak?,status_selisih,latih
+kaos uniqlo pokemn bgus gk sih?,di_luar_konteks,latih
+kapan terakhir Stanley Quencher diubah?,riwayat_aktivitas,latih
+booster box Pokemon cocok gak sm kasir?,status_selisih,latih
+outfit buat dipadu sama Stanley Quencher apa ya?,di_luar_konteks,latih
+topi New Era bagus gak sih menurut lu?,di_luar_konteks,latih
+step terima brg dari supplier?,prosedur_stok,latih
+cara aktifin akun baru gimana sih?,prosedur_stok,latih
+habis ngeluarin topi New Era apa yang harus gue lakuin?,prosedur_stok,latih
+last update dompet Fossil kapan?,riwayat_aktivitas,latih
+Bagaimana prosedur memindahkan belt Y2K dari Gudang 1 ke Gudang 2?,prosedur_stok,latih
+beda stok Oakley Holbrook web vs fisik?,status_selisih,latih
+Bagaimana SOP menghapus data barang di perusahaan kita?,prosedur_stok,latih
+gimana cara ganti password?,prosedur_stok,latih
+barang keluar minggu ini apa aja?,riwayat_aktivitas,latih
+hrga dompet fosil di shope brp?,di_luar_konteks,latih
+riwayat tas Eiger dong,riwayat_aktivitas,latih
+"lagi galau nih, kasih saran dong",di_luar_konteks,latih
+Tolong tampilkan riwayat perpindahan barang dari Gudang 2 ke Gudang 1.,riwayat_aktivitas,latih
+hrga rantay celana di shope brp?,di_luar_konteks,latih
+Stanley Quencher bagus gak sih menurut lu?,di_luar_konteks,latih
+tadi siapa yang ngeluarin beanie Carhartt?,riwayat_aktivitas,latih
+berapa umur bumi sih?,di_luar_konteks,latih
+barang keluar hari ini apa aja?,riwayat_aktivitas,latih
+log Nendoroid Miku,riwayat_aktivitas,latih
+Apa aturan yang berlaku saat melakukan penyesuaian stok?,prosedur_stok,latih
+kenapa stok tas Eiger gak cocok sama hasil opname?,status_selisih,latih
+Bagaimana ketersediaan tumbler Tuku di Gudang 1?,cek_stok,latih
+Berapa unit kalung stainless yang tersedia di seluruh gudang?,cek_stok,latih
+eh cincin titanium udah abis belum?,cek_stok,latih
+Apakah selisih booster box Pokemon sudah ditindaklanjuti oleh SPV?,status_selisih,latih
+prosedur aktifin akunn gmna?,prosedur_stok,latih
+Barang apa saja yang stoknya habis?,cek_stok,latih
+Mohon jelaskan SOP memindahkan barang antar gudang.,prosedur_stok,latih
+riwayat keluar blind box Skullpanda 7 hari terakhir,riwayat_aktivitas,latih
+siapa sih yang ngubah stok blind box Skullpanda tadi?,riwayat_aktivitas,latih
+harga kacamata Ray-Ban di shopee berapa ya?,di_luar_konteks,latih
+brang yg slisih gdung 3 apa aja,status_selisih,latih
+crnya pindahin lego orchit ke gudang2 gimana,prosedur_stok,latih
+eh kaos kaki Stance udah abis belum?,cek_stok,latih
+stok blindbox skulpanda gudang2 berapaa,cek_stok,latih
+stok bini carhart gk cocok ama fisik,status_selisih,latih
+ada brang kurang gk di gdung 3,status_selisih,latih
+Tolong tampilkan riwayat perpindahan barang dari Gudang 1 ke Gudang 3.,riwayat_aktivitas,latih
+Apa SOP untuk menangani barang rusak?,prosedur_stok,latih
+Tampilkan riwayat aktivitas stok dompet Fossil.,riwayat_aktivitas,latih
+aktivitas gdg 1 bulan ini,riwayat_aktivitas,latih
+Siapa penemu bola lampu?,di_luar_konteks,latih
+stok tas eigr gk cocok ama fisik,status_selisih,latih
+Berapa harga topi New Era di marketplace?,di_luar_konteks,latih
+rilis kacamata Ray-Ban seri baru kapan?,di_luar_konteks,latih
+langkh ekspor laporn pdf apa aja,prosedur_stok,latih
+Kapan gelang manik terakhir dipindahkan antar gudang?,riwayat_aktivitas,latih
+rekomen resto enak di sby dong,di_luar_konteks,latih
+sisa stiker Sanrio tinggal berapa nih,cek_stok,latih
+slsh web vs kasir tote bag kanvas?,status_selisih,latih
+yang mindahin kacamata Ray-Ban dari gudang 3 ke gudang dua siapa?,riwayat_aktivitas,latih
+harga stiker Sanrio di shopee berapa ya?,di_luar_konteks,latih
+Berapa jumlah stok kalung stainless di Gudang 3?,cek_stok,latih
+Mohon tampilkan aktivitas barang keluar 7 hari terakhir.,riwayat_aktivitas,latih
+tas Eiger tinggal berapa pcs ya?,cek_stok,latih
+harga blind box Skullpanda di shopee berapa ya?,di_luar_konteks,latih
+Mohon jelaskan tahapan menangani barang rusak.,prosedur_stok,latih
+lu bisa bantuin ngerjain tugas matematika gak?,di_luar_konteks,latih
+"Berapa total stok LEGO Orchid di Gudang 1, Gudang 2, dan Gudang 3?",cek_stok,latih
+Apa SOP untuk mengimpor data Kasir Pintar?,prosedur_stok,latih
+siapa yg mnang piala duniaa?,di_luar_konteks,latih
+cek stoc topi new eraa dong,cek_stok,latih
+cek stoc funko spidrman dong,cek_stok,latih
+Bagaimana cara mengubah password akun?,prosedur_stok,latih
+enaknya makan malam apa ya?,di_luar_konteks,latih
+stok stiker Sanrio di gudang satu kok beda sama kasir pintar?,status_selisih,latih
+blindbox skulpanda lgi viral gk,di_luar_konteks,latih
+Berapa harga rantai celana di marketplace?,di_luar_konteks,latih
+ada selsih gak di pin chikawa?,status_selisih,latih
+cara beresin selisih stok gimana sih?,prosedur_stok,latih
+tadi siapa yang ngeluarin blind box Crybaby?,riwayat_aktivitas,latih
+Apakah stok slayer paisley sudah mencapai batas minimum?,cek_stok,latih
+stiker Sanrio ada selisihnya gak sih?,status_selisih,latih
+brg keluar minggu ini apa aja?,riwayat_aktivitas,latih
+"kalo LEGO Orchid rusak, aturannya gimana?",prosedur_stok,latih
+"abis slayer paisley masuk ke gudang, langkah selanjutnya apa?",prosedur_stok,latih
+Oakley Holbrook gdg 1 ready?,cek_stok,latih
+Apa aturan lalu lintas di Indonesia?,di_luar_konteks,latih
+ready stock slayer paisley gdg 1,cek_stok,latih
+Bagaimana cara berjualan di marketplace agar laris?,di_luar_konteks,latih
+gimana cara aktifin akun baru?,prosedur_stok,latih
+"udah input barang masuk rantai celana, lanjut apa lagi?",prosedur_stok,latih
+tips lulus cpns?,di_luar_konteks,latih
+berapa slisih tumblr tuku dgn kasir pintr,status_selisih,latih
+Kapan dompet Fossil akan merilis seri terbaru?,di_luar_konteks,latih
+Jelaskan langkah-langkah fotosintesis.,di_luar_konteks,latih
+bikinin kata-kata motivasi dong,di_luar_konteks,latih
+sop opname bulanan?,prosedur_stok,latih
+aturannya kalo aktifin akun baru gimana?,prosedur_stok,latih
+tlong trjemahin ini ke inggris,di_luar_konteks,latih
+stck slayer pasley di gdung 3 brapa?,cek_stok,latih
+cek stoc tas eigr dong,cek_stok,latih
+dompet fosil lgi viral gk,di_luar_konteks,latih
+bikinin caption jualan Jibbitz Hello Kitty dong,di_luar_konteks,latih
+Mohon tampilkan aktivitas barang keluar kemarin.,riwayat_aktivitas,latih
+topi New Era cocok gak sm kasir?,status_selisih,latih
+Bagaimana status kasus selisih kaos kaki Stance?,status_selisih,latih
+Tampilkan barang yang stok di sistem lebih banyak daripada hasil hitung.,status_selisih,latih
+Kapan gelang manik akan merilis seri terbaru?,di_luar_konteks,latih
+kapan terakhir Jibbitz Hello Kitty diubah?,riwayat_aktivitas,latih
+riwayt aktifitas gelng manik dong,riwayat_aktivitas,latih
+resepp ayam gorng krispi,di_luar_konteks,latih
+ada selsih gak di totebag kanvass?,status_selisih,latih
+gimana cara mindahin parfum HMNS ke gudang satu?,prosedur_stok,latih
+cek stok pin Chiikawa dong,cek_stok,latih
+"kak, stiker Sanrio yang di gudang 3 sisa berapa ya",cek_stok,latih
+kok jumlah kacamata Ray-Ban di aplikasi beda sama yang di rak?,status_selisih,latih
+"stok fisik kaos kaki Stance ketemu berapa, cocok gak?",status_selisih,latih
+kalo mau cocokin data kasir pintar langkahnya apa aja?,prosedur_stok,latih
+stok slayer paisley G2 brp?,cek_stok,latih
+berapa slisih kalung stenlis dgn kasir pintr,status_selisih,latih
+Bagaimana SOP mengubah password akun di perusahaan kita?,prosedur_stok,latih
+crnya pindahin kaos erigoo ke gudan 1 gimana,prosedur_stok,latih
+carabiner aluminium lebih berapa ya dibanding data kasir?,status_selisih,latih
+Mohon jelaskan tahapan mencatat barang keluar.,prosedur_stok,latih
+stok blindbox skulpanda kok gak sama ama kasir pintar,status_selisih,latih
+cek stoc gelng manik dong,cek_stok,latih
+aktivitas gdg 3 minggu ini,riwayat_aktivitas,latih
+siapa yg trakhir mindahin slayer pasley,riwayat_aktivitas,latih
+log booster box Pokemon,riwayat_aktivitas,latih
+Di gudang mana selisih kalung stainless ditemukan?,status_selisih,latih
+stok Labubu keychain di gudang 2 kok beda sama kasir pintar?,status_selisih,latih
+slsh web vs kasir kaos Uniqlo UT Pokemon?,status_selisih,latih
+Rekomendasikan cara memadukan Nendoroid Miku untuk kuliah.,di_luar_konteks,latih
+log LEGO Orchid,riwayat_aktivitas,latih
+langkh nambah barng baru apa aja,prosedur_stok,latih
+topi New Era viral gk?,di_luar_konteks,latih
+hrg tiket pesawat jkt-bali brp?,di_luar_konteks,latih
+Jelaskan teori relativitas secara singkat.,di_luar_konteks,latih
+stok stanley quencer gk cocok ama fisik,status_selisih,latih
+Mohon informasikan sisa stok pin Chiikawa pada Gudang 1.,cek_stok,latih
+brg keluar 7 hari terakhir apa aja?,riwayat_aktivitas,latih
+stok Funko Spider-Man di gudang dua kok beda sama kasir pintar?,status_selisih,latih
+Jam berapa matahari terbit di Bali?,di_luar_konteks,latih
+qty belt Y2K di gdg 3?,cek_stok,latih
+tadi Dimas nyatet apa aja?,riwayat_aktivitas,latih
+aturan ajukan penyesuaian stk?,prosedur_stok,latih
+qty booster box Pokemon di g1?,cek_stok,latih
+slsh web vs kasir topi New Era?,status_selisih,latih
+Apa yang harus dilakukan Staff setelah mencatat barang keluar?,prosedur_stok,latih
+Rekomendasikan cara memadukan kalung stainless untuk kuliah.,di_luar_konteks,latih
+Apa aturan yang berlaku saat mencatat barang keluar?,prosedur_stok,latih
+gimana ya cara biar gak gampang ngantuk?,di_luar_konteks,latih
+Aturan mengajukan penyesuaian stok seperti apa?,prosedur_stok,latih
+gelng manik msh redy gk di gudng 3,cek_stok,latih
+sop terima barang dari supplier apaan?,prosedur_stok,latih
+siapa yg ngeluarin dompet fosil kemrin?,riwayat_aktivitas,latih
+Anita 7 hari terakhir ngapain aja di sistem?,riwayat_aktivitas,latih
+kapan gajian PNS?,di_luar_konteks,latih
+Informasikan posisi stok Oakley Holbrook di setiap gudang.,cek_stok,latih
+langkah-langkah kalo ada barang hilang gimana?,prosedur_stok,latih
+tadi siapa yang ngeluarin kaos Erigo oversized?,riwayat_aktivitas,latih
+kenapa stok tote bag kanvas gak cocok sama hasil opname?,status_selisih,latih
+Siapa yang melakukan penyesuaian stok belt Y2K?,riwayat_aktivitas,latih
+cek stok Funko Spider-Man dong,cek_stok,latih
+Di gudang mana selisih booster box Pokemon ditemukan?,status_selisih,latih
+barang keluar bulan ini apa aja?,riwayat_aktivitas,latih
+kenapa laporan aku statusnya diajukan terus?,prosedur_stok,latih
+stck bini carhart di gudang2 brapa?,cek_stok,latih
+Mohon jelaskan tahapan mencocokkan data Kasir Pintar.,prosedur_stok,latih
+Tata cara mengajukan penyesuaian stok seperti apa?,prosedur_stok,latih
+Salsa minggu ini ngapain aja di sistem?,riwayat_aktivitas,latih
+aturan buat stok opname tuh apa aja?,prosedur_stok,latih
+gmn cra terima barng dari suplier?,prosedur_stok,latih
+selisih kalung stainless udah beres belum?,status_selisih,latih
+blind box Crybaby aman gak stoknya?,cek_stok,latih
+Kasus selisih mana yang belum diselesaikan?,status_selisih,latih
+tadi staff nyatet apa aja?,riwayat_aktivitas,latih
+cek slsh stok kacamata Ray-Ban,status_selisih,latih
+tadi Anita nyatet apa aja?,riwayat_aktivitas,latih
+Tampilkan seluruh perubahan stok blind box Skullpanda 7 hari terakhir.,riwayat_aktivitas,latih
+Kapan stiker Sanrio terakhir keluar dari Gudang 3?,riwayat_aktivitas,latih
+barang keluar kemarin apa aja?,riwayat_aktivitas,latih
+Nendoroid Miku terakhir keluar kapan?,riwayat_aktivitas,latih
+beda stok Nendoroid Miku web vs fisik?,status_selisih,latih
+Adakah ketidaksesuaian stok pada Gudang 1?,status_selisih,latih
+kalo laporan ditolak spv terus gimana?,prosedur_stok,latih
+stok kacamta rayban gudang2 berapaa,cek_stok,latih
+dompet Fossil viral gk?,di_luar_konteks,latih
+rekomendasi drakor yang seru apa?,di_luar_konteks,latih
+Apakah selisih kaos kaki Stance sudah ditindaklanjuti oleh SPV?,status_selisih,latih
+Mohon informasikan sisa stok kaos Uniqlo UT Pokemon pada Gudang 3.,cek_stok,latih
+Apa saja tips lulus wawancara kerja?,di_luar_konteks,latih
+hitungan fisik tumbler Tuku sama sistem sama gak?,status_selisih,latih
+gimana cara ekspor laporan jadi pdf?,prosedur_stok,latih
+sop bikin sim?,di_luar_konteks,latih
+selisih Jibbitz Hello Kitty udah beres belum?,status_selisih,latih
+riwayt barng keluar bulan ini,riwayat_aktivitas,latih
+last update Jibbitz Hello Kitty kapan?,riwayat_aktivitas,latih
+stok kalung stainless di gudang dua kok beda sama kasir pintar?,status_selisih,latih
+Sebutkan urutan langkah memvalidasi laporan Staff.,prosedur_stok,latih
+Tampilkan laporan aktivitas yang berstatus ditolak kemarin.,riwayat_aktivitas,latih
+kaos uniqlo pokemn lgi viral gk,di_luar_konteks,latih
+brg keluar kemarin apa aja?,riwayat_aktivitas,latih
+Kapan Piala Dunia berikutnya diadakan?,di_luar_konteks,latih
+siapa sih yang ngubah stok carabiner aluminium tadi?,riwayat_aktivitas,latih
+histori pindah barang kemarin dong,riwayat_aktivitas,latih
+Barang slayer paisley di Gudang 2 tersisa berapa unit?,cek_stok,latih
+habis ngeluarin Nendoroid Miku apa yang harus gue lakuin?,prosedur_stok,latih
+Apakah jumlah Labubu keychain di website sama dengan hasil stok fisik?,status_selisih,latih
+bantuin bikin ucapan ulang tahun buat temen gue,di_luar_konteks,latih
+slsh g1?,status_selisih,latih
+Berapa unit kaos kaki Stance yang tersedia di seluruh gudang?,cek_stok,latih
+tahapan tindaklanjut slsh stok?,prosedur_stok,latih
+Adakah ketidaksesuaian stok pada Gudang 3?,status_selisih,latih
+hitungan fisik belt Y2K sama sistem sama gak?,status_selisih,latih
+selisih parfum HMNS gdg 3 brp?,status_selisih,latih
+"kak, stiker Sanrio yang di gudang satu sisa berapa ya",cek_stok,latih
+sisa cincin titanium tinggal berapa nih,cek_stok,latih
+Bagaimana prosedur menangani barang hilang?,prosedur_stok,latih
+bikinin caption jualan kaos Uniqlo UT Pokemon dong,di_luar_konteks,latih
+stok blindbox skulpanda gudamg 2 berapaa,cek_stok,latih
+beda stok topi New Era web vs fisik?,status_selisih,latih
+Saya ingin mengetahui jumlah slayer paisley yang tersisa.,cek_stok,latih
+last update kaos Uniqlo UT Pokemon kapan?,riwayat_aktivitas,latih
+berapa slisih blindbox skulpanda dgn kasir pintr,status_selisih,latih
+kok jumlah Oakley Holbrook di aplikasi beda sama yang di rak?,status_selisih,latih
+"stok fisik blind box Skullpanda ketemu berapa, cocok gak?",status_selisih,latih
+Tata cara mencatat barang masuk seperti apa?,prosedur_stok,latih
+prosedur inport data kasir pintr gmna?,prosedur_stok,latih
+Berapa harga kaos Uniqlo UT Pokemon di marketplace?,di_luar_konteks,latih
+Mohon jelaskan SOP memvalidasi laporan Staff.,prosedur_stok,latih
+gimana cara mindahin carabiner aluminium ke gudang satu?,prosedur_stok,latih
+"udah input barang masuk beanie Carhartt, lanjut apa lagi?",prosedur_stok,latih
+log kalung stainless,riwayat_aktivitas,latih
+Tampilkan laporan aktivitas yang berstatus ditolak hari ini.,riwayat_aktivitas,latih
+kok jumlah tumbler Tuku di aplikasi beda sama yang di rak?,status_selisih,latih
+gimana cara mindahin belt Y2K ke gudang 1?,prosedur_stok,latih
+atran pencatatan stok apa aja,prosedur_stok,latih
+rantai celana ori apa kw?,di_luar_konteks,latih
+Mohon tampilkan barang yang jumlahnya berbeda dengan data Kasir Pintar.,status_selisih,latih
+eh Jibbitz Hello Kitty udah abis belum?,cek_stok,latih
+Mohon cek apakah kaos kaki Stance sudah habis.,cek_stok,latih
+Kapan barang masuk terakhir untuk kalung stainless?,riwayat_aktivitas,latih
+Di gudang mana selisih dompet Fossil ditemukan?,status_selisih,latih
+selisih kacamata Ray-Ban gdg 1 brp?,status_selisih,latih
+Tampilkan riwayat aktivitas stok Stanley Quencher.,riwayat_aktivitas,latih
+Aturan mencocokkan data Kasir Pintar seperti apa?,prosedur_stok,latih
+cek persedian topi new eraa,cek_stok,latih
+Mohon informasikan sisa stok carabiner aluminium pada Gudang 3.,cek_stok,latih
+Sebutkan urutan langkah mengekspor laporan ke PDF.,prosedur_stok,latih
+Rekomendasikan cara memadukan parfum HMNS untuk kuliah.,di_luar_konteks,latih
+carabiner aluminium cocok gak sm kasir?,status_selisih,latih
+yang ready cuma berapa LEGO Orchid?,cek_stok,latih
+qty topi New Era di gdg 1?,cek_stok,latih
+ada gak gelng manik di gdung 3? sisanya brp,cek_stok,latih
+Sebutkan urutan langkah melakukan retur barang ke supplier.,prosedur_stok,latih
+selisih tote bag kanvas itu kurang atau lebih?,status_selisih,latih
+tas Eiger terakhir keluar kapan?,riwayat_aktivitas,latih
+stok tote bag kanvas gdg 3 brp?,cek_stok,latih
+Apa yang terjadi jika laporan saya ditolak SPV?,prosedur_stok,latih
+Bagaimana riwayat perubahan stok Funko Spider-Man di Gudang 2?,riwayat_aktivitas,latih
+tote bag kanvas bagus gak sih menurut lu?,di_luar_konteks,latih
+cara pindah brg antar gdg?,prosedur_stok,latih
+kasus slsh blm beres?,status_selisih,latih
+Bagaimana cara mengekspor laporan ke PDF?,prosedur_stok,latih
+parfum HMNS ada selisihnya gak sih?,status_selisih,latih
+Bagaimana prosedur memindahkan gelang manik dari Gudang 3 ke Gudang 1?,prosedur_stok,latih
+jadwal kereta jkt-bdg?,di_luar_konteks,latih
+ready stock parfum HMNS G2,cek_stok,latih
+Tampilkan laporan aktivitas yang berstatus ditolak bulan ini.,riwayat_aktivitas,latih
+hrg carabiner aluminium di tokped brp?,di_luar_konteks,latih
+sisa stk blind box Crybaby di G3?,cek_stok,latih
+ukuran lapangan futsal brp?,di_luar_konteks,latih
+gelang manik lagi viral gak sih?,di_luar_konteks,latih
+panduan cocokin data kasir pintr dong,prosedur_stok,latih
+Bagaimana ketentuan melakukan retur barang ke supplier?,prosedur_stok,latih
+cuaca ari ini gimna?,di_luar_konteks,latih
+gmn cra lapor aktifitas ke spv?,prosedur_stok,latih
+rantai celana gdg 1 ready?,cek_stok,latih
+Oakley Holbrook viral gk?,di_luar_konteks,latih
+kalo salah input stok harus gimana?,prosedur_stok,latih
+Apa saja syarat sebelum menindaklanjuti selisih stok?,prosedur_stok,latih
+berapa slisih cincin titanum dgn kasir pintr,status_selisih,latih
+atran nanganin barng rusak gmn,prosedur_stok,latih
+Bagaimana cara menulis kode Python untuk membalik string?,di_luar_konteks,latih
+"Berapa total stok Oakley Holbrook di Gudang 1, Gudang 2, dan Gudang 3?",cek_stok,latih
+sisa stk beanie Carhartt di gdg 1?,cek_stok,latih
+aktivitas g1 hari ini,riwayat_aktivitas,latih
+liat histori stok gelng manik,riwayat_aktivitas,latih
+siapa yg trakhir mindahin totebag kanvass,riwayat_aktivitas,latih
+Bagaimana prakiraan cuaca di Surabaya besok?,di_luar_konteks,latih
+Apakah hasil stok fisik Jibbitz Hello Kitty di Gudang 2 sesuai dengan data sistem?,status_selisih,latih
+tahapan lapor aktivitas ke spv?,prosedur_stok,latih
+"Berapa total stok blind box Skullpanda di Gudang 1, Gudang 2, dan Gudang 3?",cek_stok,latih
+prosedur tindaklanjut slsh stok gmn?,prosedur_stok,latih
+cara ekspor laporn pdf gimna yaa,prosedur_stok,latih
+selisih carabiner aluminium gdg 1 brp?,status_selisih,latih
+review beanie Carhartt?,di_luar_konteks,latih
+Mohon tampilkan aktivitas barang keluar bulan ini.,riwayat_aktivitas,latih
+kamu punya pacar gak?,di_luar_konteks,latih
+qty Oakley Holbrook di g1?,cek_stok,latih
+Tampilkan seluruh perubahan stok topi New Era minggu ini.,riwayat_aktivitas,latih
+cek stok kalung stainless total smua gudang,cek_stok,latih
+barang yang jumlahnya ngaco apa aja?,status_selisih,latih
+selisih Nendoroid Miku gdg 1 brp?,status_selisih,latih
+pin chikawa bgus gk sih?,di_luar_konteks,latih
+Aturan mencatat barang masuk seperti apa?,prosedur_stok,latih
+Tolong tampilkan riwayat perpindahan barang dari Gudang 1 ke Gudang 2.,riwayat_aktivitas,latih
+aturannya kalo ganti password gimana?,prosedur_stok,latih
+Tata cara mencocokkan data Kasir Pintar seperti apa?,prosedur_stok,latih
+Tolong tampilkan stok LEGO Orchid per gudang.,cek_stok,latih
+bikinin caption jualan kacamata Ray-Ban dong,di_luar_konteks,latih
+siapa edit kaos Erigo oversized?,riwayat_aktivitas,latih
+"abis kaos kaki Stance masuk ke gudang, langkah selanjutnya apa?",prosedur_stok,latih
+Tolong tampilkan total stok kalung stainless di seluruh gudang.,cek_stok,latih
+"Berapa total stok Labubu keychain di Gudang 1, Gudang 2, dan Gudang 3?",cek_stok,latih
+kapan terakhir topi New Era diubah?,riwayat_aktivitas,latih
+selisih blind box Crybaby udah beres belum?,status_selisih,latih
+Apa saja aktivitas yang dilakukan Anita bulan ini?,riwayat_aktivitas,latih
+kok jumlah rantai celana di aplikasi beda sama yang di rak?,status_selisih,latih
+crnya pindahin belt y2k ke gudang2 gimana,prosedur_stok,latih
+sisa stk kacamata Ray-Ban di gdg 3?,cek_stok,latih
+Apa saja aktivitas yang dilakukan Anita minggu ini?,riwayat_aktivitas,latih
+Kapan kacamata Ray-Ban akan merilis seri terbaru?,di_luar_konteks,latih
+yang ready cuma berapa tumbler Tuku?,cek_stok,latih
+Mohon cek apakah beanie Carhartt sudah habis.,cek_stok,latih
+stck tumblr tuku di gdung 3 brapa?,cek_stok,latih
+Kapan Oakley Holbrook terakhir dipindahkan antar gudang?,riwayat_aktivitas,latih
+artinya yolo apa?,di_luar_konteks,latih
+eh Nendoroid Miku udah abis belum?,cek_stok,latih
+siapa yg trakhir mindahin kaoskaki stance,riwayat_aktivitas,latih
+Di gudang mana selisih Labubu keychain ditemukan?,status_selisih,latih
+stok pin Chiikawa?,cek_stok,latih
+Apa aktivitas terakhir yang tercatat pada booster box Pokemon?,riwayat_aktivitas,latih
+siapa sih yang nyanyi lagu itu?,di_luar_konteks,latih
+Apa aturan permainan catur?,di_luar_konteks,latih
+cuaca bsk di bdg?,di_luar_konteks,latih
+Tampilkan riwayat aktivitas stok slayer paisley.,riwayat_aktivitas,latih
+Apa SOP untuk menindaklanjuti selisih stok?,prosedur_stok,latih
+bikinin caption jualan cincin titanum,di_luar_konteks,latih
+tadi Salsa nyatet apa aja?,riwayat_aktivitas,latih
+siapa edit rantai celana?,riwayat_aktivitas,latih
+Bagaimana mekanisme melakukan stok opname?,prosedur_stok,latih
+kaos Erigo oversized lagi viral gak sih?,di_luar_konteks,latih
+Apakah jumlah kalung stainless di website sama dengan hasil stok fisik?,status_selisih,latih
+Apa saja yang perlu disiapkan sebelum mencatat barang keluar?,prosedur_stok,latih
+gelang manik ada selisihnya gak sih?,status_selisih,latih
+"abis blind box Crybaby masuk ke gudang, langkah selanjutnya apa?",prosedur_stok,latih
+slisih dompet fosil lebih apa kurang,status_selisih,latih
+Bagaimana prosedur mencatat barang keluar?,prosedur_stok,latih
+Apa saja aturan pencatatan stok di gudang?,prosedur_stok,latih
+"Setelah mencatat barang masuk Funko Spider-Man, apa langkah selanjutnya?",prosedur_stok,latih
+harga LEGO Orchid di shopee berapa ya?,di_luar_konteks,latih
+selisih kaos Erigo oversized G3 brp?,status_selisih,latih
+riwayat keluar beanie Carhartt minggu ini,riwayat_aktivitas,latih
+langkah tangani brg rusak?,prosedur_stok,latih
+riwayt aktifitas karabiner aluminum dong,riwayat_aktivitas,latih
+cek qty slayer paisley gdg 3,cek_stok,latih
+Kapan barang masuk terakhir untuk beanie Carhartt?,riwayat_aktivitas,latih
+cara bikin kopi dalgona gimana?,di_luar_konteks,latih
+tas Eiger cocok gak sm kasir?,status_selisih,latih
+cek slsh stok tumbler Tuku,status_selisih,latih
+slisih funko spidrman lebih apa kurang,status_selisih,latih
+bikinin caption jualan totebag kanvass,di_luar_konteks,latih
+Apa saja yang perlu disiapkan sebelum mengaktifkan akun baru?,prosedur_stok,latih
+Di gudang mana selisih tote bag kanvas ditemukan?,status_selisih,latih
+Informasikan posisi stok slayer paisley di setiap gudang.,cek_stok,latih
+kaos Uniqlo UT Pokemon cocok gak sm kasir?,status_selisih,latih
+riwayt barng keluar 7 hari terakhir,riwayat_aktivitas,latih
+rilis blind box Crybaby seri baru kapan?,di_luar_konteks,latih
+cek slsh stok blind box Crybaby,status_selisih,latih
+kacamata Ray-Ban viral gk?,di_luar_konteks,latih
+Apa aktivitas terakhir yang tercatat pada kaos kaki Stance?,riwayat_aktivitas,latih
+Apa saja aktivitas yang dilakukan Anita hari ini?,riwayat_aktivitas,latih
+ready stock Nendoroid Miku g1,cek_stok,latih
+Tampilkan riwayat aktivitas stok stiker Sanrio.,riwayat_aktivitas,latih
+yang gak cocok sama kasir pintar tuh yang mana aja?,status_selisih,latih
+gelang manik terakhir keluar kapan?,riwayat_aktivitas,latih
+"udah input barang masuk LEGO Orchid, lanjut apa lagi?",prosedur_stok,latih
+Apakah hasil stok fisik kaos Uniqlo UT Pokemon di Gudang 1 sesuai dengan data sistem?,status_selisih,latih
+masih ada topi New Era gak?,cek_stok,latih
+hitungan fisik Jibbitz Hello Kitty sama sistem sama gak?,status_selisih,latih
+log aktivitas Salsa hari ini,riwayat_aktivitas,latih
+Berapa harga kalung stainless di marketplace?,di_luar_konteks,latih
+Tolong tampilkan total stok Funko Spider-Man di seluruh gudang.,cek_stok,latih
+stok cincin titanum masi ada gak,cek_stok,latih
+Mohon tampilkan aktivitas barang keluar minggu ini.,riwayat_aktivitas,latih
+Kapan stiker Sanrio akan merilis seri terbaru?,di_luar_konteks,latih
+Apa saja langkah memvalidasi laporan Staff?,prosedur_stok,latih
+aturan tambah brg baru?,prosedur_stok,latih
+last update rantai celana kapan?,riwayat_aktivitas,latih
+langkh ajuin penyesuain stok apa aja,prosedur_stok,latih
+Apa saja yang perlu disiapkan sebelum memindahkan barang antar gudang?,prosedur_stok,latih
+Siapa yang melakukan penyesuaian stok kalung stainless?,riwayat_aktivitas,latih
+Mohon tampilkan aktivitas barang keluar hari ini.,riwayat_aktivitas,latih
+Mohon jelaskan SOP menangani barang hilang.,prosedur_stok,latih
+Bagaimana cara membuat website dengan HTML dan CSS?,di_luar_konteks,latih
+Jibbitz Hello Kitty ready gak di gudang 1?,cek_stok,latih
+hrg Stanley Quencher di tokped brp?,di_luar_konteks,latih
+ada ide kado buat pacar gak?,di_luar_konteks,latih
+Bagaimana mekanisme menghapus data barang?,prosedur_stok,latih
+langkahnya apa aja buat terima barang dari supplier?,prosedur_stok,latih
+stok Nendoroid Miku?,cek_stok,latih
+Tolong tampilkan total stok Jibbitz Hello Kitty di seluruh gudang.,cek_stok,latih
+log rantai celana,riwayat_aktivitas,latih
+sisa stk tumbler Tuku di G2?,cek_stok,latih
+cara cocokin data kasir pintr gimna yaa,prosedur_stok,latih
+riwayt aktifitas funko spidrman dong,riwayat_aktivitas,latih
+Adakah ketidaksesuaian stok pada Gudang 2?,status_selisih,latih
+Kapan rantai celana terakhir dipindahkan antar gudang?,riwayat_aktivitas,latih
+SOP pindah brg antar gdg?,prosedur_stok,latih
+Apakah stok Funko Spider-Man sudah mencapai batas minimum?,cek_stok,latih
+panduan lapor aktifitas ke spv dong,prosedur_stok,latih
+Berapa jarak dari Jakarta ke Bandung?,di_luar_konteks,latih
+selisih kaos kaki Stance udah beres belum?,status_selisih,latih
+selisih booster box Pokemon itu kurang atau lebih?,status_selisih,latih
+Apakah stok Jibbitz Hello Kitty sudah mencapai batas minimum?,cek_stok,latih
+Bagaimana aturan retur barang ke supplier?,prosedur_stok,latih
+stok dompet Fossil di gudang dua kok beda sama kasir pintar?,status_selisih,latih
+rilis tumbler Tuku seri baru kapan?,di_luar_konteks,latih
+liat histori stok funko spidrman,riwayat_aktivitas,latih
+Mohon cek apakah kalung stainless sudah habis.,cek_stok,latih
+siapa pelatih timnas sekarang?,di_luar_konteks,latih
+Kapan kaos Uniqlo UT Pokemon terakhir dipindahkan antar gudang?,riwayat_aktivitas,latih
+Stanley Quencher ada selisihnya gak sih?,status_selisih,latih
+Bagaimana cara menurunkan berat badan dengan cepat?,di_luar_konteks,latih
+stok kaos kaki Stance di gudang satu berapa?,cek_stok,latih
+stok okley holbrok kok gak sama ama kasir pintar,status_selisih,latih
+Saya ingin mengetahui jumlah blind box Skullpanda yang tersisa.,cek_stok,latih
+Bagaimana ketersediaan belt Y2K di Gudang 1?,cek_stok,latih
+Apakah hasil stok fisik kalung stainless di Gudang 1 sesuai dengan data sistem?,status_selisih,latih
+Tolong tampilkan stok tas Eiger per gudang.,cek_stok,latih
+aktifitas staff 7 hari terakhir apa aja,riwayat_aktivitas,latih
+hrg cincin titanium di tokped brp?,di_luar_konteks,latih
+Mohon jelaskan tahapan melakukan penyesuaian stok.,prosedur_stok,latih
+aktifitas Rina 7 hari terakhir apa aja,riwayat_aktivitas,latih
+Aturan mencatat barang keluar seperti apa?,prosedur_stok,latih
+tumblr tuku lgi viral gk,di_luar_konteks,latih
+Rekomendasikan film terbaik tahun ini.,di_luar_konteks,latih
+cek slsh stok Nendoroid Miku,status_selisih,latih
+Bagaimana ketersediaan stiker Sanrio di Gudang 1?,cek_stok,latih
+prosedur pindahin barng antar gudan gmna?,prosedur_stok,latih
+Barang topi New Era di Gudang 1 tersisa berapa unit?,cek_stok,latih
+ada panduan buat nanganin barang yang hilang gak?,prosedur_stok,latih
+ada selsih gak di slayer pasley?,status_selisih,latih
+review blind box Crybaby?,di_luar_konteks,latih
+stok kalung stenlis kok gak sama ama kasir pintar,status_selisih,latih
+rilis belt Y2K seri baru kapan?,di_luar_konteks,latih
+kaos Erigo oversized terakhir masuk kapan ya?,riwayat_aktivitas,latih
+SOP ubah pw akun?,prosedur_stok,latih
+step retur brg ke supplier?,prosedur_stok,latih
+Kapan parfum HMNS terakhir keluar dari Gudang 1?,riwayat_aktivitas,latih
+kapan trakhir blindbox crybabi msuk?,riwayat_aktivitas,latih
+Bagaimana mekanisme menambah data barang baru?,prosedur_stok,latih
+Berapa unit rantai celana yang tersedia di seluruh gudang?,cek_stok,latih
+cara pindahin barng antar gudan gimna yaa,prosedur_stok,latih
+stok nendoroid mikuu masi ada gak,cek_stok,latih
+Saya ingin mengetahui jumlah belt Y2K yang tersisa.,cek_stok,latih
+Informasikan posisi stok gelang manik di setiap gudang.,cek_stok,latih
+Kapan barang masuk terakhir untuk dompet Fossil?,riwayat_aktivitas,latih
+Bagaimana cara mencatat barang keluar?,prosedur_stok,latih
+Kapan barang masuk terakhir untuk stiker Sanrio?,riwayat_aktivitas,latih
+atran retur barng ke suplier gmn,prosedur_stok,latih
+Bagaimana ketentuan memindahkan barang antar gudang?,prosedur_stok,latih
+Apa SOP stok opname bulanan?,prosedur_stok,latih
+kaos Uniqlo UT Pokemon masih ada?,cek_stok,latih
+rilis kalung stainless seri baru kapan?,di_luar_konteks,latih
+cek stok parfum HMNS dong,cek_stok,latih
+siapa yg ngeluarin kaos erigoo kemrin?,riwayat_aktivitas,latih
+Bagaimana riwayat perubahan stok dompet Fossil di Gudang 1?,riwayat_aktivitas,latih
+bikinin caption jualan belt Y2K dong,di_luar_konteks,latih
+stok slayer paisley di gudang 3 kok beda sama kasir pintar?,status_selisih,latih
+liat histori stok bosster box pokemon,riwayat_aktivitas,latih
+Siapa juara Piala Dunia 2022?,di_luar_konteks,latih
+Berapa unit blind box Skullpanda yang tersedia di seluruh gudang?,cek_stok,latih
+hrg bbm hr ini?,di_luar_konteks,latih
+berpa jarak bumi ke bulan,di_luar_konteks,latih
+kapan sih libur nasional berikutnya?,di_luar_konteks,latih
+kenapa stok topi New Era gak cocok sama hasil opname?,status_selisih,latih
+stok labubu kycn gk cocok ama fisik,status_selisih,latih
+riwayat keluar gelang manik minggu ini,riwayat_aktivitas,latih
+Berapa lama perjalanan Jakarta ke Bali dengan pesawat?,di_luar_konteks,latih
+"kak, booster box Pokemon yang di gudang dua sisa berapa ya",cek_stok,latih
+"ada stok booster box Pokemon gak, kalo ada di gudang mana?",cek_stok,latih
+"Setelah mencatat barang masuk tas Eiger, apa langkah selanjutnya?",prosedur_stok,latih
+ada panduan buat bikin penyesuaian stok gak?,prosedur_stok,latih
+stok tumblr tuku kok gak sama ama kasir pintar,status_selisih,latih
+cara terima barang dari supplier gimana sih?,prosedur_stok,latih
+Apa langkah yang harus dilakukan jika barang tidak sesuai dengan surat jalan?,prosedur_stok,latih
+belt Y2K tinggal berapa pcs ya?,cek_stok,latih
+Dimas hari ini ngapain aja di sistem?,riwayat_aktivitas,latih
+Terjemahkan kalimat ini ke bahasa Inggris: selamat pagi semuanya.,di_luar_konteks,latih
+alur tangani brg rusak gmn?,prosedur_stok,latih
+kasih resep mie goreng dong,di_luar_konteks,latih
+Tolong tampilkan perbedaan jumlah kalung stainless antara sistem dan Kasir Pintar.,status_selisih,latih
+Bagaimana SOP pembuatan SIM?,di_luar_konteks,latih
+Mengapa stok tidak boleh diubah langsung tanpa transaksi?,prosedur_stok,latih
+Bagaimana prosedur mencatat barang masuk?,prosedur_stok,latih
+Apa aktivitas terakhir yang tercatat pada belt Y2K?,riwayat_aktivitas,latih
+langkahnya apa aja buat nambah barang baru?,prosedur_stok,latih
+siapa yang menang MU semalam?,di_luar_konteks,latih
+kapan trakhir blindbox skulpanda msuk?,riwayat_aktivitas,latih
+slayer pasley msh redy gk di gudng 3,cek_stok,latih
+kenapa stok slayer paisley gak cocok sama hasil opname?,status_selisih,latih
+Bagaimana SOP mengimpor data Kasir Pintar di perusahaan kita?,prosedur_stok,latih
+alur cocokkan data kasir pintar gmn?,prosedur_stok,latih
+belt Y2K lebih berapa ya dibanding data kasir?,status_selisih,latih
+kok jumlah Jibbitz Hello Kitty di aplikasi beda sama yang di rak?,status_selisih,latih
+Apakah stok kaos kaki Stance sudah mencapai batas minimum?,cek_stok,latih
+Tolong tampilkan stok carabiner aluminium per gudang.,cek_stok,latih
+outfit buat dipadu sama topi New Era apa ya?,di_luar_konteks,latih
+Siapa yang melakukan penyesuaian stok LEGO Orchid?,riwayat_aktivitas,latih
+Apa SOP untuk menangani barang hilang?,prosedur_stok,latih
+"ada stok kaos Erigo oversized gak, kalo ada di gudang mana?",cek_stok,latih
+cara tindaklanjut slsh stok?,prosedur_stok,latih
+cek stoc nendoroid mikuu dong,cek_stok,latih
+cek stok kaos kaki Stance total smua gudang,cek_stok,latih
+rantai celana terakhir keluar kapan?,riwayat_aktivitas,latih
+stok kaos Uniqlo UT Pokemon gdg 1 brp?,cek_stok,latih
+Apakah Oakley Holbrook cocok dipakai ke acara formal?,di_luar_konteks,latih
+tadi Rina nyatet apa aja?,riwayat_aktivitas,latih
+langkah input brg keluar?,prosedur_stok,latih
+eh slayer paisley udah abis belum?,cek_stok,latih
+histori pindah barang 7 hari terakhir dong,riwayat_aktivitas,latih
+Anita bulan ini ngapain aja di sistem?,riwayat_aktivitas,latih
+langkah ubah pw akun?,prosedur_stok,latih
+Bagaimana cara berinvestasi saham untuk pemula?,di_luar_konteks,latih
+Informasikan posisi stok pin Chiikawa di setiap gudang.,cek_stok,latih
+berapa harga jual Stanley Quencher 40oz di toko kita,di_luar_konteks,latih
+harga Labubu keychain berapa ya,di_luar_konteks,latih
+tolong kasih tahu harga jual Junior Apparel Light Shells,di_luar_konteks,latih
+kak harga PROD-151393 berapa,di_luar_konteks,latih
+price list kaos Erigo oversized dong,di_luar_konteks,latih
+harga tas Eiger Rhosil sekarang naik gak,di_luar_konteks,latih
+hrg jual parfum HMNS brp,di_luar_konteks,latih
+berapa harga eceran Texlon Men's Mid-calf Length Socks,di_luar_konteks,latih
+harga grosir stiker Sanrio per pack berapa,di_luar_konteks,latih
+brapa harga jual kartu pokemon booster box,di_luar_konteks,latih
+daftar harga semua blind box Pop Mart,di_luar_konteks,latih
+margin harga jual topi New Era berapa persen,di_luar_konteks,latih
+jam buka toko hari minggu jam berapa,di_luar_konteks,latih
+toko buka sampai jam berapa malam ini,di_luar_konteks,latih
+tokonya tutup jam berapa ya,di_luar_konteks,latih
+apakah toko libur di tanggal merah,di_luar_konteks,latih
+jam operasional gudang pusat kapan,di_luar_konteks,latih
+alamat toko kita di mana sih,di_luar_konteks,latih
+dimana lokasi toko cabang terdekat,di_luar_konteks,latih
+alamat lengkap kantor pusat apa,di_luar_konteks,latih
+share lokasi toko dong,di_luar_konteks,latih
+ada parkir motor gak di depan toko,di_luar_konteks,latih
+nomor wa toko berapa,di_luar_konteks,latih
+kontak customer service toko apa,di_luar_konteks,latih
+gimana cara ke toko dari stasiun terdekat,di_luar_konteks,latih
+tolong kirim link google maps toko,di_luar_konteks,latih
+lagi ada promo apa minggu ini,di_luar_konteks,latih
+promo gajian ada gak,di_luar_konteks,latih
+diskon member berapa persen,di_luar_konteks,latih
+kode voucher yang masih aktif apa aja,di_luar_konteks,latih
+ada promo beli dua gratis satu gak,di_luar_konteks,latih
+kapan sale akhir tahun mulai,di_luar_konteks,latih
+cashback kalau bayar pakai qris berapa,di_luar_konteks,latih
+promo spesial buat pelajar ada gak,di_luar_konteks,latih
+program poin member gimana,di_luar_konteks,latih
+diskon untuk pembelian grosir berapa,di_luar_konteks,latih
+cek stok barang di toko Stickoo dong,di_luar_konteks,latih
+toko sebelah Stickoo punya stiker Sanrio gak,di_luar_konteks,latih
+Stickoo masih jual kaos kaki Stance ga,di_luar_konteks,latih
+stok pin enamel di cabang Stickoo ada berapa,di_luar_konteks,latih
+bandingin stok kita sama Stickoo,di_luar_konteks,latih
+barang apa aja yang ready di Stickoo hari ini,di_luar_konteks,latih
+Stickoo lagi restock apa minggu ini,di_luar_konteks,latih
+harga di Stickoo lebih murah gak daripada kita,di_luar_konteks,latih
+stok toko kompetitor Stickoo kosong gak,di_luar_konteks,latih
+tolong cek apakah Stickoo jual Jibbitz Crocs,di_luar_konteks,latih
+berapa ongkir ke Samarinda,di_luar_konteks,latih
+metode pembayaran apa saja yang diterima toko,di_luar_konteks,latih
+garansi tumbler Stanley berapa lama,di_luar_konteks,latih
+cara pesan barang secara online gimana,di_luar_konteks,latih
+bisa cod gak buat pembelian dari toko,di_luar_konteks,latih
+lowongan kerja di toko kita ada gak,di_luar_konteks,latih
+kapan gaji karyawan toko dibayarkan,di_luar_konteks,latih
+total omzet toko bulan lalu berapa,di_luar_konteks,latih
+siapa pelanggan paling sering belanja,di_luar_konteks,latih
+bantu bikin caption promo untuk blind box Pop Mart,di_luar_konteks,latih
+rekomendasi barang yang cocok untuk kado ulang tahun,di_luar_konteks,latih
+review jujur tentang tumbler Tuku gimana,di_luar_konteks,latih
+gimana cara membuat toko online di Shopee,di_luar_konteks,latih
+tips menata display toko supaya menarik,di_luar_konteks,latih
