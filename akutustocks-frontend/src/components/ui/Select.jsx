@@ -4,14 +4,21 @@ import { cn } from "@/lib/utils";
 
 /** <select> bawaan browser (aksesibel) dengan tampilan mockup. label wajib; hideLabel menyembunyikannya secara visual. */
 const Select = forwardRef(function Select(
-  { label, hideLabel = false, error, options, className, selectClassName, id, ...props },
+  { label, hideLabel = false, error, options, className, selectClassName, labelClassName, id, ...props },
   ref
 ) {
   const autoId = useId();
   const selectId = id ?? autoId;
   return (
     <div className={className}>
-      <label htmlFor={selectId} className={cn("mb-1.5 block text-sm font-medium text-ink", hideLabel && "sr-only")}>
+      <label
+        htmlFor={selectId}
+        className={cn(
+          "mb-1.5 block text-sm font-medium text-ink",
+          labelClassName,
+          hideLabel && "sr-only"
+        )}
+      >
         {label}
       </label>
       <div className="relative">

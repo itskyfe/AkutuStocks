@@ -1,14 +1,16 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Boxes, Search, TrendingUp, TriangleAlert, FileWarning, Package } from "lucide-react";
+import { Boxes, ChevronDown, Search, TrendingUp, TriangleAlert, FileWarning, Package } from "lucide-react";
 import StatCard from "@/components/common/StatCard";
 import StatusBadge from "@/components/common/StatusBadge";
 import StockStatusBadge from "@/components/common/StockStatusBadge";
 import DataTable from "@/components/common/DataTable";
-import Select from "@/components/ui/Select";
+import Pagination from "@/components/common/Pagination";
 import { useWarehouse } from "@/app/providers/WarehouseContext";
+import { cn } from "@/lib/utils";
 import { ATTENTION_ROWS, FLOW, NEAR_MIN, STOCK_BY_WAREHOUSE } from "./sampleData";
 
+const PAGE_SIZE = 16;
 const BAR_COLORS = ["#004aad", "#5585c8", "#8fb0dd"];
 const fmtDate = (iso) => new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(iso));
 
@@ -29,12 +31,13 @@ export default function DashboardPage() {
   const [period, setPeriod] = useState("7");
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [page, setPage] = useState(1);
 
   const flow = FLOW[period];
   const totalIn = flow.reduce((s, d) => s + d.masuk, 0);
   const totalOut = flow.reduce((s, d) => s + d.keluar, 0);
 
-  const rows = useMemo(
+  const filteredRows = useMemo(
     () =>
       ATTENTION_ROWS.filter(
         (r) =>
@@ -45,25 +48,70 @@ export default function DashboardPage() {
     [warehouseId, statusFilter, query]
   );
 
+  useEffect(() => {
+    setPage(1);
+  }, [warehouseId, statusFilter, query]);
+
+  const pageCount = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const paginatedRows = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    return filteredRows.slice(start, start + PAGE_SIZE);
+  }, [filteredRows, currentPage]);
+
+  const first = filteredRows.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0;
+  const last = Math.min(currentPage * PAGE_SIZE, filteredRows.length);
+
   const columns = [
     {
       key: "name",
       header: "Nama Produk",
       cell: (r) => (
         <div className="flex items-center gap-3">
-          <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+          <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
             <Package className="size-4" />
           </span>
-          <span className="font-medium">{r.name}</span>
+          <span className="font-medium text-ink">{r.name}</span>
         </div>
       ),
     },
-    { key: "code", header: "Kode", cell: (r) => <span className="tabular-nums">{r.code}</span> },
-    { key: "warehouse", header: "Gudang" },
-    { key: "checkedAt", header: "Tanggal Pengecekan", cell: (r) => fmtDate(r.checkedAt) },
-    { key: "qty", header: "Stok", align: "right", cell: (r) => <span className="font-semibold tabular-nums">{r.qty}</span> },
-    { key: "min", header: "Min.", align: "right", cell: (r) => <span className="tabular-nums">{r.min}</span> },
-    { key: "status", header: "Status", align: "center", cell: (r) => <StockStatusBadge status={r.status} /> },
+    {
+      key: "code",
+      header: "Kode",
+      cell: (r) => (
+        <span className="rounded bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-primary">
+          {r.code}
+        </span>
+      ),
+    },
+    { key: "warehouse", header: "Gudang", cell: (r) => <span className="text-sm text-ink">{r.warehouse}</span> },
+    {
+      key: "checkedAt",
+      header: "Tanggal Pengecekan",
+      cell: (r) => <span className="whitespace-nowrap text-xs text-ink-muted">{fmtDate(r.checkedAt)}</span>,
+    },
+    {
+      key: "qty",
+      header: "Stok",
+      align: "right",
+      cell: (r) => (
+        <span className={cn("font-semibold tabular-nums", r.qty <= 0 ? "text-danger-ink" : "text-ink")}>
+          {r.qty}
+        </span>
+      ),
+    },
+    {
+      key: "min",
+      header: "Min.",
+      align: "right",
+      cell: (r) => <span className="tabular-nums text-ink-muted">{r.min}</span>,
+    },
+    {
+      key: "status",
+      header: "Status",
+      align: "center",
+      cell: (r) => <StockStatusBadge status={r.status} />,
+    },
   ];
 
   return (
@@ -142,18 +190,19 @@ export default function DashboardPage() {
         <Card
           title="Barang Masuk & Keluar"
           right={
-            <Select
-              label="Periode"
-              hideLabel
-              value={period}
-              onChange={(e) => setPeriod(e.target.value)}
-              options={[
-                { value: "7", label: "7 Hari Terakhir" },
-                { value: "30", label: "30 Hari Terakhir" },
-              ]}
-              className="w-40"
-              selectClassName="h-9 bg-canvas text-xs"
-            />
+            <div className="relative w-40 shrink-0">
+              <label htmlFor="periode-arus" className="sr-only">Periode</label>
+              <select
+                id="periode-arus"
+                value={period}
+                onChange={(e) => setPeriod(e.target.value)}
+                className="h-9 w-full appearance-none rounded-lg border border-line bg-canvas pl-3 pr-8 text-xs text-ink"
+              >
+                <option value="7">7 Hari Terakhir</option>
+                <option value="30">30 Hari Terakhir</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+            </div>
           }
         >
           <p className="mb-2 flex flex-wrap gap-x-4 text-xs text-ink-muted">
@@ -198,41 +247,63 @@ export default function DashboardPage() {
       </div>
 
       <section className="mt-5 rounded-card bg-surface p-6 shadow-card">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-xl font-semibold">Barang Perlu Perhatian</h2>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <label htmlFor="cari-perhatian" className="sr-only">Cari nama barang atau kode</label>
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl font-semibold">Barang Perlu Perhatian</h2>
+            <p className="mt-1 text-sm text-ink-muted">Daftar barang dengan stok menipis atau habis.</p>
+          </div>
+          <div className="flex flex-wrap items-end gap-3">
+            <div className="relative w-full shrink-0 sm:w-64">
+              <label htmlFor="cari-perhatian" className="mb-1 block text-xs font-normal text-ink-muted">
+                Pencarian
+              </label>
+              <Search className="pointer-events-none absolute bottom-3.5 left-3 size-4 text-ink-muted" aria-hidden="true" />
               <input
                 id="cari-perhatian"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari nama barang atau kode…"
-                className="h-11 w-64 rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm"
+                className="h-11 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm"
               />
             </div>
-            <Select
-              label="Filter status"
-              hideLabel
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              options={[
-                { value: "all", label: "Semua status" },
-                { value: "LOW", label: "Stok Menipis" },
-                { value: "OUT", label: "Stok Habis" },
-              ]}
-              className="w-44"
-              selectClassName="bg-canvas"
-            />
+
+            <div className="w-44 shrink-0">
+              <label htmlFor="filter-status-perhatian" className="mb-1 block text-xs font-normal text-ink-muted">
+                Status
+              </label>
+              <div className="relative">
+                <select
+                  id="filter-status-perhatian"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="h-11 w-full cursor-pointer appearance-none rounded-lg border border-primary bg-primary pl-3.5 pr-9 text-sm font-medium text-white shadow-sm transition hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/35"
+                >
+                  <option value="all" className="bg-surface text-ink">Semua status</option>
+                  <option value="LOW" className="bg-surface text-ink">Stok Menipis</option>
+                  <option value="OUT" className="bg-surface text-ink">Stok Habis</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-white" aria-hidden="true" />
+              </div>
+            </div>
           </div>
         </div>
-        <DataTable
-          caption="Barang yang stoknya menipis atau habis"
-          columns={columns}
-          rows={rows}
-          emptyTitle="Tidak ada barang yang perlu perhatian"
-          emptyDescription="Coba ubah kata kunci, filter status, atau pilihan gudang."
+
+        <div className="overflow-hidden rounded-xl border border-line bg-canvas/50">
+          <DataTable
+            dense
+            caption="Barang yang stoknya menipis atau habis"
+            columns={columns}
+            rows={paginatedRows}
+            emptyTitle="Tidak ada barang yang perlu perhatian"
+            emptyDescription="Coba ubah kata kunci, filter status, atau pilihan gudang."
+          />
+        </div>
+
+        <Pagination
+          page={currentPage}
+          pageCount={pageCount}
+          onChange={(p) => setPage(Math.min(Math.max(1, p), pageCount))}
+          summary={`Menampilkan ${first} - ${last} dari ${filteredRows.length} barang`}
         />
       </section>
     </>

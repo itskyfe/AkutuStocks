@@ -68,6 +68,35 @@ const login = async (emailOrData, maybePassword) => {
   };
 };
 
+const changePassword = async (userId, { current_password, new_password }) => {
+  const result = await pool.query('SELECT * FROM users WHERE id = $1 LIMIT 1', [userId]);
+  const user = result.rows[0];
+
+  if (!user) {
+    const error = new Error('User tidak ditemukan');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const passwordHash = user.password_hash || user.password;
+  const isPasswordMatch = await bcrypt.compare(current_password, passwordHash);
+
+  if (!isPasswordMatch) {
+    const error = new Error('Password lama salah.');
+    error.statusCode = 400;
+    error.errors = [{ field: 'current_password', message: 'Password lama salah.' }];
+    throw error;
+  }
+
+  const nextHash = await bcrypt.hash(new_password, 10);
+
+  // Sesuaikan nama kolom hash jika tabel memakai `password` alih-alih `password_hash`
+  await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [nextHash, userId]);
+
+  return null;
+};
+
 module.exports = {
   login,
+  changePassword,
 };

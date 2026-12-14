@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { CheckCircle2, Clock, Download, Mail, Pencil, PlusCircle, Search, Trash2, Users as UsersIcon } from "lucide-react";
+import { CheckCircle2, Clock, Mail, Pencil, PlusCircle, RefreshCw, Search, Trash2, Users as UsersIcon } from "lucide-react";
 import PageHeader from "@/components/common/PageHeader";
 import StatCard from "@/components/common/StatCard";
 import DataTable from "@/components/common/DataTable";
@@ -13,12 +13,29 @@ import Select from "@/components/ui/Select";
 import { useAuth } from "@/features/auth/AuthContext";
 import { ROLES, ROLE_LABEL } from "@/lib/constants";
 import { useDebouncedValue } from "@/lib/hooks";
+import { cn } from "@/lib/utils";
 import { getErrorMessage } from "@/services/api/client";
 import * as usersApi from "@/services/api/users.api";
 import UserFormDialog from "./UserFormDialog";
-import { AccountStatusBadge, RoleBadge, downloadUsersCsv, expiryText, fmtDate, initials } from "./userUtils";
+import { AccountStatusBadge, expiryText, fmtDate, initials } from "./userUtils";
 
 const PAGE_SIZE = 10;
+
+const ROLE_BADGE_TONE = {
+  [ROLES.OWNER]: "bg-primary/12 text-primary ring-1 ring-primary/25",
+  [ROLES.SPV]: "bg-violet-500/12 text-violet-700 ring-1 ring-violet-500/25",
+  [ROLES.STAFF]: "bg-amber-500/15 text-amber-800 ring-1 ring-amber-500/30",
+};
+
+function RolePill({ role }) {
+  const label = ROLE_LABEL[role] ?? role ?? "-";
+  const tone = ROLE_BADGE_TONE[role] ?? "bg-canvas text-ink ring-1 ring-line";
+  return (
+    <span className={cn("inline-flex items-center rounded-full px-3 py-1 text-xs font-medium", tone)}>
+      {label}
+    </span>
+  );
+}
 
 export default function UsersPage() {
   const { user: me } = useAuth();
@@ -27,7 +44,7 @@ export default function UsersPage() {
   const [role, setRole] = useState("all");
   const [status, setStatus] = useState("all");
   const [page, setPage] = useState(1);
-  const [exporting, setExporting] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [toDeactivate, setToDeactivate] = useState(null);
@@ -60,14 +77,18 @@ export default function UsersPage() {
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ["users"] });
 
-  const exportCsv = async () => {
-    setExporting(true);
+  const handleResetFilters = async () => {
+    setResetting(true);
     try {
-      downloadUsersCsv(await usersApi.fetchAllUsers(filters));
+      setQuery("");
+      setRole("all");
+      setStatus("all");
+      setPage(1);
+      await qc.invalidateQueries({ queryKey: ["users"] });
     } catch (err) {
-      toast.error(getErrorMessage(err, "Gagal mengekspor data."));
+      toast.error(getErrorMessage(err, "Gagal mereset filter."));
     } finally {
-      setExporting(false);
+      setResetting(false);
     }
   };
 
@@ -112,6 +133,8 @@ export default function UsersPage() {
   };
 
   const iconBtn = "grid size-9 place-items-center rounded-lg text-ink-muted hover:bg-canvas hover:text-ink disabled:opacity-40";
+  const isBusy = list.isFetching || resetting;
+  const filterLabelClass = "mb-1 block text-xs font-normal text-ink-muted";
 
   const columns = [
     {
@@ -130,7 +153,7 @@ export default function UsersPage() {
       ),
     },
     { key: "email", header: "Email" },
-    { key: "role", header: "Role", cell: (u) => <RoleBadge role={u.role} /> },
+    { key: "role", header: "Role", cell: (u) => <RolePill role={u.role} /> },
     {
       key: "status",
       header: "Status Akun",
@@ -227,10 +250,12 @@ export default function UsersPage() {
           </div>
 
           <section className="mt-5 rounded-card bg-surface p-6 shadow-card">
-            <div className="mb-5 flex flex-wrap items-center gap-2">
-              <div className="relative min-w-56 flex-1">
-                <label htmlFor="cari-user" className="sr-only">Cari nama atau email</label>
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+            <div className="mb-5 flex flex-wrap items-end gap-3">
+              <div className="relative w-full shrink-0 sm:w-72">
+                <label htmlFor="cari-user" className={filterLabelClass}>
+                  Pencarian
+                </label>
+                <Search className="pointer-events-none absolute bottom-3.5 left-3 size-4 text-ink-muted" aria-hidden="true" />
                 <input
                   id="cari-user"
                   value={query}
@@ -240,17 +265,17 @@ export default function UsersPage() {
                 />
               </div>
               <Select
-                label="Filter role"
-                hideLabel
+                label="Role"
+                labelClassName={filterLabelClass}
                 value={role}
                 onChange={(e) => { setRole(e.target.value); setPage(1); }}
                 options={[{ value: "all", label: "Semua role" }, ...[ROLES.OWNER, ROLES.SPV, ROLES.STAFF].map((r) => ({ value: r, label: ROLE_LABEL[r] }))]}
-                className="w-36"
+                className="w-40 shrink-0"
                 selectClassName="bg-canvas"
               />
               <Select
-                label="Filter status"
-                hideLabel
+                label="Status"
+                labelClassName={filterLabelClass}
                 value={status}
                 onChange={(e) => { setStatus(e.target.value); setPage(1); }}
                 options={[
@@ -258,11 +283,19 @@ export default function UsersPage() {
                   { value: "active", label: "Aktif" },
                   { value: "pending", label: "Belum Aktif" },
                 ]}
-                className="w-40"
+                className="w-40 shrink-0"
                 selectClassName="bg-canvas"
               />
-              <Button variant="ghost" onClick={exportCsv} loading={exporting} disabled={!meta?.total} className="text-primary">
-                <Download className="size-4" aria-hidden="true" /> Ekspor CSV
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={handleResetFilters}
+                disabled={isBusy}
+                aria-label="Reset filter"
+                title="Reset filter"
+                className="h-11 w-11 shrink-0 p-0"
+              >
+                <RefreshCw className={cn("size-4", isBusy && "animate-spin")} aria-hidden="true" />
               </Button>
             </div>
 

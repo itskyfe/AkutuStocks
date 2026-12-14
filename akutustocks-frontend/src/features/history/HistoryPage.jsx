@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Download, Eye, GitCommitHorizontal, Search } from "lucide-react";
+import { Download, Eye, GitCommitHorizontal, RotateCcw, Search } from "lucide-react";
 import PageHeader from "@/components/common/PageHeader";
 import StatusBadge from "@/components/common/StatusBadge";
 import Pagination from "@/components/common/Pagination";
@@ -48,7 +48,7 @@ export default function HistoryPage() {
   const meta = data?.meta;
   const first = meta?.total ? (meta.page - 1) * meta.limit + 1 : 0;
   const last = meta ? Math.min(meta.page * meta.limit, meta.total) : 0;
-  const hasFilter = query || type !== "all" || status !== "all" || from || to;
+  const hasFilter = Boolean(query || type !== "all" || status !== "all" || from || to);
 
   // Kelompokkan baris riwayat per commit_id mempertahankan urutan kemunculan
   const commitGroups = useMemo(() => {
@@ -89,7 +89,8 @@ export default function HistoryPage() {
     }
   };
 
-  const dateInput = "h-11 rounded-lg border border-line bg-canvas px-3 text-sm";
+  const dateInput = "h-11 w-40 shrink-0 rounded-lg border border-line bg-canvas px-3 text-sm";
+  const filterLabelClass = "mb-1 block text-xs font-normal text-ink-muted";
 
   return (
     <>
@@ -99,10 +100,12 @@ export default function HistoryPage() {
       />
 
       <section className="rounded-card bg-surface p-6 shadow-card">
-        <div className="mb-5 flex flex-wrap items-end gap-2">
-          <div className="relative min-w-56 flex-1">
-            <label htmlFor="cari-riwayat" className="sr-only">Cari barang, pengguna, pesan commit, atau alasan</label>
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+        <div className="mb-5 flex flex-wrap items-end gap-3">
+          <div className="relative w-full shrink-0 sm:w-72 md:w-80">
+            <label htmlFor="cari-riwayat" className={filterLabelClass}>
+              Pencarian
+            </label>
+            <Search className="pointer-events-none absolute bottom-3.5 left-3 size-4 text-ink-muted" aria-hidden="true" />
             <input
               id="cari-riwayat"
               value={query}
@@ -113,38 +116,50 @@ export default function HistoryPage() {
           </div>
           <Select
             label="Jenis aktivitas"
-            hideLabel
+            labelClassName={filterLabelClass}
             value={type}
             onChange={(e) => setType(e.target.value)}
             options={[{ value: "all", label: "Semua jenis" }, ...Object.entries(ACTIVITY_TYPE).map(([value, label]) => ({ value, label }))]}
-            className="w-44"
+            className="w-44 shrink-0"
             selectClassName="bg-canvas"
           />
           <Select
             label="Status pelaporan"
-            hideLabel
+            labelClassName={filterLabelClass}
             value={status}
             onChange={(e) => setStatus(e.target.value)}
             options={[{ value: "all", label: "Semua status" }, ...Object.entries(ACTIVITY_STATUS).map(([value, s]) => ({ value, label: s.label }))]}
-            className="w-40"
+            className="w-40 shrink-0"
             selectClassName="bg-canvas"
           />
-          <div>
-            <label htmlFor="tgl-dari" className="mb-1 block text-xs text-ink-muted">Dari tanggal</label>
+          <div className="w-40 shrink-0">
+            <label htmlFor="tgl-dari" className={filterLabelClass}>
+              Dari tanggal
+            </label>
             <input id="tgl-dari" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className={dateInput} />
           </div>
-          <div>
-            <label htmlFor="tgl-sampai" className="mb-1 block text-xs text-ink-muted">Sampai tanggal</label>
+          <div className="w-40 shrink-0">
+            <label htmlFor="tgl-sampai" className={filterLabelClass}>
+              Sampai tanggal
+            </label>
             <input id="tgl-sampai" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className={dateInput} />
           </div>
-          {hasFilter && (
-            <Button variant="ghost" onClick={reset}>
-              Reset filter
+          <div className="flex shrink-0 items-center gap-2">
+            {hasFilter && (
+              <Button
+                variant="secondary"
+                onClick={reset}
+                aria-label="Reset filter"
+                title="Reset filter"
+                className="h-11 w-11 shrink-0 p-0"
+              >
+                <RotateCcw className="size-4" aria-hidden="true" />
+              </Button>
+            )}
+            <Button variant="ghost" onClick={exportCsv} loading={exporting} disabled={!meta?.total} className="h-11 shrink-0 text-primary">
+              <Download className="size-4" aria-hidden="true" /> Ekspor CSV
             </Button>
-          )}
-          <Button variant="ghost" onClick={exportCsv} loading={exporting} disabled={!meta?.total} className="text-primary">
-            <Download className="size-4" aria-hidden="true" /> Ekspor CSV
-          </Button>
+          </div>
         </div>
 
         {warehouseId !== "all" && <p className="mb-3 text-[13px] text-ink-muted">Menampilkan aktivitas pada gudang yang dipilih di bagian atas.</p>}

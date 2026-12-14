@@ -12,11 +12,14 @@ const META = {
 };
 
 export default function ActivityTypeBadge({ type }) {
-  const { Icon, cls } = META[type] ?? META.PHYSICAL_COUNT;
+  const safeType = type ?? "PHYSICAL_COUNT";
+  const { Icon, cls } = META[safeType] ?? META.PHYSICAL_COUNT;
+  const label = ACTIVITY_TYPE[safeType] ?? safeType;
+
   return (
     <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold", cls)}>
       <Icon className="size-3.5" aria-hidden="true" />
-      {ACTIVITY_TYPE[type] ?? type}
+      {label}
     </span>
   );
 }

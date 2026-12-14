@@ -82,9 +82,36 @@ const exchangeStreamlitTicket = async (req, res, next) => {
   }
 };
 
+const authService = require('../services/auth.service');
+
+const changePassword = async (req, res, next) => {
+  try {
+    const userId = req.user?.id ?? req.userId;
+    const { current_password, new_password } = req.body;
+
+    await authService.changePassword(userId, { current_password, new_password });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Password berhasil diubah.',
+      data: null,
+    });
+  } catch (err) {
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({
+        success: false,
+        message: err.message,
+        ...(err.errors ? { errors: err.errors } : {}),
+      });
+    }
+    return next(err);
+  }
+};
+
 module.exports = {
   login,
   getMe,
+  changePassword,
   createStreamlitTicket,
   exchangeStreamlitTicket,
 };
