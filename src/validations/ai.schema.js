@@ -1,16 +1,15 @@
-
 const Joi = require('joi');
 
 const askAISchema = Joi.object({
   question: Joi.string()
     .trim()
-    .min(3)
-    .max(1000)
+    .min(1)
+    .max(500)
     .required()
     .messages({
       'string.empty': 'Pertanyaan tidak boleh kosong',
-      'string.min': 'Pertanyaan minimal 3 karakter',
-      'string.max': 'Pertanyaan maksimal 1000 karakter',
+      'string.min': 'Pertanyaan tidak boleh kosong',
+      'string.max': 'Pertanyaan maksimal 500 karakter',
       'any.required': 'Pertanyaan wajib diisi',
     }),
 });
