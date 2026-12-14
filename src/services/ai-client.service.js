@@ -1,9 +1,7 @@
-
 const TIMEOUT_MS = 30000;
 const MAX_RETRIES = 1;
 
 async function requestAI(endpoint, payload) {
-  // Baca konfigurasi saat fungsi dipanggil.
   const AI_SERVICE_URL = process.env.AI_SERVICE_URL;
   const AI_SERVICE_KEY = process.env.AI_SERVICE_KEY;
 
@@ -15,10 +13,7 @@ async function requestAI(endpoint, payload) {
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
     const controller = new AbortController();
-    const timeout = setTimeout(
-      () => controller.abort(),
-      TIMEOUT_MS
-    );
+    const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     try {
       const response = await fetch(url, {
@@ -73,11 +68,13 @@ async function predictIntent(text) {
 }
 
 async function askAI({ question, intent, data }) {
-  return requestAI('/ask', {
+  const payload = {
     question,
     intent,
-    data,
-  });
+    ...(data?.length ? { data } : {}),
+  };
+
+  return requestAI('/ask', payload);
 }
 
 module.exports = {
