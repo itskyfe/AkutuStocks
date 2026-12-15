@@ -15,7 +15,23 @@ const changePasswordSchema = Joi.object({
     .required(),
 });
 
+const activationQuerySchema = Joi.object({
+  token: Joi.string().required(),
+});
+
+const activateAccountSchema = Joi.object({
+  token: Joi.string().required(),
+  password: Joi.string()
+    .min(8)
+    .pattern(/[A-Z]/)
+    .pattern(/[a-z]/)
+    .pattern(/[0-9]/)
+    .required(),
+});
+
 module.exports = {
   loginSchema,
   changePasswordSchema,
+  activationQuerySchema,
+  activateAccountSchema,
 };

@@ -25,19 +25,17 @@ const getUsers = async (req, res, next) => {
 
 const createUser = async (req, res, next) => {
   try {
-    const { name, email, password, role, is_active } = req.body;
+    const { name, email, role } = req.body;
 
     const user = await userService.createUser({
       name,
       email,
-      password,
       role,
-      is_active,
     });
 
     return res.status(201).json({
       success: true,
-      message: 'User berhasil ditambahkan',
+      message: 'Akun berhasil dibuat. Tautan aktivasi dikirim ke email pengguna.',
       data: user,
     });
   } catch (error) {

@@ -1,9 +1,13 @@
 const jwt = require('jsonwebtoken');
 const jwtConfig = require('../config/jwt');
+
 const {
   login: loginService,
   changePassword: changePasswordService,
+  getActivation: getActivationService,
+  activateAccount: activateAccountService,
 } = require('../services/auth.service');
+
 const {
   createTicket,
   consumeTicket,
@@ -62,6 +66,36 @@ const changePassword = async (req, res, next) => {
   }
 };
 
+const getActivation = async (req, res, next) => {
+  try {
+    const { token } = req.query;
+    const data = await getActivationService(token);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Data aktivasi berhasil didapatkan',
+      data,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const activateAccount = async (req, res, next) => {
+  try {
+    const { token, password } = req.body;
+    const data = await activateAccountService(token, password);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Akun berhasil diaktifkan',
+      data,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 const createStreamlitTicket = async (req, res, next) => {
   try {
     const ticket = await createTicket(req.user);
@@ -109,6 +143,8 @@ module.exports = {
   login,
   getMe,
   changePassword,
+  getActivation,
+  activateAccount,
   createStreamlitTicket,
   exchangeStreamlitTicket,
 };

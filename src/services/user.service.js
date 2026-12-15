@@ -1,5 +1,6 @@
-const bcrypt = require('bcryptjs');
+const crypto = require('crypto');
 const pool = require('../config/db');
+const { sendActivationEmail } = require('./email.service');
 
 const getUsers = async ({ page = 1, limit = 10, search, role, status } = {}) => {
   const pageNum = Math.max(1, parseInt(page, 10) || 1);
@@ -34,12 +35,10 @@ const getUsers = async ({ page = 1, limit = 10, search, role, status } = {}) => 
 
   const whereClause = `WHERE ${conditions.join(' AND ')}`;
 
-  // 1. Query total data berdasarkan filter yang sama
   const countQuery = `SELECT COUNT(*) AS total FROM users ${whereClause}`;
   const countResult = await pool.query(countQuery, params);
   const total = parseInt(countResult.rows[0].total, 10) || 0;
 
-  // 2. Query daftar user dengan pagination
   const listParams = [...params, limitNum, offset];
   const listQuery = `
     SELECT id, name, email, role, is_active, created_at
@@ -48,13 +47,12 @@ const getUsers = async ({ page = 1, limit = 10, search, role, status } = {}) => 
     ORDER BY created_at DESC
     LIMIT $${paramIndex} OFFSET $${paramIndex + 1}
   `;
-  const listResult = await pool.query(listQuery, listParams);
-  const users = listResult.rows;
 
+  const listResult = await pool.query(listQuery, listParams);
   const totalPages = total === 0 ? 0 : Math.ceil(total / limitNum);
 
   return {
-    users,
+    users: listResult.rows,
     meta: {
       page: pageNum,
       limit: limitNum,
@@ -64,10 +62,13 @@ const getUsers = async ({ page = 1, limit = 10, search, role, status } = {}) => 
   };
 };
 
-const createUser = async ({ name, email, password, role, is_active = true }) => {
-  // 1. Cek apakah email sudah terdaftar
-  const checkEmailQuery = 'SELECT id FROM users WHERE email = $1 LIMIT 1';
-  const existing = await pool.query(checkEmailQuery, [email]);
+const createUser = async ({ name, email, role }) => {
+  const normalizedEmail = email.trim().toLowerCase();
+
+  const existing = await pool.query(
+    'SELECT id FROM users WHERE email = $1 LIMIT 1',
+    [normalizedEmail]
+  );
 
   if (existing.rows.length > 0) {
     const error = new Error('Email sudah terdaftar');
@@ -75,21 +76,31 @@ const createUser = async ({ name, email, password, role, is_active = true }) => 
     throw error;
   }
 
-  // 2. Hash password menggunakan bcryptjs
-  const saltRounds = 10;
-  const passwordHash = await bcrypt.hash(password, saltRounds);
+  const rawToken = crypto.randomBytes(32).toString('hex');
+  const tokenHash = crypto
+    .createHash('sha256')
+    .update(rawToken)
+    .digest('hex');
 
-  // 3. Simpan user baru ke database
-  const insertQuery = `
-    INSERT INTO users (name, email, password_hash, role, is_active)
-    VALUES ($1, $2, $3, $4, $5)
-    RETURNING id, name, email, role, is_active, created_at
-  `;
-  const values = [name, email, passwordHash, role, is_active];
+  let createdUser;
 
   try {
-    const result = await pool.query(insertQuery, values);
-    return result.rows[0];
+    const result = await pool.query(
+      `INSERT INTO users (
+        name,
+        email,
+        password_hash,
+        role,
+        is_active,
+        activation_token_hash,
+        activation_expires_at
+      )
+      VALUES ($1, $2, NULL, $3, false, $4, NOW() + INTERVAL '24 hours')
+      RETURNING id, name, email, role, is_active, created_at`,
+      [name.trim(), normalizedEmail, role, tokenHash]
+    );
+
+    createdUser = result.rows[0];
   } catch (err) {
     if (err.code === '23505') {
       const error = new Error('Email sudah terdaftar');
@@ -98,10 +109,31 @@ const createUser = async ({ name, email, password, role, is_active = true }) => 
     }
     throw err;
   }
+
+  try {
+    await sendActivationEmail({
+      email: createdUser.email,
+      name: createdUser.name,
+      token: rawToken,
+    });
+  } catch (err) {
+    // Bersihkan akun jika email aktivasi gagal dikirim.
+    try {
+      await pool.query(
+        'DELETE FROM users WHERE id = $1',
+        [createdUser.id]
+      );
+    } catch (cleanupError) {
+      console.error('Gagal membersihkan akun setelah email gagal:', cleanupError);
+    }
+
+    throw err;
+  }
+
+  return createdUser;
 };
 
 const updateUser = async (id, updateData = {}) => {
-  // 1. Cek apakah user ada dan belum dihapus (soft delete)
   const checkUser = await pool.query(
     'SELECT id, email FROM users WHERE id = $1 AND deleted_at IS NULL LIMIT 1',
     [id]
@@ -113,7 +145,6 @@ const updateUser = async (id, updateData = {}) => {
     throw error;
   }
 
-  // 2. Jika email diubah, cek apakah sudah digunakan oleh user lain
   if (updateData.email && updateData.email !== checkUser.rows[0].email) {
     const checkEmail = await pool.query(
       'SELECT id FROM users WHERE email = $1 AND id != $2 LIMIT 1',
@@ -127,7 +158,6 @@ const updateUser = async (id, updateData = {}) => {
     }
   }
 
-  // 3. Bangun dynamic parameterized query untuk update (hanya field yang diizinkan)
   const setClauses = [];
   const values = [];
   let paramIndex = 1;
@@ -156,7 +186,6 @@ const updateUser = async (id, updateData = {}) => {
     paramIndex++;
   }
 
-  // Jika tidak ada field yang diupdate, kembalikan data user saat ini
   if (setClauses.length === 0) {
     const getQuery = `
       SELECT id, name, email, role, is_active, created_at
@@ -168,6 +197,7 @@ const updateUser = async (id, updateData = {}) => {
   }
 
   values.push(id);
+
   const updateQuery = `
     UPDATE users
     SET ${setClauses.join(', ')}
