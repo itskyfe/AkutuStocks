@@ -15,26 +15,22 @@ const login = async (emailOrData, maybePassword) => {
     password = maybePassword;
   }
 
-  // Cari user berdasarkan email
   const query = 'SELECT * FROM users WHERE email = $1 LIMIT 1';
   const result = await pool.query(query, [email]);
   const user = result.rows[0];
 
-  // Jika user tidak ditemukan
   if (!user) {
     const error = new Error('User tidak ditemukan');
     error.statusCode = 401;
     throw error;
   }
 
-  // Jika user tidak aktif
   if (user.is_active === false) {
     const error = new Error('User tidak aktif');
     error.statusCode = 403;
     throw error;
   }
 
-  // Bandingkan password dengan hash dari database
   const passwordHash = user.password_hash || user.password;
   const isPasswordMatch = await bcrypt.compare(password, passwordHash);
 
@@ -44,7 +40,6 @@ const login = async (emailOrData, maybePassword) => {
     throw error;
   }
 
-  // Buat JWT dengan payload user ID dan role
   const token = jwt.sign(
     {
       id: user.id,
@@ -56,7 +51,6 @@ const login = async (emailOrData, maybePassword) => {
     }
   );
 
-  // Return token dan data user yang aman (tanpa password / password_hash)
   return {
     token,
     user: {
@@ -68,6 +62,40 @@ const login = async (emailOrData, maybePassword) => {
   };
 };
 
+const changePassword = async (userId, currentPassword, newPassword) => {
+  const result = await pool.query(
+    'SELECT id, password_hash FROM users WHERE id = $1 LIMIT 1',
+    [userId]
+  );
+
+  const user = result.rows[0];
+
+  if (!user) {
+    const error = new Error('User tidak ditemukan');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const isPasswordMatch = await bcrypt.compare(
+    currentPassword,
+    user.password_hash
+  );
+
+  if (!isPasswordMatch) {
+    const error = new Error('Password lama salah');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const newPasswordHash = await bcrypt.hash(newPassword, 10);
+
+  await pool.query(
+    'UPDATE users SET password_hash = $1 WHERE id = $2',
+    [newPasswordHash, userId]
+  );
+};
+
 module.exports = {
   login,
+  changePassword,
 };

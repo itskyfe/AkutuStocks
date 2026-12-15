@@ -2,17 +2,27 @@ const express = require('express');
 const {
   login,
   getMe,
+  changePassword,
   createStreamlitTicket,
   exchangeStreamlitTicket,
 } = require('../controllers/auth.controller');
 const validate = require('../middlewares/validate');
 const authenticate = require('../middlewares/authenticate');
-const { loginSchema } = require('../validations/auth.schema');
+const {
+  loginSchema,
+  changePasswordSchema,
+} = require('../validations/auth.schema');
 
 const router = express.Router();
 
 router.post('/login', validate(loginSchema), login);
 router.get('/me', authenticate, getMe);
+router.patch(
+  '/password',
+  authenticate,
+  validate(changePasswordSchema),
+  changePassword
+);
 
 // Membuat tiket dari sesi login website.
 router.post('/streamlit-ticket', authenticate, createStreamlitTicket);
