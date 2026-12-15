@@ -53,7 +53,6 @@ export default function ProfilePage() {
 
   return (
     <>
-      <PageHeader title="Profil" description="Informasi akun Anda dan pengaturan keamanan." />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="self-start rounded-card bg-surface p-6 shadow-card" aria-labelledby="akun-heading">

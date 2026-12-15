@@ -3,9 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Download, Package, PlusCircle, Search, Pencil, Trash2, Store, AlertTriangle } from "lucide-react";
-import PageHeader from "@/components/common/PageHeader";
 import StatCard from "@/components/common/StatCard";
-import StatusBadge from "@/components/common/StatusBadge";
 import StockStatusBadge from "@/components/common/StockStatusBadge";
 import DataTable from "@/components/common/DataTable";
 import Pagination from "@/components/common/Pagination";
@@ -212,7 +210,6 @@ export default function ProductsPage() {
       key: `wh-${w.id}`,
       header: w.code,
       align: "right",
-      className: cn(String(warehouseId) === String(w.id) && "bg-primary/5"),
       cell: (p) => (
         <span className={cn("tabular-nums", (p.byWarehouse[w.id] ?? 0) === 0 && "text-danger-ink")}>{p.byWarehouse[w.id] ?? 0}</span>
       ),
@@ -258,19 +255,6 @@ export default function ProductsPage() {
     <>
       <CatalogSubNav />
 
-      <PageHeader
-        title="Manajemen Data Barang"
-        description={`Kelola katalog master produk, batas minimum stok, dan pantau ketersediaan barang di ${warehouses.length || 3} gudang.`}
-        actions={
-          <>
-            <StatusBadge tone="warning">Data contoh</StatusBadge>
-            <Button onClick={openCreate} className="h-12 px-5">
-              <PlusCircle className="size-5" aria-hidden="true" /> Tambah Barang
-            </Button>
-          </>
-        }
-      />
-
       {isLoading ? (
         <LoadingState label="Memuat data barang…" />
       ) : isError ? (
@@ -303,71 +287,65 @@ export default function ProductsPage() {
             />
           </div>
 
-          <div className="mt-5 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-card bg-surface p-3 shadow-card">
-            <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter gudang">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={warehouseId === "all"}
-                onClick={() => {
-                  setWarehouseId("all");
-                  setPage(1);
-                }}
+          <div className="mt-5 mb-4 flex flex-wrap items-center gap-1.5 rounded-card bg-surface p-3 shadow-card" role="tablist" aria-label="Filter gudang">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={warehouseId === "all"}
+              onClick={() => {
+                setWarehouseId("all");
+                setPage(1);
+              }}
+              className={cn(
+                "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors",
+                warehouseId === "all" ? "bg-primary text-white" : "text-ink-muted hover:bg-canvas hover:text-ink"
+              )}
+            >
+              <span>Semua Gudang</span>
+              <span
                 className={cn(
-                  "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors",
-                  warehouseId === "all" ? "bg-primary text-white" : "text-ink-muted hover:bg-canvas hover:text-ink"
+                  "rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums",
+                  warehouseId === "all" ? "bg-white/20 text-white" : "bg-canvas text-ink-muted"
                 )}
               >
-                <span>Semua Gudang</span>
-                <span
+                {warehouseCounts.all}
+              </span>
+            </button>
+
+            {warehouses.map((w) => {
+              const active = String(warehouseId) === String(w.id);
+              return (
+                <button
+                  key={w.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setWarehouseId(w.id);
+                    setPage(1);
+                  }}
                   className={cn(
-                    "rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums",
-                    warehouseId === "all" ? "bg-white/20 text-white" : "bg-canvas text-ink-muted"
+                    "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors",
+                    active ? "bg-primary text-white" : "text-ink-muted hover:bg-canvas hover:text-ink"
                   )}
                 >
-                  {warehouseCounts.all}
-                </span>
-              </button>
-
-              {warehouses.map((w) => {
-                const active = String(warehouseId) === String(w.id);
-                return (
-                  <button
-                    key={w.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      setWarehouseId(w.id);
-                      setPage(1);
-                    }}
+                  <span>{w.name}</span>
+                  <span
                     className={cn(
-                      "inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors",
-                      active ? "bg-primary text-white" : "text-ink-muted hover:bg-canvas hover:text-ink"
+                      "rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums",
+                      active ? "bg-white/20 text-white" : "bg-canvas text-ink-muted"
                     )}
                   >
-                    <span>{w.name}</span>
-                    <span
-                      className={cn(
-                        "rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums",
-                        active ? "bg-white/20 text-white" : "bg-canvas text-ink-muted"
-                      )}
-                    >
-                      {warehouseCounts[w.id] ?? 0}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <Button variant="secondary" onClick={exportCsv} disabled={!filtered.length} className="h-10">
-              <Download className="size-4" aria-hidden="true" /> Ekspor CSV
-            </Button>
+                    {warehouseCounts[w.id] ?? 0}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           <section className="rounded-card bg-surface p-6 shadow-card">
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <div className="relative min-w-56 flex-1">
+              <div className="relative min-w-52 flex-1">
                 <label htmlFor="cari-barang" className="sr-only">
                   Cari nama barang atau kode
                 </label>
@@ -386,7 +364,7 @@ export default function ProductsPage() {
                 value={category}
                 onChange={resetPage(setCategory)}
                 options={[{ value: "all", label: "Semua kategori" }, ...categories.map((c) => ({ value: c, label: c }))]}
-                className="w-44"
+                className="w-44 shrink-0"
                 selectClassName="bg-canvas"
               />
               <Select
@@ -400,9 +378,15 @@ export default function ProductsPage() {
                   { value: "LOW", label: "Stok Menipis" },
                   { value: "OUT", label: "Stok Habis" },
                 ]}
-                className="w-40"
+                className="w-40 shrink-0"
                 selectClassName="bg-canvas"
               />
+              <Button variant="secondary" onClick={exportCsv} disabled={!filtered.length} className="h-11 shrink-0">
+                <Download className="size-4" aria-hidden="true" /> Ekspor CSV
+              </Button>
+              <Button onClick={openCreate} className="h-11 shrink-0 px-4">
+                <PlusCircle className="size-4" aria-hidden="true" /> Tambah Barang
+              </Button>
             </div>
 
             {hasActiveFilter && (

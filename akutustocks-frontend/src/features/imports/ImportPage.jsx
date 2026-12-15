@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -16,7 +15,6 @@ import {
   TriangleAlert,
   UploadCloud,
 } from "lucide-react";
-import PageHeader from "@/components/common/PageHeader";
 import StatusBadge from "@/components/common/StatusBadge";
 import DataTable from "@/components/common/DataTable";
 import Pagination from "@/components/common/Pagination";
@@ -361,19 +359,6 @@ export default function ImportPage() {
 
   return (
     <>
-      <PageHeader
-        title="Import Kasir Pintar"
-        description="Unggah file ekspor Kasir Pintar secara manual untuk dibandingkan dengan stok sistem."
-        actions={
-          <>
-            <StatusBadge tone="warning">Data contoh</StatusBadge>
-            <Button onClick={openWizard} className="h-12 px-5">
-              <FileUp className="size-5" aria-hidden="true" /> Mulai Import File
-            </Button>
-          </>
-        }
-      />
-
       <p className="mb-5 flex items-start gap-3 rounded-card border border-info/30 bg-info/8 p-4 text-sm">
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-info-ink" aria-hidden="true" />
         <span>
@@ -384,9 +369,14 @@ export default function ImportPage() {
       </p>
 
       <section className="rounded-card bg-surface p-6 shadow-card" aria-labelledby="riwayat-import">
-        <h2 id="riwayat-import" className="mb-3 font-display text-lg font-semibold">
-          Riwayat Import
-        </h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="riwayat-import" className="font-display text-lg font-semibold">
+            Riwayat Import
+          </h2>
+          <Button onClick={openWizard} className="h-11 px-4">
+            <FileUp className="size-4" aria-hidden="true" /> Mulai Import File
+          </Button>
+        </div>
 
         {history.isLoading ? (
           <LoadingState />

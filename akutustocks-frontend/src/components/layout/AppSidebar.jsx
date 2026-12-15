@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { AlertTriangle, Boxes, LogOut, Package, X } from "lucide-react";
+import { AlertTriangle, LogOut, Package, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navFor } from "@/lib/navigation";
 import { useAuth } from "@/features/auth/AuthContext";
@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import { useNavBadges } from "./useNavBadges";
 
 const CATALOG_PATHS = ["/barang", "/barang/selisih", "/selisih"];
+const LOGO_SRC = "/icon.png";
 
 export default function AppSidebar({ open, onClose }) {
   const { pathname } = useLocation();
@@ -62,13 +63,12 @@ export default function AppSidebar({ open, onClose }) {
       >
         <div className="flex items-center justify-between gap-3 px-6 py-5">
           <div className="flex items-center gap-3">
-            <span className="grid size-14 shrink-0 place-items-center rounded-full bg-primary text-accent">
-              <Boxes className="size-7" aria-hidden="true" />
-            </span>
-            <div className="leading-tight">
-              <p className="font-display text-lg font-semibold">AkutuStocks</p>
-              <p className="text-xs text-ink-muted">Inventory Hub</p>
-            </div>
+            <img
+              src={LOGO_SRC}
+              alt="Logo AkutuStocks"
+              className="size-12 shrink-0 rounded-full object-contain"
+            />
+            <p className="font-display text-lg font-semibold leading-tight">AkutuStocks</p>
           </div>
           <button
             type="button"
@@ -190,24 +190,13 @@ export default function AppSidebar({ open, onClose }) {
             className="fixed inset-0 bg-ink/45"
           />
           <div className="relative z-10 w-full max-w-md rounded-card border border-line bg-surface p-6 shadow-card">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-danger/12 text-danger-ink">
-                  <LogOut className="size-5" aria-hidden="true" />
-                </span>
-                <h2 id="logout-modal-title" className="font-display text-lg font-semibold text-ink">
-                  Konfirmasi Keluar
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={handleCloseConfirm}
-                disabled={loggingOut}
-                aria-label="Tutup dialog konfirmasi"
-                className="grid size-8 place-items-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink disabled:opacity-50"
-              >
-                <X className="size-4" />
-              </button>
+            <div className="flex items-center gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-danger/12 text-danger-ink">
+                <LogOut className="size-5" aria-hidden="true" />
+              </span>
+              <h2 id="logout-modal-title" className="font-display text-lg font-semibold text-ink">
+                Konfirmasi Keluar
+              </h2>
             </div>
 
             <p id="logout-modal-desc" className="mt-3 text-sm leading-relaxed text-ink-muted">

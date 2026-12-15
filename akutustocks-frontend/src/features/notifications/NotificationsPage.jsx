@@ -100,17 +100,6 @@ export default function NotificationsPage() {
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-start gap-3">
-        <div className="min-w-0">
-          <h1 className="flex flex-wrap items-center gap-3 font-display text-2xl font-semibold tracking-tight">
-            Notifikasi & Pengingat
-            {unreadBy.all > 0 && <StatusBadge tone="info">{unreadBy.all} Belum Dibaca</StatusBadge>}
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-ink-muted">{user.role === ROLES.STAFF ? "Pantau keputusan pemeriksaan SPV, jadwal pemeriksaan, dan kondisi persediaan." : "Pantau aktivitas terbaru, kondisi persediaan, dan pemberitahuan yang membutuhkan perhatian Anda."}</p>
-        </div>
-        <Button variant="secondary" className="ml-auto" onClick={() => readAll.mutate()} loading={readAll.isPending} disabled={!unreadBy.all}><CheckCheck className="size-4" aria-hidden="true" /> Tandai Semua Sudah Dibaca</Button>
-      </div>
-
       <div className="grid gap-5 md:grid-cols-3">
         {kpi("Total notifikasi", total, "Tercatat", "Seluruh notifikasi pada akun Anda", Bell, "bg-primary/10 text-primary")}
         {kpi("Belum dibaca", unreadBy.all, "Perlu dicek", "Belum dibuka (butuh dilihat)", Mail, "bg-warning/25 text-warning-ink")}

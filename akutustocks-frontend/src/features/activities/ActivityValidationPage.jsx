@@ -517,15 +517,6 @@ export default function ActivityValidationPage() {
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-start gap-3">
-        <div className="min-w-0">
-          <h1 className="flex flex-wrap items-center gap-3 font-display text-2xl font-semibold tracking-tight">
-            Validasi Aktivitas Staff
-            {pending > 0 && <StatusBadge tone="warning">{pending} Laporan Menunggu Keputusan</StatusBadge>}
-          </h1>
-          <p className="mt-1 text-sm text-ink-muted">Tinjau dan berikan keputusan terhadap laporan perubahan stok dari Staff.</p>
-        </div>
-      </div>
 
       {/* 1. 4 Kartu ringkasan di atas */}
       <div className="mb-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">

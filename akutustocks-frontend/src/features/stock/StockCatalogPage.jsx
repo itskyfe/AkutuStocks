@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Building2, Copy, Download, Package, PlusSquare, Search, Store, X } from "lucide-react";
-import PageHeader from "@/components/common/PageHeader";
+import { Building2, Copy, Download, Package, PlusSquare, RefreshCw, Search, Store, X } from "lucide-react";
 import StatCard from "@/components/common/StatCard";
 import StockStatusBadge from "@/components/common/StockStatusBadge";
 import DataTable from "@/components/common/DataTable";
@@ -31,10 +30,11 @@ const SORTS = {
 };
 
 export default function StockCatalogPage() {
+  const qc = useQueryClient();
   const { warehouseId, setWarehouseId, warehouses } = useWarehouse();
   const { user } = useAuth();
   const canRecord = user.role === ROLES.STAFF;
-  const { data, isLoading, isError, error, refetch } = useQuery({ queryKey: ["products"], queryFn: listProducts });
+  const { data, isLoading, isError, error, refetch, isFetching } = useQuery({ queryKey: ["products"], queryFn: listProducts });
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -42,6 +42,7 @@ export default function StockCatalogPage() {
   const [sort, setSort] = useState("name");
   const [page, setPage] = useState(1);
   const [detail, setDetail] = useState(null);
+  const [resetting, setResetting] = useState(false);
 
   const reset1 = (fn) => (e) => { fn(e.target.value); setPage(1); };
 
@@ -90,12 +91,21 @@ export default function StockCatalogPage() {
     query.trim() && { label: `Cari: ${query.trim()}`, clear: () => { setQuery(""); setPage(1); } },
   ].filter(Boolean);
 
-  const resetAll = () => {
-    setWarehouseId("all");
-    setCategory("all");
-    setStatus("all");
-    setQuery("");
-    setPage(1);
+  const resetAll = async () => {
+    setResetting(true);
+    try {
+      setWarehouseId("all");
+      setCategory("all");
+      setStatus("all");
+      setSort("name");
+      setQuery("");
+      setPage(1);
+      await qc.invalidateQueries({ queryKey: ["products"] });
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Gagal mereset filter."));
+    } finally {
+      setResetting(false);
+    }
   };
 
   const copy = async (code) => {
@@ -111,7 +121,7 @@ export default function StockCatalogPage() {
     {
       key: "name",
       header: "Produk & Kategori",
-      className: "min-w-56",
+      className: "min-w-48",
       cell: (p) => (
         <button type="button" onClick={() => setDetail(p)} className="flex items-center gap-3 text-left hover:text-primary" aria-label={`Lihat detail ${p.name}`}>
           {p.image_url ? (
@@ -144,7 +154,6 @@ export default function StockCatalogPage() {
       key: `wh-${w.id}`,
       header: w.code,
       align: "right",
-      className: cn(String(warehouseId) === String(w.id) && "bg-primary/5"),
       cell: (p) => <span className={cn("tabular-nums", (p.byWarehouse[w.id] ?? 0) === 0 && "text-danger-ink")}>{p.byWarehouse[w.id] ?? 0}</span>,
     })),
     { key: "total", header: "Total", align: "right", cell: (p) => <b className="tabular-nums text-primary">{formatNumber(p.total)}</b> },
@@ -211,13 +220,11 @@ export default function StockCatalogPage() {
     );
   };
 
-  return (
-    <>
-      <PageHeader
-        title="Manajemen Stok"
-        description={`Pantau katalog stok, batas minimum, dan ketersediaan barang di ${warehouses.length || 3} gudang. Untuk mengubah jumlah, catat transaksi lewat Input Transaksi.`}
-      />
+  const isBusy = isFetching || resetting;
+  const filterLabelClass = "mb-1 block text-xs font-normal text-ink-muted";
 
+  return (
+    <div className="min-w-0 max-w-full">
       {isLoading ? (
         <LoadingState label="Memuat data stok…" />
       ) : isError ? (
@@ -250,21 +257,23 @@ export default function StockCatalogPage() {
             />
           </div>
 
-          <div className="mt-5 mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div role="tablist" aria-label="Pilih gudang" className="inline-flex flex-wrap gap-1 rounded-card bg-surface p-1.5 shadow-card">
+          <div className="mt-5 mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3">
+            <div role="tablist" aria-label="Pilih gudang" className="inline-flex max-w-full flex-wrap gap-1 rounded-card bg-surface p-1.5 shadow-card">
               {tab("all", "Semua Gudang", products.length, Building2)}
               {warehouses.map((w) => tab(w.id, w.name, countIn(w.id), Building2))}
             </div>
-            <Button variant="secondary" onClick={exportCsv} disabled={!filtered.length}>
+            <Button variant="secondary" onClick={exportCsv} disabled={!filtered.length} className="shrink-0">
               <Download className="size-4" aria-hidden="true" /> Ekspor CSV
             </Button>
           </div>
 
-          <section className="rounded-card bg-surface p-6 shadow-card">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <div className="relative min-w-56 flex-1">
-                <label htmlFor="cari-katalog" className="sr-only">Cari nama barang atau kode SKU</label>
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+          <section className="min-w-0 max-w-full rounded-card bg-surface p-6 shadow-card">
+            <div className="mb-4 flex flex-wrap items-end gap-3">
+              <div className="relative w-full shrink-0 sm:w-64">
+                <label htmlFor="cari-katalog" className={filterLabelClass}>
+                  Pencarian
+                </label>
+                <Search className="pointer-events-none absolute bottom-3.5 left-3 size-4 text-ink-muted" aria-hidden="true" />
                 <input
                   id="cari-katalog"
                   value={query}
@@ -275,31 +284,42 @@ export default function StockCatalogPage() {
               </div>
               <Select
                 label="Kategori"
-                hideLabel
+                labelClassName={filterLabelClass}
                 value={category}
                 onChange={reset1(setCategory)}
                 options={[{ value: "all", label: "Semua kategori" }, ...categories.map((c) => ({ value: c, label: c }))]}
-                className="w-44"
+                className="w-44 shrink-0"
                 selectClassName="bg-canvas"
               />
               <Select
                 label="Status stok"
-                hideLabel
+                labelClassName={filterLabelClass}
                 value={status}
                 onChange={reset1(setStatus)}
                 options={[{ value: "all", label: "Semua status" }, ...Object.entries(STATUS_LABEL).map(([value, label]) => ({ value, label }))]}
-                className="w-40"
+                className="w-40 shrink-0"
                 selectClassName="bg-canvas"
               />
               <Select
                 label="Urutkan"
-                hideLabel
+                labelClassName={filterLabelClass}
                 value={sort}
                 onChange={reset1(setSort)}
                 options={Object.entries(SORTS).map(([value, s]) => ({ value, label: s.label }))}
-                className="w-48"
+                className="w-48 shrink-0"
                 selectClassName="bg-canvas"
               />
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={resetAll}
+                disabled={isBusy}
+                aria-label="Reset filter"
+                title="Reset filter"
+                className="h-11 w-11 shrink-0 p-0"
+              >
+                <RefreshCw className={cn("size-4", isBusy && "animate-spin")} aria-hidden="true" />
+              </Button>
             </div>
 
             {chips.length > 0 && (
@@ -325,15 +345,17 @@ export default function StockCatalogPage() {
               </p>
             )}
 
-            <DataTable
-              dense
-              caption="Katalog stok per gudang"
-              columns={columns}
-              rows={rows}
-              emptyTitle="Tidak ada barang yang cocok"
-              emptyDescription="Ubah kata kunci atau filter, atau pilih Semua Gudang."
-              rowClassName={(p) => (p.status === "OUT" ? "bg-danger/5" : p.status === "LOW" ? "bg-warning/5" : undefined)}
-            />
+            <div className="w-full overflow-x-auto">
+              <DataTable
+                dense
+                caption="Katalog stok per gudang"
+                columns={columns}
+                rows={rows}
+                emptyTitle="Tidak ada barang yang cocok"
+                emptyDescription="Ubah kata kunci atau filter, atau pilih Semua Gudang."
+                rowClassName={(p) => (p.status === "OUT" ? "bg-danger/5" : p.status === "LOW" ? "bg-warning/5" : undefined)}
+              />
+            </div>
 
             <Pagination
               page={safePage}
@@ -346,6 +368,6 @@ export default function StockCatalogPage() {
       )}
 
       <ProductDetailDrawer product={detail} warehouses={warehouses} onClose={() => setDetail(null)} />
-    </>
+    </div>
   );
 }

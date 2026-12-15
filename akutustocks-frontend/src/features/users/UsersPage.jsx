@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CheckCircle2, Clock, Mail, Pencil, PlusCircle, RefreshCw, Search, Trash2, Users as UsersIcon } from "lucide-react";
-import PageHeader from "@/components/common/PageHeader";
 import StatCard from "@/components/common/StatCard";
 import DataTable from "@/components/common/DataTable";
 import Pagination from "@/components/common/Pagination";
@@ -201,16 +200,6 @@ export default function UsersPage() {
 
   return (
     <>
-      <PageHeader
-        title="Manajemen Akun"
-        description="Kelola akses pengguna dan peran Staff, Supervisor, dan Owner."
-        actions={
-          <Button onClick={openCreate} className="h-12 px-5">
-            <PlusCircle className="size-5" aria-hidden="true" /> Tambah Akun
-          </Button>
-        }
-      />
-
       {list.isLoading ? (
         <LoadingState label="Memuat daftar pengguna…" />
       ) : list.isError ? (
@@ -250,52 +239,58 @@ export default function UsersPage() {
           </div>
 
           <section className="mt-5 rounded-card bg-surface p-6 shadow-card">
-            <div className="mb-5 flex flex-wrap items-end gap-3">
-              <div className="relative w-full shrink-0 sm:w-72">
-                <label htmlFor="cari-user" className={filterLabelClass}>
-                  Pencarian
-                </label>
-                <Search className="pointer-events-none absolute bottom-3.5 left-3 size-4 text-ink-muted" aria-hidden="true" />
-                <input
-                  id="cari-user"
-                  value={query}
-                  onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-                  placeholder="Cari nama atau email…"
-                  className="h-11 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm"
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+              <div className="flex flex-wrap items-end gap-3">
+                <div className="relative w-full shrink-0 sm:w-72">
+                  <label htmlFor="cari-user" className={filterLabelClass}>
+                    Pencarian
+                  </label>
+                  <Search className="pointer-events-none absolute bottom-3.5 left-3 size-4 text-ink-muted" aria-hidden="true" />
+                  <input
+                    id="cari-user"
+                    value={query}
+                    onChange={(e) => { setQuery(e.target.value); setPage(1); }}
+                    placeholder="Cari nama atau email…"
+                    className="h-11 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm"
+                  />
+                </div>
+                <Select
+                  label="Role"
+                  labelClassName={filterLabelClass}
+                  value={role}
+                  onChange={(e) => { setRole(e.target.value); setPage(1); }}
+                  options={[{ value: "all", label: "Semua role" }, ...[ROLES.OWNER, ROLES.SPV, ROLES.STAFF].map((r) => ({ value: r, label: ROLE_LABEL[r] }))]}
+                  className="w-40 shrink-0"
+                  selectClassName="bg-canvas"
                 />
+                <Select
+                  label="Status"
+                  labelClassName={filterLabelClass}
+                  value={status}
+                  onChange={(e) => { setStatus(e.target.value); setPage(1); }}
+                  options={[
+                    { value: "all", label: "Semua status" },
+                    { value: "active", label: "Aktif" },
+                    { value: "pending", label: "Belum Aktif" },
+                  ]}
+                  className="w-40 shrink-0"
+                  selectClassName="bg-canvas"
+                />
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={handleResetFilters}
+                  disabled={isBusy}
+                  aria-label="Reset filter"
+                  title="Reset filter"
+                  className="h-11 w-11 shrink-0 p-0"
+                >
+                  <RefreshCw className={cn("size-4", isBusy && "animate-spin")} aria-hidden="true" />
+                </Button>
               </div>
-              <Select
-                label="Role"
-                labelClassName={filterLabelClass}
-                value={role}
-                onChange={(e) => { setRole(e.target.value); setPage(1); }}
-                options={[{ value: "all", label: "Semua role" }, ...[ROLES.OWNER, ROLES.SPV, ROLES.STAFF].map((r) => ({ value: r, label: ROLE_LABEL[r] }))]}
-                className="w-40 shrink-0"
-                selectClassName="bg-canvas"
-              />
-              <Select
-                label="Status"
-                labelClassName={filterLabelClass}
-                value={status}
-                onChange={(e) => { setStatus(e.target.value); setPage(1); }}
-                options={[
-                  { value: "all", label: "Semua status" },
-                  { value: "active", label: "Aktif" },
-                  { value: "pending", label: "Belum Aktif" },
-                ]}
-                className="w-40 shrink-0"
-                selectClassName="bg-canvas"
-              />
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={handleResetFilters}
-                disabled={isBusy}
-                aria-label="Reset filter"
-                title="Reset filter"
-                className="h-11 w-11 shrink-0 p-0"
-              >
-                <RefreshCw className={cn("size-4", isBusy && "animate-spin")} aria-hidden="true" />
+
+              <Button onClick={openCreate} className="h-11 shrink-0 px-4">
+                <PlusCircle className="size-4" aria-hidden="true" /> Tambah Akun
               </Button>
             </div>
 

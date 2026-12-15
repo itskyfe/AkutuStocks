@@ -626,11 +626,6 @@ export default function DiscrepanciesPage() {
     <>
       <CatalogSubNav />
 
-      <PageHeader
-        title="Monitoring Selisih"
-        description="Pantau perbedaan stok dari import Kasir Pintar dan Stock Opname fisik."
-      />
-
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <StatCard
           label="Belum Dicek"

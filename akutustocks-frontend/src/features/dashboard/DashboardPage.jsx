@@ -116,10 +116,6 @@ export default function DashboardPage() {
 
   return (
     <>
-      <h1 className="sr-only">Dashboard</h1>
-      <div className="mb-4 flex justify-end">
-        <StatusBadge tone="warning">Data contoh</StatusBadge>
-      </div>
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         <StatCard

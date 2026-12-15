@@ -94,10 +94,6 @@ export default function HistoryPage() {
 
   return (
     <>
-      <PageHeader
-        title="Riwayat Aktivitas"
-        description="Riwayat aktivitas terangkum per commit: satu commit dapat memuat lebih dari satu aktivitas dengan pesan commit opsional. Catatan tidak dapat diubah atau dihapus."
-      />
 
       <section className="rounded-card bg-surface p-6 shadow-card">
         <div className="mb-5 flex flex-wrap items-end gap-3">

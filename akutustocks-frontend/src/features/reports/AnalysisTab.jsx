@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BarChart3 } from "lucide-react";
+import { BarChart3, ExternalLink } from "lucide-react";
 import { EmptyState } from "@/components/common/states";
 import { api, getErrorMessage } from "@/services/api/client";
 
@@ -9,6 +9,17 @@ const url =
   /^http:\/\/localhost(:\d+)?(\/|$)/i.test(raw)
     ? raw
     : "";
+
+function getExternalStreamlitUrl(baseUrl) {
+  try {
+    const parsed = new URL(baseUrl);
+    parsed.searchParams.delete("embed");
+    parsed.searchParams.delete("ticket");
+    return parsed.toString();
+  } catch {
+    return baseUrl;
+  }
+}
 
 export default function AnalysisTab() {
   const [ticket, setTicket] = useState("");
@@ -79,19 +90,35 @@ export default function AnalysisTab() {
   }
 
   if (error || !ticket) {
+    const externalUrl = getExternalStreamlitUrl(url);
+
     return (
-      <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 rounded-card bg-surface p-6 text-center shadow-card">
+      <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-card bg-surface p-6 text-center shadow-card">
         <BarChart3 className="size-8 text-ink-muted" aria-hidden="true" />
         <p className="text-sm text-ink">
           {error || "Tiket dashboard tidak tersedia."}
         </p>
-        <button
-          type="button"
-          onClick={() => setAttempt((value) => value + 1)}
-          className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white"
-        >
-          Coba hubungkan lagi
-        </button>
+        <p className="max-w-md text-xs text-ink-muted">
+          Jika dashboard Streamlit tidak dapat dimuat di halaman ini, buka langsung melalui tautan berikut:
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => setAttempt((value) => value + 1)}
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white"
+          >
+            Coba hubungkan lagi
+          </button>
+          <a
+            href={externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:bg-canvas"
+          >
+            Buka Link Streamlit
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     );
   }

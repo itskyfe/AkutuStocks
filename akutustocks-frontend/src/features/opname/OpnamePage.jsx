@@ -359,11 +359,6 @@ export default function OpnamePage() {
 
   return (
     <>
-      <PageHeader
-        title="Stok Opname"
-        description="Hitung stok fisik per gudang, lalu bandingkan dengan stok sistem. Hasil hitung disimpan sebagai pembanding, bukan langsung mengubah stok."
-      />
-
       <p className="mb-4 flex items-start gap-2 rounded-lg bg-info/10 p-3 text-sm text-info-ink">
         <Info
           className="mt-0.5 size-4 shrink-0"

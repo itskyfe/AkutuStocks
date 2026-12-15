@@ -1,10 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Area, AreaChart } from "recharts";
-import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, Download, Package, RefreshCw, Search, TrendingDown, TrendingUp } from "lucide-react";
-import PageHeader from "@/components/common/PageHeader";
+import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, ChevronLeft, ChevronRight, Download, Package, RefreshCw, Search, TrendingDown, TrendingUp } from "lucide-react";
 import StatCard from "@/components/common/StatCard";
-import StatusBadge from "@/components/common/StatusBadge";
 import StockStatusBadge from "@/components/common/StockStatusBadge";
 import DataTable from "@/components/common/DataTable";
 import { LoadingState, ErrorState } from "@/components/common/states";
@@ -20,6 +18,7 @@ import { listProducts } from "@/services/api/products.api";
 import { getReportSummary } from "@/services/api/reports.api";
 import AnalysisTab from "./AnalysisTab";
 
+const PAGE_SIZE = 16;
 const BAR_COLORS = ["#00224f", "#004aad", "#5585c8"];
 const DONUT_COLORS = ["#004aad", "#2fb5a8", "#8b5cf6", "#f59e0b", "#3b82f6", "#94a3b8"];
 const fmtShort = (iso) => {
@@ -33,6 +32,13 @@ const fmtShort = (iso) => {
 };
 const fmtDate = (iso) => (iso ? new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(iso)) : "Belum pernah");
 const daysAgo = (iso) => (iso ? Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000)) : null);
+
+function buildPageItems(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  if (current <= 4) return [1, 2, 3, 4, 5, "...", total];
+  if (current >= total - 3) return [1, "...", total - 4, total - 3, total - 2, total - 1, total];
+  return [1, "...", current - 1, current, current + 1, "...", total];
+}
 
 function Card({ title, subtitle, right, children, className }) {
   return (
@@ -73,6 +79,7 @@ export default function ReportsPage() {
   const [days, setDays] = useState("30");
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
 
   const summary = useQuery({
     queryKey: ["report", { days, warehouseId, category }],
@@ -89,6 +96,20 @@ export default function ReportsPage() {
       .filter((p) => p.status !== "OK" && (category === "all" || p.category === category) && (!q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)))
       .sort((a, b) => a.total - b.total);
   }, [products.data, category, query]);
+
+  const pageCount = Math.max(1, Math.ceil(attention.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const pagedAttention = useMemo(
+    () => attention.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [attention, safePage]
+  );
+  const pageItems = useMemo(() => buildPageItems(safePage, pageCount), [safePage, pageCount]);
+  const from = attention.length ? (safePage - 1) * PAGE_SIZE + 1 : 0;
+  const to = Math.min(safePage * PAGE_SIZE, attention.length);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, category, warehouseId, days]);
 
   const refresh = () => { summary.refetch(); products.refetch(); };
 
@@ -184,12 +205,6 @@ export default function ReportsPage() {
 
   return (
     <>
-      <PageHeader
-        title="Laporan & Analisis Stok"
-        description="Analisis distribusi stok antar gudang, pergerakan barang masuk dan keluar, serta barang yang perlu ditangani."
-        actions={null}
-      />
-
       <div role="tablist" aria-label="Bagian laporan" className="mb-5 inline-flex gap-1 rounded-lg bg-surface p-1 shadow-card">
         {tabBtn("laporan", "Laporan")}
         {tabBtn("analisis", "Analisis")}
@@ -396,8 +411,63 @@ export default function ReportsPage() {
               <ErrorState message={getErrorMessage(products.error)} onRetry={products.refetch} />
             ) : (
               <>
-                <DataTable dense caption="Barang dengan stok menipis atau habis" columns={attentionColumns} rows={attention} emptyTitle="Tidak ada barang stok rendah" emptyDescription="Semua barang di atas batas minimum, atau tidak ada yang cocok dengan pencarian dan filter." />
-                <p className="mt-4 border-t border-line pt-4 text-[13px] text-ink-muted">Menampilkan {attention.length} barang yang membutuhkan penanganan.</p>
+                <DataTable
+                  dense
+                  caption="Barang dengan stok menipis atau habis"
+                  columns={attentionColumns}
+                  rows={pagedAttention}
+                  emptyTitle="Tidak ada barang stok rendah"
+                  emptyDescription="Semua barang di atas batas minimum, atau tidak ada yang cocok dengan pencarian dan filter."
+                />
+                {attention.length > 0 && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 pr-16 text-[13px] text-ink-muted sm:pr-20">
+                    <p>
+                      Menampilkan {from} - {to} dari {attention.length} barang
+                    </p>
+                    <nav aria-label="Halaman barang stok rendah" className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                        disabled={safePage <= 1}
+                        aria-label="Halaman sebelumnya"
+                        className="grid size-9 shrink-0 place-items-center rounded-lg hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <ChevronLeft className="size-4" />
+                      </button>
+
+                      {pageItems.map((item, idx) =>
+                        item === "..." ? (
+                          <span key={`ellipsis-${idx}`} className="grid size-9 shrink-0 place-items-center text-sm text-ink-muted">
+                            ...
+                          </span>
+                        ) : (
+                          <button
+                            key={item}
+                            type="button"
+                            onClick={() => setPage(item)}
+                            aria-current={item === safePage ? "page" : undefined}
+                            className={cn(
+                              "grid size-9 shrink-0 place-items-center rounded-lg text-sm font-semibold tabular-nums",
+                              item === safePage ? "bg-primary text-white" : "text-primary hover:bg-canvas"
+                            )}
+                          >
+                            {item}
+                          </button>
+                        )
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
+                        disabled={safePage >= pageCount}
+                        aria-label="Halaman berikutnya"
+                        className="grid size-9 shrink-0 place-items-center rounded-lg hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <ChevronRight className="size-4" />
+                      </button>
+                    </nav>
+                  </div>
+                )}
               </>
             )}
           </section>

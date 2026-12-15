@@ -43,7 +43,7 @@ export default function Pagination({ page, pageCount, onChange, summary }) {
   const items = buildPageRange(page, pageCount, 1);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-2 pt-4 text-[13px] text-ink-muted">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-2 pt-4 pb-2 pr-16 text-[13px] text-ink-muted sm:pr-20">
       <p className="min-w-0">{summary}</p>
       <nav
         aria-label="Halaman"

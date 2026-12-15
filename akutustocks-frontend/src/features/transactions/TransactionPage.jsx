@@ -229,11 +229,6 @@ export default function TransactionPage() {
 
   return (
     <>
-      <PageHeader
-        title="Input Transaksi & Commit Aktivitas"
-        description="Tambahkan satu atau beberapa aktivitas ke daftar commit terlebih dahulu, lalu simpan sebagai satu commit dengan pesan commit opsional."
-      />
-
       {relatedId && (
         <p className="mb-4 flex items-start gap-2 rounded-lg bg-info/10 p-3 text-sm text-info-ink">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
