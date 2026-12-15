@@ -1,9 +1,9 @@
 node_modules
+
 .env
+.env.*
+!.env.example
+
 .DS_Store
 uploads/
-
-.env*
-.vercel
-
-!.env.example
+.vercel/
