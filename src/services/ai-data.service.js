@@ -104,7 +104,7 @@ async function getStockData(entities, question) {
   const normalizedQuestion = normalize(question);
 
   const asksTotal =
-    /\b(total|seluruh|semua|keseluruhan|jumlah keseluruhan)\b/.test(
+    /\b(total|keseluruhan|jumlah keseluruhan)\b/.test(
       normalizedQuestion
     );
 
@@ -233,7 +233,7 @@ async function getActivityData(entities, question, user) {
   const normalizedQuestion = normalize(question);
 
   if (normalizedQuestion.includes('pindah') ||
-      normalizedQuestion.includes('transfer')) {
+    normalizedQuestion.includes('transfer')) {
     conditions.push(`sci.activity_type IN ('pindah_keluar', 'pindah_masuk')`);
   } else if (normalizedQuestion.includes('masuk')) {
     conditions.push(`sci.activity_type = 'masuk'`);
