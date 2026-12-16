@@ -18,16 +18,10 @@ const createUserSchema = Joi.object({
     'string.empty': 'Email tidak boleh kosong',
     'any.required': 'Email wajib diisi',
   }),
-  password: Joi.string().min(6).required().messages({
-    'string.min': 'Password minimal 6 karakter',
-    'string.empty': 'Password tidak boleh kosong',
-    'any.required': 'Password wajib diisi',
-  }),
   role: Joi.string().valid('owner', 'spv', 'staff').required().messages({
     'any.only': 'Role harus salah satu dari: owner, spv, staff',
     'any.required': 'Role wajib diisi',
   }),
-  is_active: Joi.boolean().default(true),
 });
 
 const userIdParamSchema = Joi.object({
