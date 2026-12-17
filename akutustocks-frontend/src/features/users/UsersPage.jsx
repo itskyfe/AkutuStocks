@@ -98,8 +98,8 @@ export default function UsersPage() {
         toast.success("Data akun berhasil diperbarui.");
       } else if (result.emailSent) {
         toast.success("Akun berhasil dibuat. Tautan aktivasi telah dikirim ke email pengguna.");
-      } else {
-        toast.warning("Akun berhasil dibuat, tetapi email gagal dikirim.", {
+            } else {
+        toast.success("Akun berhasil dibuat. Silakan bagikan link aktivasi kepada pengguna.", {
           description: result.activationUrl,
           duration: Infinity,
           action: {
