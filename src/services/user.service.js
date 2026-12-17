@@ -110,27 +110,39 @@ const createUser = async ({ name, email, role }) => {
     throw err;
   }
 
+  let emailSent = false;
+
   try {
     await sendActivationEmail({
       email: createdUser.email,
       name: createdUser.name,
       token: rawToken,
     });
+    emailSent = true;
   } catch (err) {
-    // Bersihkan akun jika email aktivasi gagal dikirim.
-    try {
-      await pool.query(
-        'DELETE FROM users WHERE id = $1',
-        [createdUser.id]
-      );
-    } catch (cleanupError) {
-      console.error('Gagal membersihkan akun setelah email gagal:', cleanupError);
-    }
-
-    throw err;
+    console.error('Email aktivasi gagal dikirim. Akun tetap dibuat.');
   }
 
-  return createdUser;
+  const frontendUrl = process.env.FRONTEND_URL;
+
+  if (!emailSent && !frontendUrl) {
+    console.error('FRONTEND_URL belum dikonfigurasi.');
+    const error = new Error(
+      'Akun berhasil dibuat, tetapi link aktivasi tidak dapat disiapkan. Hubungi administrator.'
+    );
+    error.statusCode = 500;
+    throw error;
+  }
+
+  const activationUrl = emailSent
+    ? null
+    : `${frontendUrl.replace(/\/+$/, '')}/aktivasi?token=${encodeURIComponent(rawToken)}`;
+
+  return {
+    user: createdUser,
+    emailSent,
+    activationUrl,
+  };
 };
 
 const updateUser = async (id, updateData = {}) => {
