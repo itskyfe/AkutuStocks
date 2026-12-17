@@ -11,11 +11,16 @@ const url =
     ? raw
     : "";
 
-function getStreamlitUrl(baseUrl, ticket) {
+function getStreamlitUrl(baseUrl, ticket, embed = false) {
   const parsed = new URL(baseUrl);
 
   parsed.searchParams.delete("embed");
   parsed.searchParams.delete("ticket");
+
+  if (embed) {
+    parsed.searchParams.set("embed", "true");
+  }
+
   parsed.searchParams.set("ticket", ticket);
 
   return parsed.toString();
@@ -122,7 +127,7 @@ export default function AnalysisTab() {
     );
   }
 
-  const iframeUrl = ticket ? getStreamlitUrl(url, ticket) : null;
+  const iframeUrl = ticket ? getStreamlitUrl(url, ticket, true) : null;
 
   return (
     <div className="flex flex-col gap-3">

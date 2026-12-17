@@ -9,7 +9,6 @@ import {
   MessageCircle,
   RotateCcw,
   X,
-  Minimize2,
 } from "lucide-react";
 import { askAI } from "@/services/api/ai.api";
 import { getErrorMessage } from "@/services/api/client";
@@ -149,16 +148,6 @@ export default function AIChatPage() {
               className="grid size-9 place-items-center rounded-lg transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <RotateCcw className="size-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              title="Minimalkan chatbot"
-              aria-label="Minimalkan chatbot"
-              className="grid size-9 place-items-center rounded-lg transition hover:bg-white/15"
-            >
-              <Minimize2 className="size-4" />
             </button>
 
             <button
