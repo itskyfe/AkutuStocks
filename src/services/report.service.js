@@ -1,3 +1,4 @@
+
 const pool = require('../config/db');
 
 const getStockSummary = async ({
@@ -25,20 +26,7 @@ const getStockSummary = async ({
     ? `AND ${filters.join(' AND ')}`
     : '';
 
-  const transactionFilters = [];
   const transactionValues = [period, warehouse_id, category];
-
-  if (warehouse_id) {
-    transactionFilters.push(`sci.warehouse_id::text = $2`);
-  }
-
-  if (category) {
-    transactionFilters.push(`p.category = $3`);
-  }
-
-  const transactionFilter = transactionFilters.length
-    ? `AND ${transactionFilters.join(' AND ')}`
-    : '';
 
   const [
     totalsResult,
@@ -51,6 +39,7 @@ const getStockSummary = async ({
     reconciliationResult,
     differencesResult,
   ] = await Promise.all([
+    // Total SKU dan unit stok
     pool.query(
       `SELECT
         COUNT(DISTINCT p.id)::int AS skus,
@@ -61,6 +50,7 @@ const getStockSummary = async ({
       filterValues
     ),
 
+    // Distribusi stok per gudang
     pool.query(
       `SELECT
         w.id AS warehouse_id,
@@ -83,31 +73,61 @@ const getStockSummary = async ({
       [warehouse_id, category]
     ),
 
+    // Tren barang masuk dan keluar
+    // Harian untuk 7/30 hari, mingguan untuk periode di atas 31 hari
+    // Bucket tanpa transaksi tetap ditampilkan dengan nilai 0
     pool.query(
-      `SELECT
-        DATE(sc.created_at) AS date,
+      `WITH buckets AS (
+        SELECT generate_series(
+          NOW() - ($1::int * INTERVAL '1 day'),
+          NOW(),
+          CASE
+            WHEN $1::int <= 31 THEN INTERVAL '1 day'
+            ELSE INTERVAL '7 days'
+          END
+        ) AS bucket_start
+      ),
+      transactions AS (
+        SELECT
+          sc.created_at,
+          sci.activity_type,
+          sci.quantity
+        FROM stock_commits sc
+        JOIN stock_commit_items sci ON sci.commit_id = sc.id
+        JOIN products p ON p.id = sci.product_id
+        WHERE sc.status = 'diterima'
+          AND sc.created_at >= NOW() - ($1::int * INTERVAL '1 day')
+          AND p.deleted_at IS NULL
+          AND sci.activity_type IN ('masuk', 'keluar')
+          AND ($2 = '' OR sci.warehouse_id::text = $2)
+          AND ($3 = '' OR p.category = $3)
+      )
+      SELECT
+        buckets.bucket_start::date AS date,
         COALESCE(SUM(CASE
-          WHEN sci.activity_type = 'masuk' THEN sci.quantity
+          WHEN transactions.activity_type = 'masuk'
+          THEN transactions.quantity
           ELSE 0
         END), 0)::int AS "in",
         COALESCE(SUM(CASE
-          WHEN sci.activity_type = 'keluar' THEN sci.quantity
+          WHEN transactions.activity_type = 'keluar'
+          THEN transactions.quantity
           ELSE 0
         END), 0)::int AS "out"
-      FROM stock_commits sc
-      JOIN stock_commit_items sci ON sci.commit_id = sc.id
-      JOIN products p ON p.id = sci.product_id
-      WHERE sc.status = 'diterima'
-        AND sc.created_at >= NOW() - ($1::int * INTERVAL '1 day')
-        AND p.deleted_at IS NULL
-        AND sci.activity_type IN ('masuk', 'keluar')
-        AND ($2 = '' OR sci.warehouse_id::text = $2)
-        AND ($3 = '' OR p.category = $3)
-      GROUP BY DATE(sc.created_at)
-      ORDER BY date`,
+      FROM buckets
+      LEFT JOIN transactions
+        ON transactions.created_at >= buckets.bucket_start
+        AND transactions.created_at < buckets.bucket_start +
+          CASE
+            WHEN $1::int <= 31 THEN INTERVAL '1 day'
+            ELSE INTERVAL '7 days'
+          END
+      GROUP BY buckets.bucket_start
+      ORDER BY buckets.bucket_start`,
       transactionValues
     ),
 
+    // Perbandingan dengan periode sebelumnya
     pool.query(
       `SELECT
         COALESCE(SUM(CASE
@@ -131,6 +151,7 @@ const getStockSummary = async ({
       [previousPeriodStart, period, warehouse_id, category]
     ),
 
+    // Lima barang dengan mutasi masuk dan keluar terbanyak
     pool.query(
       `SELECT
         p.code AS product_code,
@@ -151,6 +172,7 @@ const getStockSummary = async ({
       transactionValues
     ),
 
+    // Distribusi stok berdasarkan kategori
     pool.query(
       `SELECT
         p.category,
@@ -165,6 +187,7 @@ const getStockSummary = async ({
       [warehouse_id, category]
     ),
 
+    // Ringkasan perpindahan antar gudang
     pool.query(
       `SELECT
         source.code AS from_code,
@@ -199,6 +222,7 @@ const getStockSummary = async ({
       [period, warehouse_id, category]
     ),
 
+    // Ringkasan import Kasir Pintar terakhir
     pool.query(
       `SELECT
         matched_count AS matched,
@@ -210,6 +234,7 @@ const getStockSummary = async ({
       LIMIT 1`
     ),
 
+    // Detail selisih dari import terakhir
     pool.query(
       `SELECT
         COALESCE(ii.product_name, p.name, ii.product_code) AS name,
@@ -234,36 +259,46 @@ const getStockSummary = async ({
   const previous = previousFlowResult.rows[0] || {};
   const latestBatch = reconciliationResult.rows[0];
 
+  // Persentase perubahan dibandingkan periode sebelumnya
   const percentageChange = (current, old) => {
     const nowValue = Number(current) || 0;
     const oldValue = Number(old) || 0;
 
-    if (oldValue === 0) return nowValue > 0 ? 100 : 0;
+    if (oldValue <= 0) return null;
 
-    return Number((((nowValue - oldValue) / oldValue) * 100).toFixed(1));
+    return Math.round(((nowValue - oldValue) / oldValue) * 100);
   };
+
+  const totalIn = flowResult.rows.reduce(
+    (sum, row) => sum + Number(row.in || 0),
+    0
+  );
+
+  const totalOut = flowResult.rows.reduce(
+    (sum, row) => sum + Number(row.out || 0),
+    0
+  );
 
   return {
     totals: {
       skus: Number(totals.skus) || 0,
       units: Number(totals.units) || 0,
-      in_units: flowResult.rows.reduce(
-        (sum, row) => sum + Number(row.in || 0), 0
-      ),
-      out_units: flowResult.rows.reduce(
-        (sum, row) => sum + Number(row.out || 0), 0
-      ),
+      in_units: totalIn,
+      out_units: totalOut,
       in_change_pct: percentageChange(
-        flowResult.rows.reduce((sum, row) => sum + Number(row.in || 0), 0),
+        totalIn,
         previous.in_units
       ),
       out_change_pct: percentageChange(
-        flowResult.rows.reduce((sum, row) => sum + Number(row.out || 0), 0),
+        totalOut,
         previous.out_units
       ),
     },
+
     by_warehouse: warehouseResult.rows,
+
     flow: flowResult.rows,
+
     top_moved: topMovedResult.rows.map((row) => ({
       product: {
         code: row.product_code,
@@ -271,13 +306,22 @@ const getStockSummary = async ({
       },
       moved_units: Number(row.moved_units) || 0,
     })),
+
     by_category: categoryResult.rows,
+
     transfers: transferResult.rows.map((row) => ({
-      from: { code: row.from_code, name: row.from_name },
-      to: { code: row.to_code, name: row.to_name },
+      from: {
+        code: row.from_code,
+        name: row.from_name,
+      },
+      to: {
+        code: row.to_code,
+        name: row.to_name,
+      },
       count: Number(row.count) || 0,
       units: Number(row.units) || 0,
     })),
+
     reconciliation: latestBatch
       ? {
         source: 'KASIR_PINTAR',
