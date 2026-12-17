@@ -12,6 +12,7 @@ import PasswordStrength from "./PasswordStrength";
 import { passwordSchema } from "./passwordRules";
 import * as authApi from "@/services/api/auth.api";
 import { getErrorMessage } from "@/services/api/client";
+import { useAuth } from "./AuthContext";
 
 const schema = z
   .object({
@@ -109,6 +110,7 @@ export default function ActivationPage() {
   const token = params.get("token");
   const navigate = useNavigate();
   const [formError, setFormError] = useState("");
+  const { login } = useAuth();
 
   // Validasi token + ambil nama/email pemilik akun
   const info = useQuery({
@@ -157,10 +159,19 @@ export default function ActivationPage() {
 
   const onSubmit = async ({ password }) => {
     setFormError("");
+
     try {
       await authApi.activate({ token, password });
-      toast.success("Akun berhasil diaktifkan. Silakan login.");
-      navigate("/login", { replace: true });
+
+      try {
+        await login({ email, password });
+
+        toast.success("Akun berhasil diaktifkan. Selamat datang di AkutuStocks!");
+        navigate("/dashboard", { replace: true });
+      } catch {
+        toast.success("Akun berhasil diaktifkan. Silakan login dengan akun baru.");
+        navigate("/login", { replace: true });
+      }
     } catch (err) {
       setFormError(getErrorMessage(err, "Aktivasi gagal. Coba lagi."));
     }

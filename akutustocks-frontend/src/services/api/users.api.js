@@ -18,7 +18,10 @@ export async function listUsers({ page = 1, limit = 10, search = "", role = "all
       (u) =>
         !u.deleted_at &&
         (role === "all" || u.role === role) &&
-        (status === "all" || (status === "active" ? u.is_active : !u.is_active)) &&
+        (status === "all" ||
+          (status === "active" && u.is_active) ||
+          (status === "pending" && !u.is_active && !u.password_set) ||
+          (status === "inactive" && !u.is_active && u.password_set)) &&
         (!q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q))
     );
     const total = rows.length;
@@ -108,8 +111,22 @@ export async function resendActivation(id) {
   if (USE_MOCK) {
     const u = usersDb.find((x) => x.id === id);
     if (!u) return mockFail(404, "NOT_FOUND", "Akun tidak ditemukan.");
+
+    const token = `mock-activation-${Date.now()}`;
     u.activation_expires_at = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
-    return (await mockOk(null)).data;
+
+    return {
+      emailSent: true,
+      activationUrl: null,
+      activationExpiresAt: u.activation_expires_at,
+    };
   }
-  return (await api.post(`/users/${id}/resend-activation`)).data.data;
+
+  const response = await api.post(`/users/${id}/resend-activation`);
+
+  return {
+    emailSent: response.data.email_sent,
+    activationUrl: response.data.activation_url,
+    activationExpiresAt: response.data.activation_expires_at,
+  };
 }
