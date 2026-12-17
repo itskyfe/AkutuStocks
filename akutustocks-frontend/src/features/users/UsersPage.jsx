@@ -93,8 +93,29 @@ export default function UsersPage() {
 
   const saveMutation = useMutation({
     mutationFn: (values) => (editing ? usersApi.updateUser(editing.id, values) : usersApi.createUser(values)),
-    onSuccess: () => {
-      toast.success(editing ? "Data akun berhasil diperbarui." : "Akun berhasil dibuat. Tautan aktivasi dikirim ke email pengguna.");
+    onSuccess: (result) => {
+      if (editing) {
+        toast.success("Data akun berhasil diperbarui.");
+      } else if (result.emailSent) {
+        toast.success("Akun berhasil dibuat. Tautan aktivasi telah dikirim ke email pengguna.");
+      } else {
+        toast.warning("Akun berhasil dibuat, tetapi email gagal dikirim.", {
+          description: result.activationUrl,
+          duration: Infinity,
+          action: {
+            label: "Salin link",
+            onClick: async () => {
+              try {
+                await navigator.clipboard.writeText(result.activationUrl);
+                toast.success("Link aktivasi berhasil disalin.");
+              } catch {
+                toast.error("Link gagal disalin. Silakan salin link yang tampil pada notifikasi.");
+              }
+            },
+          },
+        });
+      }
+
       setFormOpen(false);
       invalidate();
     },

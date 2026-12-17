@@ -55,6 +55,7 @@ export async function createUser(payload) {
   if (USE_MOCK) {
     if (usersDb.some((u) => u.email === payload.email.toLowerCase() && !u.deleted_at))
       return mockFail(409, "EMAIL_EXISTS", "Email sudah dipakai akun lain.", [{ field: "email", message: "Email sudah dipakai akun lain." }]);
+
     const user = {
       id: `u-${Date.now()}`,
       ...payload,
@@ -64,10 +65,23 @@ export async function createUser(payload) {
       activation_expires_at: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
       deleted_at: null,
     };
+
     usersDb.push(user);
-    return (await mockOk(user, { message: "Akun dibuat" })).data;
+
+    return {
+      user: (await mockOk(user, { message: "Akun dibuat" })).data,
+      emailSent: true,
+      activationUrl: null,
+    };
   }
-  return (await api.post("/users", payload)).data.data;
+
+  const response = await api.post("/users", payload);
+
+  return {
+    user: response.data.data,
+    emailSent: response.data.email_sent,
+    activationUrl: response.data.activation_url,
+  };
 }
 
 export async function updateUser(id, payload) {
