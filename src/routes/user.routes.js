@@ -28,6 +28,14 @@ router.post(
   userController.createUser
 );
 
+router.post(
+  '/:id/resend-activation',
+  authenticate,
+  authorize('owner'),
+  validate(userIdParamSchema, 'params'),
+  userController.resendActivation
+);
+
 router.patch(
   '/:id',
   authenticate,

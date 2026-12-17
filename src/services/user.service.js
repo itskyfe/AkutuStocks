@@ -24,13 +24,14 @@ const getUsers = async ({ page = 1, limit = 10, search, role, status } = {}) => 
   }
 
   if (status === 'active') {
-    conditions.push(`is_active = $${paramIndex}`);
-    params.push(true);
-    paramIndex++;
+    conditions.push('is_active = true');
+    conditions.push('password_hash IS NOT NULL');
+  } else if (status === 'pending') {
+    conditions.push('is_active = false');
+    conditions.push('password_hash IS NULL');
   } else if (status === 'inactive') {
-    conditions.push(`is_active = $${paramIndex}`);
-    params.push(false);
-    paramIndex++;
+    conditions.push('is_active = false');
+    conditions.push('password_hash IS NOT NULL');
   }
 
   const whereClause = `WHERE ${conditions.join(' AND ')}`;
@@ -41,7 +42,15 @@ const getUsers = async ({ page = 1, limit = 10, search, role, status } = {}) => 
 
   const listParams = [...params, limitNum, offset];
   const listQuery = `
-    SELECT id, name, email, role, is_active, created_at
+    SELECT
+      id,
+      name,
+      email,
+      role,
+      is_active,
+      created_at,
+      activation_expires_at,
+      (is_active = false AND password_hash IS NULL) AS pending_activation
     FROM users
     ${whereClause}
     ORDER BY created_at DESC
@@ -142,6 +151,67 @@ const createUser = async ({ name, email, role }) => {
     user: createdUser,
     emailSent,
     activationUrl,
+  };
+};
+
+const resendActivation = async (id) => {
+  const userResult = await pool.query(
+    `SELECT id, name, email
+     FROM users
+     WHERE id = $1
+       AND deleted_at IS NULL
+       AND is_active = false
+       AND password_hash IS NULL
+     LIMIT 1`,
+    [id]
+  );
+
+  if (userResult.rows.length === 0) {
+    const error = new Error('Akun tidak ditemukan atau sudah diaktivasi');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const user = userResult.rows[0];
+  const rawToken = crypto.randomBytes(32).toString('hex');
+  const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
+
+  const frontendUrl = process.env.FRONTEND_URL;
+  if (!frontendUrl) {
+    const error = new Error('FRONTEND_URL belum dikonfigurasi');
+    error.statusCode = 500;
+    throw error;
+  }
+
+  await pool.query(
+    `UPDATE users
+     SET activation_token_hash = $1,
+         activation_expires_at = NOW() + INTERVAL '24 hours'
+     WHERE id = $2`,
+    [tokenHash, id]
+  );
+
+  let emailSent = false;
+
+  try {
+    await sendActivationEmail({
+      email: user.email,
+      name: user.name,
+      token: rawToken,
+    });
+    emailSent = true;
+  } catch (err) {
+    console.error('Email aktivasi ulang gagal dikirim. Link manual disiapkan.');
+  }
+
+  const activationUrl = emailSent
+    ? null
+    : `${frontendUrl.replace(/\/+$/, '')}/aktivasi?token=${encodeURIComponent(rawToken)}`;
+
+  return {
+    emailSent,
+    activationUrl,
+    activationExpiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
   };
 };
 
@@ -259,6 +329,7 @@ const deleteUser = async (id) => {
 module.exports = {
   getUsers,
   createUser,
+  resendActivation,
   updateUser,
   deleteUser,
 };

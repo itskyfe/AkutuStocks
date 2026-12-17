@@ -5,7 +5,7 @@ const getUsersQuerySchema = Joi.object({
   limit: Joi.number().integer().min(1).max(100).default(10),
   search: Joi.string().trim().allow('').optional(),
   role: Joi.string().trim().optional(),
-  status: Joi.string().valid('active', 'inactive').optional(),
+  status: Joi.string().valid('active', 'pending', 'inactive').optional(),
 });
 
 const createUserSchema = Joi.object({

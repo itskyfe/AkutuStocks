@@ -47,6 +47,25 @@ const createUser = async (req, res, next) => {
   }
 };
 
+const resendActivation = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const result = await userService.resendActivation(id);
+
+    return res.status(200).json({
+      success: true,
+      message: result.emailSent
+        ? 'Tautan aktivasi baru telah dikirim ke email pengguna.'
+        : 'Tautan aktivasi baru siap dibagikan secara manual.',
+      email_sent: result.emailSent,
+      activation_url: result.activationUrl,
+      activation_expires_at: result.activationExpiresAt,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 const updateUser = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -86,6 +105,7 @@ const deleteUser = async (req, res, next) => {
 module.exports = {
   getUsers,
   createUser,
+  resendActivation,
   updateUser,
   deleteUser,
 };
