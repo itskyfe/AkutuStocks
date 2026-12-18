@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Building2, Copy, Download, Package, PlusSquare, RefreshCw, Search, Store, X } from "lucide-react";
+import { Building2, Copy, Download, Package, PlusSquare, Search, Store, X } from "lucide-react";
 import StatCard from "@/components/common/StatCard";
 import StockStatusBadge from "@/components/common/StockStatusBadge";
 import DataTable from "@/components/common/DataTable";
@@ -34,7 +34,7 @@ export default function StockCatalogPage() {
   const { warehouseId, setWarehouseId, warehouses } = useWarehouse();
   const { user } = useAuth();
   const canRecord = user.role === ROLES.STAFF;
-  const { data, isLoading, isError, error, refetch, isFetching } = useQuery({ queryKey: ["products"], queryFn: listProducts });
+  const { data, isLoading, isError, error, refetch } = useQuery({ queryKey: ["products"], queryFn: listProducts });
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -220,7 +220,6 @@ export default function StockCatalogPage() {
     );
   };
 
-  const isBusy = isFetching || resetting;
   const filterLabelClass = "mb-1 block text-xs font-normal text-ink-muted";
 
   return (
@@ -309,17 +308,6 @@ export default function StockCatalogPage() {
                 className="w-48 shrink-0"
                 selectClassName="bg-canvas"
               />
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={resetAll}
-                disabled={isBusy}
-                aria-label="Reset filter"
-                title="Reset filter"
-                className="h-11 w-11 shrink-0 p-0"
-              >
-                <RefreshCw className={cn("size-4", isBusy && "animate-spin")} aria-hidden="true" />
-              </Button>
             </div>
 
             {chips.length > 0 && (
@@ -333,7 +321,7 @@ export default function StockCatalogPage() {
                     </button>
                   </span>
                 ))}
-                <button type="button" onClick={resetAll} className="font-semibold text-primary underline">
+                <button type="button" onClick={resetAll} disabled={resetting} className="font-semibold text-primary underline disabled:opacity-50">
                   Reset filter
                 </button>
               </div>
