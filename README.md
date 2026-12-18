@@ -1,5 +1,7 @@
 # AkutuStocks AI Service
 
+> Bagian `ai/` dari monorepo [AkutuStocks](../README.md). Seluruh perintah di dokumen ini dijalankan dari dalam folder `ai/`. Repositori terpisah layanan AI: https://github.com/itskyfe/AkutuStocks-AI
+
 Layanan AI untuk **AkutuStocks**, aplikasi pemantauan stok per gudang dan penanganan selisih barang untuk UMKM AkutuSocks (ritel kaos kaki dan aksesori, Samarinda). Proyek capstone Asah 2026, tim A26-CS047.
 
 Layanan ini berupa REST API (FastAPI) dengan tiga kemampuan:
@@ -37,7 +39,7 @@ Sistem AkutuStocks terdiri dari tiga lapisan. Repositori ini hanya berisi layana
 | Front-end | React + Vite | tim Full-stack | - |
 | Back-end | Express (REST API `/api/v1`) | tim Full-stack | - |
 | Database | PostgreSQL (Supabase) | tim Full-stack | Supabase |
-| **Layanan AI** | **Python 3.13, FastAPI, Uvicorn, Pydantic** | **tim Gen AI (repositori ini)** | **Vercel** |
+| **Layanan AI** | **Python 3.13, FastAPI, Uvicorn, Pydantic** | **tim Gen AI (folder `ai/` ini)** | **Vercel** |
 
 Hanya back-end yang memanggil layanan AI. Front-end tidak pernah memanggilnya langsung.
 
@@ -66,6 +68,35 @@ Versi lengkap ada di `requirements.txt`. Model intent dilatih sendiri; Gemini di
 | Vector database | FAISS, indeks tersimpan di `data/indeks/` |
 
 `GET /health` menampilkan `rag.faiss` dan `rag.vektor_siap`; keduanya harus `true` pada layanan yang berjalan.
+
+## Kesesuaian dengan ketentuan Asah
+
+Ketentuan minimal jalur Gen AI (checklist tech stack Asah 2026) dan buktinya.
+
+| Ketentuan | Status | Bukti |
+|---|---|---|
+| **Main Quest** | | |
+| README menjelaskan masalah yang diselesaikan | Ada | [Latar belakang](#latar-belakang) |
+| Model disesuaikan dengan data hasil tim Data Science | Ada | [Model intent](#model-intent): nama barang dari data contoh tim DS |
+| Pra-pemrosesan data | Ada | [Model intent](#model-intent), `preprocess.py` |
+| Sumber setiap data, API, dan library dikutip di README | Ada, dua isian tersisa | [Sumber dan library](#sumber-dan-library) |
+| Fitur dengan API generatif berbayar/proprietary | Ada | Gemini API, `app/gemini.py` |
+| Perbandingan minimal 2 model dengan tabel dan alasan pemilihan | Ada | [Model intent](#model-intent) (LR, SVM, ComplementNB) |
+| Layanan REST (FastAPI) yang bisa diakses online | Ada | [Deploy](#deploy), Vercel |
+| **Side Quest** | | |
+| Pengecekan keseimbangan kelas | Ada | [Model intent](#model-intent) |
+| Penyetelan hyperparameter | Ada | [Model intent](#model-intent) |
+| F1 pada data uji | Ada | [Hasil pada data uji](#hasil-pada-data-uji) |
+| RAG (generasi + embedding + vector database) | Ada | [RAG untuk prosedur](#rag-untuk-prosedur), FAISS |
+| Intent minimal 4 | Ada | 5 intent |
+| Prompt terstruktur | Ada | [Prompt terstruktur](#prompt-terstruktur) |
+| Penolakan dengan minimal 10 uji di luar konteks | Ada | [Uji penolakan](#uji-penolakan-pertanyaan-di-luar-konteks), 10/10 lokal |
+| Kontrak API disepakati sebelum pengembangan | Ada | [`docs/kontrak-api.md`](docs/kontrak-api.md) |
+| Penanganan input tidak valid dan kuota habis | Ada | [Penanganan kegagalan](#penanganan-kegagalan) |
+| Dokumentasi Swagger | Ada | `/docs` |
+| Model sentimen tambahan | Belum | |
+| Integrasi Telegram/WhatsApp | Belum | |
+| LLM open source lokal (bonus) | Belum | |
 
 ## Arsitektur
 
@@ -282,14 +313,14 @@ Ada dua template: `ATURAN` untuk jawaban dari database dan `ATURAN_RAG` untuk ja
 
 Panggilan Gemini dibatasi `GEMINI_TIMEOUT_MS` per panggilan dan `GEMINI_TOTAL_BUDGET_S` per jawaban, dengan model cadangan opsional (`GEMINI_MODEL_FALLBACK`). Format error lengkap: [`docs/kontrak-api.md`](docs/kontrak-api.md).
 
-## Struktur repositori
+## Struktur folder `ai/`
 
 ```
 app/            kode layanan (main, intent, gemini, rag, prompts, schemas)
 models/         model intent (joblib)
 data/           data latih, data uji, korpus RAG (korpus/), indeks vektor (indeks/)
 docs/           kontrak API, panduan integrasi, spesifikasi model, hasil evaluasi
-scripts/        evaluasi, uji penolakan, uji RAG, pembangun indeks, cek Gemini
+scripts/        evaluasi, uji penolakan, uji RAG, pembangun indeks, cek Gemini, kebocoran (pengecekan data latih vs uji)
 tests/          uji otomatis tanpa memanggil Gemini asli
 notebooks/      notebook pelatihan model
 preprocess.py   pra-pemrosesan teks (harus di folder utama)
@@ -298,14 +329,14 @@ vercel.json     konfigurasi deploy Vercel
 
 ## Deploy
 
-Layanan production: **https://akutustocks.vercel.app** (Swagger di `/docs`, status di `/health`). Dideploy ke Vercel sebagai satu Vercel Function (entrypoint `app/main.py`, konfigurasi di `vercel.json`). `GEMINI_API_KEY` dan `SERVICE_API_KEY` diisi di dashboard Vercel dan tidak disimpan di repositori. Permintaan pertama setelah sepi bisa lebih lambat karena model dan indeks dimuat ulang. Langkah lengkap dan pemeriksaan setelah deploy: [`docs/panduan-deploy-vercel.md`](docs/panduan-deploy-vercel.md). Panduan integrasi untuk tim back-end: [`docs/panduan-integrasi-fullstack.md`](docs/panduan-integrasi-fullstack.md).
+Layanan production: **https://akutustocks-ai.vercel.app** (Swagger di `/docs`, status di `/health`). Dari monorepo, set **Root Directory = `ai`** pada proyek Vercel. Dideploy ke Vercel sebagai satu Vercel Function (entrypoint `app/main.py`, konfigurasi di `vercel.json`). `GEMINI_API_KEY` dan `SERVICE_API_KEY` diisi di dashboard Vercel dan tidak disimpan di repositori. Permintaan pertama setelah sepi bisa lebih lambat karena model dan indeks dimuat ulang. Langkah lengkap dan pemeriksaan setelah deploy: [`docs/panduan-deploy-vercel.md`](docs/panduan-deploy-vercel.md). Panduan integrasi untuk tim back-end: [`docs/panduan-integrasi-fullstack.md`](docs/panduan-integrasi-fullstack.md).
 
 Untuk menjalankan di server lain, start command-nya `uvicorn app.main:app --host 0.0.0.0 --port $PORT` dengan health check `/health`.
 
 ## Status
 
 - [x] Model intent, `/predict-intent`, `/ask` dengan penanganan kegagalan dan kuota, Swagger
-- [x] Deploy ke Vercel (https://akutustocks.vercel.app), autentikasi `X-API-Key` aktif, dokumen diserahkan ke tim Full-stack
+- [x] Deploy ke Vercel (https://akutustocks-ai.vercel.app), autentikasi `X-API-Key` aktif, dokumen diserahkan ke tim Full-stack
 - [ ] Integrasi dengan back-end dan log inferensi
 - [x] Pengujian penolakan pertanyaan di luar konteks (10 pertanyaan), diuji lokal; belum diulang pada layanan yang sudah deploy
 - [x] Kode RAG untuk `prosedur_stok` (korpus, pencarian, jawaban, uji offline)
@@ -318,8 +349,8 @@ Untuk menjalankan di server lain, start command-nya `uvicorn app.main:app --host
 | Item | Sumber |
 |---|---|
 | Kalimat latih dan uji intent | Sintetis, disusun tim berbasis template. Bukan data operasional AkutuSocks |
-| Nama barang pada kalimat latih dan uji | Dataset Rini (880 latih, 220 uji): nama barang dari data contoh tim DS yang diolah dari dataset publik Kaggle `retail_inventory`, `retail_sales` [ISI: judul dan tautan keduanya], serta Flipkart Products oleh PromptCloud (https://www.kaggle.com/datasets/PromptCloudHQ/flipkart-products) [ISI: lisensi dari halaman Kaggle]. Dataset Farris (960 latih): nama produk aksesoris dan merchandise (mis. Funko, Pop Mart, Stanley) disusun sendiri oleh tim lewat skrip template dengan bantuan asisten AI; bukan dari dataset publik. Semuanya data contoh, bukan data operasional AkutuSocks |
-| Pertanyaan bergaya Staff (`uji_pertanyaan_staf_40.csv`) dan pertanyaan di luar konteks | Ditulis tim secara terpisah dari data latih. **Penulis dan cara penyusunan dilengkapi oleh Farris** |
+| Nama barang pada kalimat latih dan uji | Dataset Rini (880 latih, 220 uji): nama barang dari data contoh tim DS yang diolah dari dataset publik Mendeley Data `retail_inventory_ml_apl` dan `retail_sales_ml_apl` ("Retail Transactions and Stocks Data", Jimmy Smith, https://data.mendeley.com/datasets/27x8mjm8k4/1, lisensi CC BY 4.0), serta Flipkart Products oleh PromptCloud (https://www.kaggle.com/datasets/PromptCloudHQ/flipkart-products), lisensi CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Dataset Farris (960 latih): nama produk aksesoris dan merchandise (mis. Funko, Pop Mart, Stanley) disusun sendiri oleh tim lewat skrip template dengan bantuan asisten AI; bukan dari dataset publik. Semuanya data contoh, bukan data operasional AkutuSocks |
+| Pertanyaan bergaya Staff (`uji_pertanyaan_staf_40.csv`) dan pertanyaan di luar konteks | Disusun oleh Kyfe dengan bantuan asisten AI (Claude, Anthropic), terpisah dari data latih. Pertanyaan bergaya Staff meniru cara staf bertanya sehari-hari, dan pertanyaan di luar konteks sengaja tidak berkaitan dengan inventaris |
 | Korpus RAG (`data/korpus/prosedur_stok.md`) | Disusun tim dari Project Plan, isinya dikonfirmasi PIC AkutuSocks |
 | Model bahasa untuk jawaban | Gemini API (Google), model `gemini-3.5-flash-lite` |
 | Model embedding | `gemini-embedding-001` (Google) |
