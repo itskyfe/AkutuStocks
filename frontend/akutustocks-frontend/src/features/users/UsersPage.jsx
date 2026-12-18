@@ -93,8 +93,29 @@ export default function UsersPage() {
 
   const saveMutation = useMutation({
     mutationFn: (values) => (editing ? usersApi.updateUser(editing.id, values) : usersApi.createUser(values)),
-    onSuccess: () => {
-      toast.success(editing ? "Data akun berhasil diperbarui." : "Akun berhasil dibuat. Tautan aktivasi dikirim ke email pengguna.");
+    onSuccess: (result) => {
+      if (editing) {
+        toast.success("Data akun berhasil diperbarui.");
+      } else if (result.emailSent) {
+        toast.success("Akun berhasil dibuat. Tautan aktivasi telah dikirim ke email pengguna.");
+            } else {
+        toast.success("Akun berhasil dibuat. Silakan bagikan link aktivasi kepada pengguna.", {
+          description: result.activationUrl,
+          duration: Infinity,
+          action: {
+            label: "Salin link",
+            onClick: async () => {
+              try {
+                await navigator.clipboard.writeText(result.activationUrl);
+                toast.success("Link aktivasi berhasil disalin.");
+              } catch {
+                toast.error("Link gagal disalin. Silakan salin link yang tampil pada notifikasi.");
+              }
+            },
+          },
+        });
+      }
+
       setFormOpen(false);
       invalidate();
     },
@@ -115,7 +136,30 @@ export default function UsersPage() {
 
   const resendMutation = useMutation({
     mutationFn: (u) => usersApi.resendActivation(u.id),
-    onSuccess: () => toast.success("Tautan aktivasi baru telah dikirim."),
+    onSuccess: (result) => {
+      invalidate();
+
+      if (result.emailSent) {
+        toast.success("Tautan aktivasi baru telah dikirim ke email pengguna.");
+        return;
+      }
+
+      toast.success("Link aktivasi baru siap dibagikan.", {
+        description: result.activationUrl,
+        duration: Infinity,
+        action: {
+          label: "Salin link",
+          onClick: async () => {
+            try {
+              await navigator.clipboard.writeText(result.activationUrl);
+              toast.success("Link aktivasi berhasil disalin.");
+            } catch {
+              toast.error("Link gagal disalin. Silakan salin link yang tampil pada notifikasi.");
+            }
+          },
+        },
+      });
+    },
     onError: (err) => toast.error(getErrorMessage(err)),
   });
 
@@ -159,7 +203,7 @@ export default function UsersPage() {
       cell: (u) => (
         <div>
           <AccountStatusBadge user={u} />
-          {!u.deleted_at && !u.is_active && u.activation_expires_at && (
+          {!u.deleted_at && u.pending_activation && u.activation_expires_at && (
             <p className="mt-1 text-xs text-ink-muted">Tautan {expiryText(u.activation_expires_at)}</p>
           )}
         </div>
@@ -174,7 +218,7 @@ export default function UsersPage() {
         const gone = Boolean(u.deleted_at);
         return (
           <div className="flex justify-end gap-1">
-            {!gone && !u.is_active && (
+            {!gone && u.pending_activation && (
               <button type="button" className={iconBtn} aria-label={`Kirim ulang aktivasi ${u.name}`} title="Kirim ulang aktivasi" onClick={() => resendMutation.mutate(u)} disabled={resendMutation.isPending}>
                 <Mail className="size-[18px]" />
               </button>

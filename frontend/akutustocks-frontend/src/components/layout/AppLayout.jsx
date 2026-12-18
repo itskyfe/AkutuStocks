@@ -1,8 +1,10 @@
+
 import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { WarehouseProvider } from "@/app/providers/WarehouseContext";
 import AppSidebar from "./AppSidebar";
 import AppHeader from "./AppHeader";
+import AIChatPage from "@/features/ai/AIChatPage";
 
 export default function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,6 +23,9 @@ export default function AppLayout() {
           </main>
         </div>
       </div>
+
+      {/* Popup Asisten AI tersedia di seluruh halaman aplikasi */}
+      <AIChatPage />
     </WarehouseProvider>
   );
 }

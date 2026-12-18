@@ -18,7 +18,10 @@ export async function listUsers({ page = 1, limit = 10, search = "", role = "all
       (u) =>
         !u.deleted_at &&
         (role === "all" || u.role === role) &&
-        (status === "all" || (status === "active" ? u.is_active : !u.is_active)) &&
+        (status === "all" ||
+          (status === "active" && u.is_active) ||
+          (status === "pending" && !u.is_active && !u.password_set) ||
+          (status === "inactive" && !u.is_active && u.password_set)) &&
         (!q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q))
     );
     const total = rows.length;
@@ -55,6 +58,7 @@ export async function createUser(payload) {
   if (USE_MOCK) {
     if (usersDb.some((u) => u.email === payload.email.toLowerCase() && !u.deleted_at))
       return mockFail(409, "EMAIL_EXISTS", "Email sudah dipakai akun lain.", [{ field: "email", message: "Email sudah dipakai akun lain." }]);
+
     const user = {
       id: `u-${Date.now()}`,
       ...payload,
@@ -64,10 +68,23 @@ export async function createUser(payload) {
       activation_expires_at: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
       deleted_at: null,
     };
+
     usersDb.push(user);
-    return (await mockOk(user, { message: "Akun dibuat" })).data;
+
+    return {
+      user: (await mockOk(user, { message: "Akun dibuat" })).data,
+      emailSent: true,
+      activationUrl: null,
+    };
   }
-  return (await api.post("/users", payload)).data.data;
+
+  const response = await api.post("/users", payload);
+
+  return {
+    user: response.data.data,
+    emailSent: response.data.email_sent,
+    activationUrl: response.data.activation_url,
+  };
 }
 
 export async function updateUser(id, payload) {
@@ -94,8 +111,22 @@ export async function resendActivation(id) {
   if (USE_MOCK) {
     const u = usersDb.find((x) => x.id === id);
     if (!u) return mockFail(404, "NOT_FOUND", "Akun tidak ditemukan.");
+
+    const token = `mock-activation-${Date.now()}`;
     u.activation_expires_at = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
-    return (await mockOk(null)).data;
+
+    return {
+      emailSent: true,
+      activationUrl: null,
+      activationExpiresAt: u.activation_expires_at,
+    };
   }
-  return (await api.post(`/users/${id}/resend-activation`)).data.data;
+
+  const response = await api.post(`/users/${id}/resend-activation`);
+
+  return {
+    emailSent: response.data.email_sent,
+    activationUrl: response.data.activation_url,
+    activationExpiresAt: response.data.activation_expires_at,
+  };
 }

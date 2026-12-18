@@ -20,11 +20,11 @@ export function RoleBadge({ role }) {
   );
 }
 
-/** Status akun diturunkan dari kolom ERD: deleted_at, is_active, activation_expires_at. */
 export function accountStatus(u) {
   if (u.deleted_at) return { key: "INACTIVE", label: "Dinonaktifkan", tone: "neutral" };
+  if (u.pending_activation) return { key: "PENDING", label: "Menunggu Aktivasi", tone: "warning" };
   if (u.is_active) return { key: "ACTIVE", label: "Aktif", tone: "success" };
-  return { key: "PENDING", label: "Belum Aktif", tone: "warning" };
+  return { key: "INACTIVE", label: "Nonaktif", tone: "neutral" };
 }
 
 export function AccountStatusBadge({ user }) {
@@ -39,7 +39,6 @@ export function initials(name = "") {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((s) => s[0].toUpperCase()).join("") || "?";
 }
 
-/** Sisa waktu tautan aktivasi, mis. "berlaku 23 jam" atau "kedaluwarsa". */
 export function expiryText(iso) {
   if (!iso) return "";
   const ms = new Date(iso).getTime() - Date.now();
