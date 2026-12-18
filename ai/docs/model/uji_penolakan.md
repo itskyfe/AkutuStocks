@@ -1,6 +1,6 @@
 # Uji penolakan pertanyaan di luar konteks
 
-Sumber pengujian: lokal (dalam proses). Ambang intent mengikuti `INTENT_THRESHOLD` aktif. Hasil: **10 dari 10** pertanyaan ditolak dengan benar.
+Sumber pengujian: https://akutustocks-ai.vercel.app. Ambang intent mengikuti `INTENT_THRESHOLD` aktif. Hasil: **10 dari 10** pertanyaan ditolak dengan benar.
 
 | No | Pertanyaan | Kategori | Intent | Hasil |
 |---|---|---|---|---|
