@@ -1,0 +1,29 @@
+# Rahasia (jangan pernah di-commit; yang boleh hanya .env.example)
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editor dan OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Arsip lokal
+arsip/
+
+# Dashboard Streamlit (rahasia)
+.streamlit/secrets.toml

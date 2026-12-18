@@ -1,0 +1,13 @@
+{
+  "name": "akutustocks-monorepo",
+  "private": true,
+  "description": "Monorepo AkutuStocks (Asah 2026, tim A26-CS047): frontend, backend, layanan AI, dan analisis data. Folder frontend dan backend punya package.json sendiri; berkas ini hanya pembantu menjalankan.",
+  "scripts": {
+    "install:backend": "npm --prefix backend install",
+    "install:frontend": "npm --prefix frontend/akutustocks-frontend install",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend/akutustocks-frontend run dev",
+    "build:frontend": "npm --prefix frontend/akutustocks-frontend run build"
+  }
+}
