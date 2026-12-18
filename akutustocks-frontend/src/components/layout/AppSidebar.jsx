@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { AlertTriangle, LogOut, Package, X } from "lucide-react";
+import { LogOut, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navFor } from "@/lib/navigation";
 import { useAuth } from "@/features/auth/AuthContext";
@@ -19,17 +19,9 @@ export default function AppSidebar({ open, onClose }) {
   const [loggingOut, setLoggingOut] = useState(false);
 
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
-  const isSelisihActive =
-    normalizedPath === "/barang/selisih" ||
-    normalizedPath.startsWith("/barang/selisih/") ||
-    normalizedPath === "/selisih" ||
-    normalizedPath.startsWith("/selisih/");
-  const isBarangActive = normalizedPath === "/barang";
-  const isCatalogContext =
-    isBarangActive ||
-    isSelisihActive ||
-    CATALOG_PATHS.some((p) => normalizedPath === p || normalizedPath.startsWith(`${p}/`));
-  const canSeeCatalogSubs = user?.role === "spv" || user?.role === "owner";
+  const isCatalogContext = CATALOG_PATHS.some(
+    (p) => normalizedPath === p || normalizedPath.startsWith(`${p}/`)
+  );
 
   const handleCloseConfirm = () => {
     if (loggingOut) return;
@@ -119,44 +111,6 @@ export default function AppSidebar({ open, onClose }) {
                       </span>
                     )}
                   </NavLink>
-
-                  {isBarangMenu && canSeeCatalogSubs && isCatalogContext && (
-                    <ul
-                      className="mt-1.5 ml-5 space-y-1 border-l-2 border-primary/25 pl-3"
-                      aria-label="Sub-menu Manajemen Data Barang"
-                    >
-                      <li>
-                        <NavLink
-                          to="/barang"
-                          onClick={onClose}
-                          className={cn(
-                            "flex h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-medium transition-colors",
-                            isBarangActive
-                              ? "bg-primary font-semibold text-white shadow-card"
-                              : "text-ink-muted hover:bg-canvas hover:text-ink"
-                          )}
-                        >
-                          <Package className="size-4 shrink-0" aria-hidden="true" />
-                          <span>Data Barang</span>
-                        </NavLink>
-                      </li>
-                      <li>
-                        <NavLink
-                          to="/barang/selisih"
-                          onClick={onClose}
-                          className={cn(
-                            "flex h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-medium transition-colors",
-                            isSelisihActive
-                              ? "bg-primary font-semibold text-white shadow-card"
-                              : "text-ink-muted hover:bg-canvas hover:text-ink"
-                          )}
-                        >
-                          <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />
-                          <span>Monitoring Selisih</span>
-                        </NavLink>
-                      </li>
-                    </ul>
-                  )}
                 </li>
               );
             })}
