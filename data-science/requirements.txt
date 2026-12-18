@@ -1,5 +1,7 @@
+# Dashboard Streamlit (dashboard/app.py)
 streamlit
 pandas
 plotly
 requests
 psycopg2-binary
+# Catatan: notebook di notebooks/ dijalankan di Google Colab, library-nya sudah tersedia di sana.
