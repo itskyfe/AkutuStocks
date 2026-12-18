@@ -1,3 +1,4 @@
+
 const pool = require('../config/db');
 
 const TIME_ZONE = 'Asia/Jakarta';
@@ -26,12 +27,12 @@ function getSimilarity(question, candidate) {
   return words.filter((word) => q.includes(word)).length / words.length;
 }
 
-async function resolveEntities(question) {
+async function resolveEntities(question, includeDeleted = false) {
   const [productsResult, warehousesResult] = await Promise.all([
     pool.query(
       `SELECT code, name, category
        FROM products
-       WHERE deleted_at IS NULL`
+       ${includeDeleted ? '' : 'WHERE deleted_at IS NULL'}`
     ),
     pool.query(`SELECT code, name FROM warehouses`),
   ]);
@@ -162,7 +163,8 @@ async function getStockData(entities, question) {
   return result.rows;
 }
 
-async function getDiscrepancyData(entities, user) {
+
+async function getDiscrepancyData(entities, user, question) {
   const { products, warehouses } = entities;
   const conditions = [];
   const values = [];
@@ -179,7 +181,16 @@ async function getDiscrepancyData(entities, user) {
 
   applyUserScope(conditions, values, user, 'sc.user_id');
 
-  if (!products.length && !warehouses.length) {
+  const normalizedQuestion = normalize(question);
+
+  const asksUnfinished =
+    normalizedQuestion.includes('belum selesai') ||
+    normalizedQuestion.includes('belum ditindaklanjuti') ||
+    normalizedQuestion.includes('belum selesai ditindaklanjuti') ||
+    normalizedQuestion.includes('menunggu validasi') ||
+    normalizedQuestion.includes('belum divalidasi');
+
+  if (asksUnfinished || (!products.length && !warehouses.length)) {
     conditions.push(`scd.status <> 'selesai'`);
   }
 
@@ -188,8 +199,9 @@ async function getDiscrepancyData(entities, user) {
        p.name AS barang,
        w.name AS gudang,
        sc.qty_system AS stok_tercatat,
-       COALESCE(scd.qty_recount, sc.qty_physical) AS stok_fisik,
-       COALESCE(scd.qty_recount, sc.qty_physical) - sc.qty_system AS selisih,
+       sc.qty_physical AS stok_fisik,
+       sc.qty_physical - sc.qty_system AS selisih,
+       scd.qty_recount AS hasil_hitung_ulang,
        CASE scd.status
          WHEN 'belum_dicek' THEN 'Belum dicek'
          WHEN 'sedang_dicek_ulang' THEN 'Sedang dicek ulang'
@@ -212,6 +224,7 @@ async function getDiscrepancyData(entities, user) {
 
   return result.rows;
 }
+
 
 async function getActivityData(entities, question, user) {
   const { products, warehouses } = entities;
@@ -335,13 +348,16 @@ async function getAIData(intent, question, user) {
     return [];
   }
 
-  const entities = await resolveEntities(question);
+  const entities = await resolveEntities(
+    question,
+    intent === 'status_selisih'
+  );
 
   switch (intent) {
     case 'cek_stok':
       return getStockData(entities, question);
     case 'status_selisih':
-      return getDiscrepancyData(entities, user);
+      return getDiscrepancyData(entities, user, question);
     case 'riwayat_aktivitas':
       return getActivityData(entities, question, user);
     default:

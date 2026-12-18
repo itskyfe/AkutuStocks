@@ -27,7 +27,7 @@ const createUser = async (req, res, next) => {
   try {
     const { name, email, role } = req.body;
 
-    const user = await userService.createUser({
+    const result = await userService.createUser({
       name,
       email,
       role,
@@ -35,8 +35,31 @@ const createUser = async (req, res, next) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Akun berhasil dibuat. Tautan aktivasi dikirim ke email pengguna.',
-      data: user,
+      message: result.emailSent
+        ? 'Akun berhasil dibuat. Tautan aktivasi telah dikirim ke email pengguna.'
+        : 'Akun berhasil dibuat, tetapi email gagal dikirim. Bagikan tautan aktivasi secara manual kepada pengguna.',
+      data: result.user,
+      email_sent: result.emailSent,
+      activation_url: result.activationUrl,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const resendActivation = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const result = await userService.resendActivation(id);
+
+    return res.status(200).json({
+      success: true,
+      message: result.emailSent
+        ? 'Tautan aktivasi baru telah dikirim ke email pengguna.'
+        : 'Tautan aktivasi baru siap dibagikan secara manual.',
+      email_sent: result.emailSent,
+      activation_url: result.activationUrl,
+      activation_expires_at: result.activationExpiresAt,
     });
   } catch (error) {
     next(error);
@@ -82,6 +105,7 @@ const deleteUser = async (req, res, next) => {
 module.exports = {
   getUsers,
   createUser,
+  resendActivation,
   updateUser,
   deleteUser,
 };
