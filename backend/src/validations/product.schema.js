@@ -36,6 +36,7 @@ const updateProductSchema = Joi.object({
     'string.empty': 'Kategori produk tidak boleh kosong',
   }),
   image_url: Joi.string().uri().allow(null, '').optional(),
+  remove_image: Joi.boolean().truthy('true').falsy('false').optional(),
   min_stock: Joi.number().integer().min(0),
 })
   .min(1)
