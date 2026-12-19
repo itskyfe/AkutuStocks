@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Boxes, ChevronDown, Search, TrendingUp, TriangleAlert, FileWarning, Package } from "lucide-react";
 import StatCard from "@/components/common/StatCard";
-import StatusBadge from "@/components/common/StatusBadge";
 import StockStatusBadge from "@/components/common/StockStatusBadge";
 import DataTable from "@/components/common/DataTable";
 import Pagination from "@/components/common/Pagination";
@@ -16,10 +15,10 @@ const fmtDate = (iso) => new Intl.DateTimeFormat("id-ID", { day: "2-digit", mont
 
 function Card({ title, right, children, className = "" }) {
   return (
-    <section className={`rounded-card bg-surface p-6 shadow-card ${className}`}>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="font-display text-base font-semibold">{title}</h2>
-        {right}
+    <section className={cn("min-w-0 overflow-hidden rounded-card bg-surface p-4 shadow-card sm:p-6", className)}>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-3">
+        <h2 className="min-w-0 truncate font-display text-base font-semibold">{title}</h2>
+        {right && <div className="shrink-0">{right}</div>}
       </div>
       {children}
     </section>
@@ -84,7 +83,7 @@ export default function DashboardPage() {
         </span>
       ),
     },
-    { key: "warehouse", header: "Gudang", cell: (r) => <span className="text-sm text-ink">{r.warehouse}</span> },
+    { key: "warehouse", header: "Gudang", cell: (r) => <span className="whitespace-nowrap text-sm text-ink">{r.warehouse}</span> },
     {
       key: "checkedAt",
       header: "Tanggal Pengecekan",
@@ -116,8 +115,7 @@ export default function DashboardPage() {
 
   return (
     <>
-
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
         <StatCard
           label="Total Barang"
           value="40"
@@ -162,11 +160,11 @@ export default function DashboardPage() {
         />
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
-        <Card title="Stok per Gudang" right={<span className="rounded-lg bg-canvas px-3 py-1.5 text-xs text-ink-muted">Posisi saat ini</span>}>
-          <div role="img" aria-label="Diagram batang stok per gudang">
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 xl:grid-cols-3">
+        <Card title="Stok per Gudang" right={<span className="rounded-lg bg-canvas px-2.5 py-1 text-xs text-ink-muted sm:px-3 sm:py-1.5">Posisi saat ini</span>}>
+          <div role="img" aria-label="Diagram batang stok per gudang" className="min-w-0">
             <ResponsiveContainer width="100%" height={230}>
-              <BarChart data={STOCK_BY_WAREHOUSE} margin={{ top: 18, right: 8, left: 0, bottom: 0 }}>
+              <BarChart data={STOCK_BY_WAREHOUSE} margin={{ top: 18, right: 8, left: -12, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e4e7ec" />
                 <XAxis dataKey="name" tickLine={false} axisLine={false} fontSize={12} />
                 <YAxis tickLine={false} axisLine={false} fontSize={12} width={38} />
@@ -186,7 +184,7 @@ export default function DashboardPage() {
         <Card
           title="Barang Masuk & Keluar"
           right={
-            <div className="relative w-40 shrink-0">
+            <div className="relative w-36 shrink-0 sm:w-40">
               <label htmlFor="periode-arus" className="sr-only">Periode</label>
               <select
                 id="periode-arus"
@@ -201,13 +199,13 @@ export default function DashboardPage() {
             </div>
           }
         >
-          <p className="mb-2 flex flex-wrap gap-x-4 text-xs text-ink-muted">
+          <p className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
             <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#e8456b]" aria-hidden="true" /> {totalIn} unit masuk</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 border-t-2 border-dashed border-[#4a3df0]" aria-hidden="true" /> {totalOut} unit keluar</span>
           </p>
-          <div role="img" aria-label={`Grafik garis barang masuk ${totalIn} unit dan keluar ${totalOut} unit`}>
+          <div role="img" aria-label={`Grafik garis barang masuk ${totalIn} unit dan keluar ${totalOut} unit`} className="min-w-0">
             <ResponsiveContainer width="100%" height={200}>
-              <LineChart data={flow} margin={{ top: 8, right: 20, left: 0, bottom: 0 }}>
+              <LineChart data={flow} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e4e7ec" />
                 <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} />
                 <YAxis tickLine={false} axisLine={false} fontSize={12} width={38} />
@@ -224,10 +222,10 @@ export default function DashboardPage() {
             {NEAR_MIN.map((p) => {
               const pct = Math.min(100, Math.round((p.qty / p.min) * 100));
               return (
-                <li key={p.name}>
+                <li key={p.name} className="min-w-0">
                   <div className="flex items-baseline justify-between gap-3 text-sm">
-                    <span className="truncate">{p.name}</span>
-                    <span className="shrink-0 text-xs font-semibold tabular-nums text-primary">
+                    <span className="min-w-0 flex-1 truncate">{p.name}</span>
+                    <span className="shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-primary">
                       {p.qty} / {p.min}
                     </span>
                   </div>
@@ -242,14 +240,14 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <section className="mt-5 rounded-card bg-surface p-6 shadow-card">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-xl font-semibold">Barang Perlu Perhatian</h2>
+      <section className="mt-5 min-w-0 overflow-hidden rounded-card bg-surface p-4 shadow-card sm:p-6">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-semibold sm:text-xl">Barang Perlu Perhatian</h2>
             <p className="mt-1 text-sm text-ink-muted">Daftar barang dengan stok menipis atau habis.</p>
           </div>
-          <div className="flex flex-wrap items-end gap-3">
-            <div className="relative w-full shrink-0 sm:w-64">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-end">
+            <div className="relative w-full sm:w-64 sm:shrink-0">
               <label htmlFor="cari-perhatian" className="mb-1 block text-xs font-normal text-ink-muted">
                 Pencarian
               </label>
@@ -263,7 +261,7 @@ export default function DashboardPage() {
               />
             </div>
 
-            <div className="w-44 shrink-0">
+            <div className="w-full sm:w-44 sm:shrink-0">
               <label htmlFor="filter-status-perhatian" className="mb-1 block text-xs font-normal text-ink-muted">
                 Status
               </label>
@@ -284,7 +282,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-line bg-canvas/50">
+        <div className="overflow-x-auto rounded-xl border border-line bg-canvas/50">
           <DataTable
             dense
             caption="Barang yang stoknya menipis atau habis"
