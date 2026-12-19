@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { keepPreviousData, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, ArrowRight, Bell, CalendarClock, CheckCheck, ClipboardCheck, Clock, FileWarning, Info, Mail, RotateCcw, Search, TriangleAlert } from "lucide-react";
-import StatusBadge from "@/components/common/StatusBadge";
 import Pagination from "@/components/common/Pagination";
 import { EmptyState, ErrorState, LoadingState } from "@/components/common/states";
 import Button from "@/components/ui/Button";
@@ -15,7 +14,13 @@ import { getErrorMessage } from "@/services/api/client";
 import { ACTIONABLE, listNotifications, markAllNotificationsRead, markNotificationRead } from "@/services/api/notifications.api";
 
 const PAGE_SIZE = 10;
-const TABS = [["all", "Semua"], ["activity", "Aktivitas Staff"], ["discrepancy", "Selisih Stok"], ["schedule", "Pengingat Pemeriksaan"], ["stock", "Stok Menipis"]];
+const TABS = [
+  ["all", "Semua"],
+  ["activity", "Aktivitas Staff"],
+  ["discrepancy", "Selisih Stok"],
+  ["schedule", "Pengingat Pemeriksaan"],
+  ["stock", "Stok Menipis"],
+];
 
 const TYPE = {
   pengajuan_aktivitas: { tag: "Aktivitas Staff · Validasi Baru", title: "Laporan aktivitas Staff menunggu validasi", Icon: ClipboardCheck, border: "border-l-primary", tagCls: "bg-primary/10 text-primary", iconCls: "bg-primary/10 text-primary" },
@@ -92,8 +97,13 @@ export default function NotificationsPage() {
 
   const kpi = (label, value, unit, caption, Icon, cls) => (
     <section className="rounded-card bg-surface p-5 shadow-card">
-      <div className="flex items-start justify-between"><h2 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{label}</h2><span className={cn("grid size-10 place-items-center rounded-xl", cls)}><Icon className="size-5" aria-hidden="true" /></span></div>
-      <p className="mt-2 font-display text-[32px] font-semibold leading-tight tabular-nums">{value ?? "—"} <span className={cn("text-sm font-semibold", cls.replace(/bg-\S+/g, ""))}>{unit}</span></p>
+      <div className="flex items-start justify-between">
+        <h2 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{label}</h2>
+        <span className={cn("grid size-10 place-items-center rounded-xl", cls)}><Icon className="size-5" aria-hidden="true" /></span>
+      </div>
+      <p className="mt-2 font-display text-[32px] font-semibold leading-tight tabular-nums">
+        {value ?? "—"} <span className={cn("text-sm font-semibold", cls.replace(/bg-\S+/g, ""))}>{unit}</span>
+      </p>
       <p className="mt-1 text-xs text-ink-muted">{caption}</p>
     </section>
   );
@@ -105,51 +115,110 @@ export default function NotificationsPage() {
         {kpi("Belum dibaca", unreadBy.all, "Perlu dicek", "Belum dibuka (butuh dilihat)", Mail, "bg-warning/25 text-warning-ink")}
         {kpi("Perlu tindakan", needAction, "Prioritas", "Memerlukan validasi, pemeriksaan, atau restock", TriangleAlert, "bg-danger/12 text-danger-ink")}
       </div>
-      <p className="mb-5 mt-2 flex items-center gap-2 text-xs text-ink-muted"><Info className="size-3.5" aria-hidden="true" /> Notifikasi belum dibaca tidak otomatis memerlukan tindakan operasional.</p>
+      <p className="mb-5 mt-2 flex items-center gap-2 text-xs text-ink-muted">
+        <Info className="size-3.5" aria-hidden="true" /> Angka pada tiap tab menunjukkan jumlah notifikasi belum dibaca dan tidak otomatis memerlukan tindakan operasional.
+      </p>
 
       <section className="mb-5 rounded-card bg-surface p-5 shadow-card" aria-label="Filter notifikasi">
-        <div role="tablist" aria-label="Kategori notifikasi" className="flex flex-wrap gap-1 border-b border-line pb-3">
-          {TABS.map(([k, label]) => (
-            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setPage(1); }} className={cn("inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold", tab === k ? "bg-primary text-white" : "text-ink-muted hover:bg-canvas hover:text-ink")}>
-              {label}
-              <span className={cn("rounded-full px-2 py-0.5 text-xs", tab === k ? "bg-white/20" : "bg-canvas")}>{k === "all" ? `${unreadBy[k]} belum dibaca` : unreadBy[k]}</span>
-            </button>
-          ))}
+        <div
+          role="tablist"
+          aria-label="Kategori notifikasi"
+          className="flex flex-nowrap items-center gap-1.5 overflow-x-auto border-b border-line pb-3"
+        >
+          {TABS.map(([k, label]) => {
+            const count = unreadBy[k] ?? 0;
+            const active = tab === k;
+            return (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`${label}, ${count} belum dibaca`}
+                title={`${label}: ${count} belum dibaca`}
+                onClick={() => { setTab(k); setPage(1); }}
+                className={cn(
+                  "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors",
+                  active ? "bg-primary text-white" : "text-ink-muted hover:bg-canvas hover:text-ink"
+                )}
+              >
+                <span>{label}</span>
+                <span
+                  className={cn(
+                    "rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums",
+                    active ? "bg-white/20 text-white" : "bg-canvas text-ink-muted"
+                  )}
+                >
+                  {count} belum dibaca
+                </span>
+              </button>
+            );
+          })}
         </div>
+
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <div className="relative min-w-60 flex-1">
             <label htmlFor="cari-notif" className="sr-only">Cari berdasarkan isi pesan</label>
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
-            <input id="cari-notif" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Cari berdasarkan isi pesan, nama barang, atau staff…" className="h-11 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm" />
+            <input
+              id="cari-notif"
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setPage(1); }}
+              placeholder="Cari berdasarkan isi pesan, nama barang, atau staff…"
+              className="h-11 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm"
+            />
           </div>
           <Select label="Waktu" hideLabel value={when} onChange={f(setWhen)} options={[{ value: "all", label: "Waktu: Semua waktu" }, { value: "today", label: "Hari ini" }, { value: "7d", label: "7 hari terakhir" }, { value: "30d", label: "30 hari terakhir" }]} className="w-48" selectClassName="bg-canvas" />
           <Select label="Status" hideLabel value={readFilter} onChange={f(setReadFilter)} options={[{ value: "all", label: "Status: Semua" }, { value: "unread", label: "Belum dibaca" }, { value: "read", label: "Sudah dibaca" }]} className="w-44" selectClassName="bg-canvas" />
-          <Button variant="secondary" onClick={reset} disabled={!hasFilter}><RotateCcw className="size-4" aria-hidden="true" /> Reset Filter</Button>
+          <Button variant="secondary" onClick={reset} disabled={!hasFilter}>
+            <RotateCcw className="size-4" aria-hidden="true" /> Reset Filter
+          </Button>
         </div>
       </section>
 
-      {list.isLoading ? <LoadingState label="Memuat notifikasi…" /> : list.isError ? (
-        <div className="rounded-card bg-surface shadow-card"><ErrorState message={getErrorMessage(list.error)} onRetry={list.refetch} /></div>
+      {list.isLoading ? (
+        <LoadingState label="Memuat notifikasi…" />
+      ) : list.isError ? (
+        <div className="rounded-card bg-surface shadow-card">
+          <ErrorState message={getErrorMessage(list.error)} onRetry={list.refetch} />
+        </div>
       ) : rows.length === 0 ? (
-        <div className="rounded-card bg-surface shadow-card"><EmptyState title="Tidak ada notifikasi yang cocok" description="Ubah kategori atau filter. Pemberitahuan baru akan muncul di sini." /></div>
+        <div className="rounded-card bg-surface shadow-card">
+          <EmptyState title="Tidak ada notifikasi yang cocok" description="Ubah kategori atau filter. Pemberitahuan baru akan muncul di sini." />
+        </div>
       ) : (
         <div className="space-y-6">
           {groups.map((g) => (
             <section key={g.label} aria-label={g.label}>
-              <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">{g.label}{g.items.some((n) => !n.is_read) && <span className="inline-flex items-center gap-1 text-primary"><span className="size-1.5 rounded-full bg-primary" aria-hidden="true" /> {g.items.filter((n) => !n.is_read).length} baru</span>}</h2>
+              <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                {g.label}
+                {g.items.some((n) => !n.is_read) && (
+                  <span className="inline-flex items-center gap-1 text-primary">
+                    <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                    {g.items.filter((n) => !n.is_read).length} belum dibaca
+                  </span>
+                )}
+              </h2>
               <ul className="space-y-3">
                 {g.items.map((n) => {
-                  const t = TYPE[n.type] ?? { tag: 'Notifikasi', title: 'Informasi', Icon: Info, border: 'border-l-line', tagCls: 'bg-canvas text-ink-muted', iconCls: 'bg-canvas text-ink-muted' };
+                  const t = TYPE[n.type] ?? { tag: "Notifikasi", title: "Informasi", Icon: Info, border: "border-l-line", tagCls: "bg-canvas text-ink-muted", iconCls: "bg-canvas text-ink-muted" };
                   const act = action(n.type, user.role);
                   const must = !n.is_read && ACTIONABLE.includes(n.type);
                   return (
                     <li key={n.id} className={cn("rounded-card border-l-4 bg-surface p-5 shadow-card", t.border, n.is_read && "opacity-80")}>
                       <div className="flex items-start gap-4">
-                        <span aria-hidden="true" className={cn("grid size-11 shrink-0 place-items-center rounded-xl", t.iconCls)}><t.Icon className="size-5" /></span>
+                        <span aria-hidden="true" className={cn("grid size-11 shrink-0 place-items-center rounded-xl", t.iconCls)}>
+                          <t.Icon className="size-5" />
+                        </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="flex items-center gap-2"><span className={cn("rounded px-2 py-0.5 text-[11px] font-semibold", t.tagCls)}>{t.tag}</span>{!n.is_read && <span className="size-2 rounded-full bg-primary" role="img" aria-label="Belum dibaca" />}</p>
-                            <p className="flex items-center gap-1.5 text-xs text-ink-muted"><Clock className="size-3.5" aria-hidden="true" /> {timeAgo(n.created_at)} · {fmtClock(n.created_at)}</p>
+                            <p className="flex items-center gap-2">
+                              <span className={cn("rounded px-2 py-0.5 text-[11px] font-semibold", t.tagCls)}>{t.tag}</span>
+                              {!n.is_read && <span className="size-2 rounded-full bg-primary" role="img" aria-label="Belum dibaca" />}
+                            </p>
+                            <p className="flex items-center gap-1.5 text-xs text-ink-muted">
+                              <Clock className="size-3.5" aria-hidden="true" /> {timeAgo(n.created_at)} · {fmtClock(n.created_at)}
+                            </p>
                           </div>
                           <h3 className={cn("mt-1.5 font-display text-base", n.is_read ? "font-medium" : "font-semibold")}>{t.title}</h3>
                           <p className="mt-0.5 text-sm text-ink-muted">{n.message}</p>
@@ -157,7 +226,11 @@ export default function NotificationsPage() {
                             <div className="flex flex-wrap items-center gap-2 text-xs">
                               {must && <span className="rounded bg-warning/18 px-2 py-0.5 font-semibold text-warning-ink">Perlu Tindakan</span>}
                               {n.ref_id && <span title={String(n.ref_id)} className="max-w-40 truncate rounded bg-canvas px-2 py-0.5 text-ink-muted">Ref: {String(n.ref_id).toUpperCase()}</span>}
-                              {!n.is_read && <button type="button" onClick={() => readOne.mutate(n.id)} className="font-semibold text-primary hover:underline">Tandai dibaca</button>}
+                              {!n.is_read && (
+                                <button type="button" onClick={() => readOne.mutate(n.id)} className="font-semibold text-primary hover:underline">
+                                  Tandai dibaca
+                                </button>
+                              )}
                             </div>
                             {act && (
                               <Link to={act.to} onClick={() => !n.is_read && readOne.mutate(n.id)} className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-dark">
@@ -178,10 +251,17 @@ export default function NotificationsPage() {
 
       <p className="mt-6 flex items-start gap-3 rounded-card border border-info/30 bg-info/8 p-4 text-sm">
         <Info className="mt-0.5 size-4 shrink-0 text-info-ink" aria-hidden="true" />
-        <span><b>Ketentuan notifikasi:</b> membaca atau menandai notifikasi tidak mengubah data stok maupun menghapus riwayat aktivitas. Tindak lanjut dilakukan lewat menu terkait (validasi aktivitas, monitoring selisih, atau data barang).</span>
+        <span>
+          <b>Ketentuan notifikasi:</b> membaca atau menandai notifikasi tidak mengubah data stok maupun menghapus riwayat aktivitas. Tindak lanjut dilakukan lewat menu terkait (validasi aktivitas, monitoring selisih, atau data barang).
+        </span>
       </p>
       <div className="mt-5 rounded-card bg-surface p-4 shadow-card">
-        <Pagination page={meta?.page ?? 1} pageCount={meta?.totalPages ?? 1} onChange={(p) => setPage(Math.min(Math.max(1, p), meta?.totalPages ?? 1))} summary={`Menampilkan ${meta?.total ? (meta.page - 1) * meta.limit + 1 : 0} - ${meta ? Math.min(meta.page * meta.limit, meta.total) : 0} dari ${meta?.total ?? 0} notifikasi`} />
+        <Pagination
+          page={meta?.page ?? 1}
+          pageCount={meta?.totalPages ?? 1}
+          onChange={(p) => setPage(Math.min(Math.max(1, p), meta?.totalPages ?? 1))}
+          summary={`Menampilkan ${meta?.total ? (meta.page - 1) * meta.limit + 1 : 0} - ${meta ? Math.min(meta.page * meta.limit, meta.total) : 0} dari ${meta?.total ?? 0} notifikasi`}
+        />
       </div>
     </>
   );
