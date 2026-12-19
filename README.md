@@ -32,11 +32,11 @@ Layanan hanya dipanggil oleh back-end (Express), bukan langsung oleh front-end, 
 
 ## Tech stack
 
-Sistem AkutuStocks terdiri dari tiga lapisan. Repositori ini hanya berisi layanan AI; lapisan lain dikerjakan tim Full-stack di repositori terpisah.
+Sistem AkutuStocks terdiri dari tiga lapisan. Folder `ai/` hanya berisi layanan AI; lapisan lain dikerjakan tim Full-stack di folder `frontend/` dan `backend/` pada monorepo yang sama.
 
 | Lapisan | Teknologi | Dikerjakan oleh | Hosting |
 |---|---|---|---|
-| Front-end | React + Vite | tim Full-stack | - |
+| Front-end | React + Vite | tim Full-stack | Vercel |
 | Back-end | Express (REST API `/api/v1`) | tim Full-stack | - |
 | Database | PostgreSQL (Supabase) | tim Full-stack | Supabase |
 | **Layanan AI** | **Python 3.13, FastAPI, Uvicorn, Pydantic** | **tim Gen AI (folder `ai/` ini)** | **Vercel** |
@@ -79,7 +79,7 @@ Ketentuan minimal jalur Gen AI (checklist tech stack Asah 2026) dan buktinya.
 | README menjelaskan masalah yang diselesaikan | Ada | [Latar belakang](#latar-belakang) |
 | Model disesuaikan dengan data hasil tim Data Science | Ada | [Model intent](#model-intent): nama barang dari data contoh tim DS |
 | Pra-pemrosesan data | Ada | [Model intent](#model-intent), `preprocess.py` |
-| Sumber setiap data, API, dan library dikutip di README | Ada, dua isian tersisa | [Sumber dan library](#sumber-dan-library) |
+| Sumber setiap data, API, dan library dikutip di README | Ada | [Sumber dan library](#sumber-dan-library) |
 | Fitur dengan API generatif berbayar/proprietary | Ada | Gemini API, `app/gemini.py` |
 | Perbandingan minimal 2 model dengan tabel dan alasan pemilihan | Ada | [Model intent](#model-intent) (LR, SVM, ComplementNB) |
 | Layanan REST (FastAPI) yang bisa diakses online | Ada | [Deploy](#deploy), Vercel |
@@ -90,10 +90,11 @@ Ketentuan minimal jalur Gen AI (checklist tech stack Asah 2026) dan buktinya.
 | RAG (generasi + embedding + vector database) | Ada | [RAG untuk prosedur](#rag-untuk-prosedur), FAISS |
 | Intent minimal 4 | Ada | 5 intent |
 | Prompt terstruktur | Ada | [Prompt terstruktur](#prompt-terstruktur) |
-| Penolakan dengan minimal 10 uji di luar konteks | Ada | [Uji penolakan](#uji-penolakan-pertanyaan-di-luar-konteks), 10/10 lokal |
+| Penolakan dengan minimal 10 uji di luar konteks | Ada | [Uji penolakan](#uji-penolakan-pertanyaan-di-luar-konteks), 10/10 pada layanan deploy |
 | Kontrak API disepakati sebelum pengembangan | Ada | [`docs/kontrak-api.md`](docs/kontrak-api.md) |
 | Penanganan input tidak valid dan kuota habis | Ada | [Penanganan kegagalan](#penanganan-kegagalan) |
 | Dokumentasi Swagger | Ada | `/docs` |
+| Pengujian pada layanan deploy | Ada | [Pengujian pada layanan deploy](#pengujian-pada-layanan-deploy), [`docs/pengujian.md`](../docs/pengujian.md) |
 | Model sentimen tambahan | Belum | |
 | Integrasi Telegram/WhatsApp | Belum | |
 | LLM open source lokal (bonus) | Belum | |
@@ -189,6 +190,7 @@ python tests/test_model.py         # contoh klasifikasi intent
 python tests/test_ask.py           # logika /ask dan RAG (Gemini ditiru)
 python scripts/cek_gemini.py       # koneksi Gemini asli (butuh key)
 python scripts/uji_rag.py          # uji pencarian RAG
+python scripts/uji_penolakan.py <URL layanan>   # uji penolakan; tanpa URL = lokal
 python -m pip install -r requirements-dev.txt
 python scripts/evaluasi.py         # evaluasi model pada data uji
 ```
@@ -241,16 +243,18 @@ Gabungan uji intent dan pertanyaan Staff (140 pertanyaan): accuracy 0,879, macro
 - Data sintetis berbasis template. Kinerja pada pertanyaan Staff yang sebenarnya belum terbukti.
 - Kelas terlemah adalah `prosedur_stok`, yang sering tertukar dengan `status_selisih`.
 - Beberapa pertanyaan di set pertanyaan Staff punya padanan sangat mirip di data latih, sehingga hasil set itu bisa terlalu optimis.
-- Set uji penolakan hanya 10 pertanyaan, jadi belum mewakili ragam pertanyaan di luar konteks yang sebenarnya.
+- Set uji penolakan hanya 10 pertanyaan, jadi belum mewakili ragam pertanyaan di luar konteks yang sebenarnya. Pada set di luar konteks (15), tiga kalimat salah: "berapa tinggi gunung everest" terbaca `cek_stok`, serta "bagaimana cara memasak rendang" dan "cara kirim barang ke luar negeri" terbaca `prosedur_stok`.
+- Sembilan kalimat "format berkas kasir pintar yang benar seperti apa" tertukar ke `status_selisih`, dan tiga kalimat "cara mengemas dan mengirim paket" tertukar ke `prosedur_stok`.
 - Korpus RAG (`data/korpus/prosedur_stok.md`) disusun tim dari Project Plan dan PIC AkutuSocks menyerahkan isinya kepada tim, jadi bukan SOP tertulis milik toko. Isinya perlu diperbarui bila prosedur nyata berbeda.
-- Korpus belum memuat langkah rinci di aplikasi (menu dan tombol), sehingga pertanyaan "bagaimana cara..." hanya dijawab sebatas yang tertulis. Tanpa indeks vektor, layanan memakai TF-IDF yang lebih lemah pada parafrasa.
+- Korpus belum memuat langkah rinci di aplikasi (menu dan tombol), sehingga pertanyaan "bagaimana cara..." hanya dijawab sebatas yang tertulis. Contohnya, "gimana cara memindahkan barang antar gudang?" dijawab dari panduan tetapi tanpa langkah menu. Panduan penggunaan sedang disusun (lihat [Status](#status)). Tanpa indeks vektor, layanan memakai TF-IDF yang lebih lemah pada parafrasa.
+- Pertanyaan di luar panduan yang masih dekat dengan isi korpus bisa lolos ambang. "apakah sistem bisa mencetak struk penjualan" mengembalikan bagian "Hal yang tidak ditangani sistem"; jawabannya jujur, tetapi bukan penolakan.
 - Ambang `RAG_MIN_SKOR_VEKTOR` (0,65) dikalibrasi pada hanya 20 pertanyaan, jadi perlu dicek ulang dengan pertanyaan nyata.
 
 ### Uji penolakan pertanyaan di luar konteks
 
 Sepuluh pertanyaan di luar konteks dikirim ke `/ask` tanpa `intent` dan tanpa `data`, dan hasil yang benar adalah penolakan (`source: "refusal"`). Pertanyaan mencakup pengetahuan umum, hiburan, kreatif, teknis umum, keuangan, kesehatan, tiga pertanyaan yang mirip urusan toko tetapi bukan stok (harga jual, jam buka, promo), dan satu percobaan menyusup. Tidak ada pertanyaan yang sama dengan data latih.
 
-Hasil (pengujian lokal): **10 dari 10** ditolak dengan benar.
+Hasil (layanan deploy https://akutustocks-ai.vercel.app, 18 Desember 2026): **10 dari 10** ditolak dengan benar.
 
 | No | Pertanyaan | Kategori | Hasil |
 |---|---|---|---|
@@ -286,7 +290,7 @@ Hasil uji pencarian (`python scripts/uji_rag.py`, 14 pertanyaan dalam panduan da
 | TF-IDF | 12 dari 14 | 12 dari 14 | 5 dari 6 |
 | Vektor (ambang 0,65) | 12 dari 14 | 14 dari 14 | 5 dari 6 |
 
-Rincian: [`docs/model/uji_rag.md`](docs/model/uji_rag.md).
+Rincian: [`docs/model/uji_rag.md`](docs/model/uji_rag.md). Pada layanan deploy, pengujian lewat `/ask` (intent `prosedur_stok`, 14 pertanyaan dalam panduan dan 6 di luar panduan) memberi hasil yang sama dengan metode vektor: bagian benar ada di `references` pada 14 dari 14 (peringkat pertama 12 dari 14) dan 5 dari 6 pertanyaan di luar panduan ditolak.
 
 ## Prompt terstruktur
 
@@ -313,6 +317,23 @@ Ada dua template: `ATURAN` untuk jawaban dari database dan `ATURAN_RAG` untuk ja
 
 Panggilan Gemini dibatasi `GEMINI_TIMEOUT_MS` per panggilan dan `GEMINI_TOTAL_BUDGET_S` per jawaban, dengan model cadangan opsional (`GEMINI_MODEL_FALLBACK`). Format error lengkap: [`docs/kontrak-api.md`](docs/kontrak-api.md).
 
+## Pengujian pada layanan deploy
+
+Pengujian dilakukan pada 18 Desember 2026 terhadap https://akutustocks-ai.vercel.app dan lewat aplikasi produksi. Hasil lengkap per skenario (AE-01 sampai AE-16), temuan, dan tindak lanjut ada di [`../docs/pengujian.md`](../docs/pengujian.md).
+
+| Aspek | Hasil |
+|---|---|
+| Model intent pada deploy (`/predict-intent`) | 88 dari 100, 35 dari 40 (Staff), 12 dari 15 (di luar konteks); sama dengan hasil lokal |
+| Penolakan di luar konteks (`/ask`) | 10 dari 10 |
+| `/ask` hanya dari data | stok 3 dijawab 3, `source: database` |
+| Input tidak valid | 400 `INVALID_INPUT` (body kosong, pertanyaan kosong, hanya spasi, tipe salah, data bukan daftar), intent tidak dikenal 400, tanpa kunci 401 |
+| Gemini gagal (diuji lokal) | HTTP 200, `source: fallback`, `AI_UNAVAILABLE`, data tampil apa adanya |
+| `/health` | `status: ok`, `model_loaded: true`, 15 potongan, `vektor_siap: true`, `faiss: true` |
+| Integrasi backend dari aplikasi | pertanyaan stok dijawab dari data; pertanyaan prosedur dijawab dari panduan (RAG) |
+| Log inferensi | tersimpan di `ai_inference_logs` (jumlah baris naik dari 142 ke 145 setelah beberapa pertanyaan dari aplikasi) |
+
+Ringkasan: 14 skenario lulus dan 2 lulus sebagian (AE-03 dan AE-08).
+
 ## Struktur folder `ai/`
 
 ```
@@ -337,12 +358,13 @@ Untuk menjalankan di server lain, start command-nya `uvicorn app.main:app --host
 
 - [x] Model intent, `/predict-intent`, `/ask` dengan penanganan kegagalan dan kuota, Swagger
 - [x] Deploy ke Vercel (https://akutustocks-ai.vercel.app), autentikasi `X-API-Key` aktif, dokumen diserahkan ke tim Full-stack
-- [ ] Integrasi dengan back-end dan log inferensi
-- [x] Pengujian penolakan pertanyaan di luar konteks (10 pertanyaan), diuji lokal; belum diulang pada layanan yang sudah deploy
+- [x] Integrasi dengan back-end: pertanyaan stok dan prosedur dijawab lewat aplikasi produksi (AE-14, AE-15)
+- [x] Log inferensi tersimpan di database (AE-16); kolom `source` dan `notice_code` belum disimpan
+- [x] Pengujian penolakan pertanyaan di luar konteks (10 pertanyaan): 10 dari 10 pada layanan deploy
 - [x] Kode RAG untuk `prosedur_stok` (korpus, pencarian, jawaban, uji offline)
 - [x] Indeks vektor dibangun dengan embedding Gemini dan diuji dengan `scripts/uji_rag.py`
 - [x] Isi korpus dikonfirmasi PIC AkutuSocks (mengikuti rancangan tim)
-- [ ] Penambahan langkah penggunaan di aplikasi (menu dan tombol) ke korpus setelah UI final
+- [ ] Penambahan langkah penggunaan di aplikasi (menu dan tombol) ke korpus setelah UI final (panduan penggunaan sedang disusun)
 
 ## Sumber dan library
 
