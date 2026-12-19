@@ -14,8 +14,9 @@ Proyek capstone **Asah 2026 led by Dicoding**, tim **A26-CS047**. Repositori ini
 6. [Menjalankan secara lokal](#menjalankan-secara-lokal)
 7. [Deploy](#deploy)
 8. [Kesesuaian dengan ketentuan Asah](#kesesuaian-dengan-ketentuan-asah)
-9. [Keamanan dan data](#keamanan-dan-data)
-10. [Tim](#tim)
+9. [Pengujian](#pengujian)
+10. [Keamanan dan data](#keamanan-dan-data)
+11. [Tim](#tim)
 
 ## Masalah yang diselesaikan
 
@@ -70,7 +71,7 @@ Pengguna -> Frontend (React + Vite)
               2. Backend mengambil data intent      |
               3. POST /ask -> jawaban Gemini        |
                  dari data tersebut (prosedur       |
-                 lewat RAG)                  Dashboard Streamlit (data-science/dashboard)
+                 lewat RAG)                  Dashboard Streamlit (data-science/App.py)
 
 Dataset dan analisis (data-science/) -> data uji untuk database, dataset intent untuk layanan AI
 ```
@@ -116,9 +117,16 @@ Langkah rinci tiap bagian ada di README masing-masing.
 | Bagian              | Platform                                      | Pengaturan                                      |
 | ------------------- | --------------------------------------------- | ----------------------------------------------- |
 | Layanan AI          | Vercel                                        | Root Directory: `ai`                            |
-| Frontend            | Vercel `[konfirmasi tim Full-Stack]`          | Root Directory: `frontend/akutustocks-frontend` |
-| Backend             | `[ISI: platform dan URL oleh tim Full-Stack]` |                                                 |
-| Dashboard Streamlit | `[ISI: URL dashboard Streamlit]`              | Main file path: `data-science/App.py`           |
+| Frontend            | Vercel                                        | Root Directory: `frontend/akutustocks-frontend` |
+| Backend             | Vercel                                        |                                                 |
+| Dashboard Streamlit | Streamlit Community Cloud                     | Main file path: `data-science/App.py`           |
+
+Tautan produksi:
+
+- Aplikasi web: https://akutustocks.vercel.app/
+- Backend API: https://akutustocks-backend.vercel.app/ (base URL `/api/v1`)
+- Layanan AI: https://akutustocks-ai.vercel.app/ (Swagger di `/docs`)
+- Dashboard Streamlit: https://akutusocks-dashboard.streamlit.app/
 
 ## Kesesuaian dengan ketentuan Asah
 
@@ -128,15 +136,26 @@ Pemenuhan ketentuan minimal (Main Quest) dan opsional (Side Quest) dari checklis
 | ------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Gen AI       | Main Quest terpenuhi; Side Quest terpenuhi kecuali model sentimen, integrasi Telegram/WhatsApp, dan LLM lokal | [`ai/README.md`](ai/README.md#kesesuaian-dengan-ketentuan-asah)                     |
 | Data Science | Main Quest dan Side Quest dasbor serta penyediaan data terpenuhi; model prediksi belum dikerjakan             | [`data-science/README.md`](data-science/README.md#kesesuaian-dengan-ketentuan-asah) |
-| Full-Stack   | `[ISI oleh tim Full-Stack: tautkan tabel kesesuaian pada README frontend/backend]`                            | [`backend/README.md`](backend/README.md)                                            |
+| Full-Stack   | Main Quest terpenuhi kecuali panduan penggunaan yang jelas (sebagian: empty state sudah ada, guidebook per peran disusun terpisah); Side Quest terpenuhi kecuali integrasi dasbor Streamlit dan deploy gratis yang berstatus sebagian                                           | [`backend/README.md`](backend/README.md), [`frontend/akutustocks-frontend/README.md`](frontend/akutustocks-frontend/README.md) |
 
 Struktur monorepo mengikuti arahan Capstone Briefing: folder frontend dan backend terpisah dengan `package.json` masing-masing, serta skrip pembantu untuk menjalankannya bersama.
+
+## Pengujian
+
+Pengujian dilakukan pada 18 dan 19 Desember 2026 terhadap aplikasi yang sudah deploy, dengan akun demo Owner, SPV, dan Staff. Hasil lengkap, temuan, dan tindak lanjut: [`docs/pengujian.md`](docs/pengujian.md).
+
+| Jalur | Skenario | Lulus | Lulus sebagian | Belum diuji |
+|---|---|---|---|---|
+| Full-Stack | 22 | 19 | 3 | 0 |
+| Gen AI | 16 | 14 | 2 | 0 |
+
+Yang masih terbuka: tata letak ponsel dan pesan galat jaringan perlu dirapikan, dan jumlah kasus selisih di dashboard berbeda dengan halaman Manajemen Data Barang pada peran SPV. Panduan penggunaan (guidebook) sedang dikerjakan. Log inferensi tercatat di `ai_inference_logs` (AE-16), tetapi belum menyimpan sumber jawaban.
 
 ## Keamanan dan data
 
 - Jangan commit `.env`, `.streamlit/secrets.toml`, kunci API, atau kata sandi. Yang boleh hanya `.env.example` dan `secrets.toml.example` berisi placeholder.
 - Seluruh data di repositori adalah **data contoh** yang diolah dari dataset publik, bukan data operasional AkutuSocks.
-- Kunci layanan AI (`SERVICE_API_KEY`) dibagikan lewat saluran pribadi, bukan di repositori atau grup.
+- Kunci layanan AI (`SERVICE_API_KEY`) dibagikan lewat saluran pribadi, bukan di repositori atau grup. Tangkapan layar uji API yang memperlihatkan header `X-API-Key` tidak boleh dimasukkan ke repositori atau laporan; setelah terlanjur terlihat, ganti kunci di Vercel.
 
 ## Tim
 
