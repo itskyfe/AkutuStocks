@@ -27,12 +27,12 @@ function getSimilarity(question, candidate) {
   return words.filter((word) => q.includes(word)).length / words.length;
 }
 
-async function resolveEntities(question, includeDeleted = false) {
+async function resolveEntities(question) {
   const [productsResult, warehousesResult] = await Promise.all([
     pool.query(
       `SELECT code, name, category
        FROM products
-       ${includeDeleted ? '' : 'WHERE deleted_at IS NULL'}`
+       WHERE deleted_at IS NULL`
     ),
     pool.query(`SELECT code, name FROM warehouses`),
   ]);
@@ -166,7 +166,7 @@ async function getStockData(entities, question) {
 
 async function getDiscrepancyData(entities, user, question) {
   const { products, warehouses } = entities;
-  const conditions = [];
+  const conditions = ['p.deleted_at IS NULL'];
   const values = [];
 
   if (products.length) {
@@ -228,7 +228,7 @@ async function getDiscrepancyData(entities, user, question) {
 
 async function getActivityData(entities, question, user) {
   const { products, warehouses } = entities;
-  const conditions = [];
+  const conditions = ['p.deleted_at IS NULL'];
   const values = [];
 
   if (products.length) {
@@ -339,6 +339,22 @@ async function getActivityData(entities, question, user) {
   return result.rows;
 }
 
+async function isDeletedProductMentioned(question) {
+  const result = await pool.query(
+    'SELECT code, name FROM products WHERE deleted_at IS NOT NULL'
+  );
+
+  const normalizedQuestion = normalize(question);
+
+  return result.rows.some((product) => {
+    const code = normalize(product.code);
+    return (
+      (code && normalizedQuestion.includes(code)) ||
+      getSimilarity(question, product.name) >= 0.5
+    );
+  });
+}
+
 async function getAIData(intent, question, user) {
   if (intent === 'prosedur_stok' || intent === 'di_luar_konteks') {
     return [];
@@ -348,10 +364,7 @@ async function getAIData(intent, question, user) {
     return [];
   }
 
-  const entities = await resolveEntities(
-    question,
-    intent === 'status_selisih'
-  );
+  const entities = await resolveEntities(question);
 
   switch (intent) {
     case 'cek_stok':
@@ -368,4 +381,5 @@ async function getAIData(intent, question, user) {
 module.exports = {
   getAIData,
   resolveEntities,
+  isDeletedProductMentioned,
 };

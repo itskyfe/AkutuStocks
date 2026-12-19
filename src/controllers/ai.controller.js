@@ -38,6 +38,38 @@ const askAI = async (req, res, next) => {
       throw error;
     }
 
+    // Mencegah produk terhapus muncul kembali dalam jawaban chatbot.
+    const deletedProductMentioned =
+      await aiDataService.isDeletedProductMentioned(question);
+
+    if (deletedProductMentioned) {
+      const answer =
+        'Produk yang dimaksud sudah tidak tersedia dalam data inventaris aktif. Silakan periksa kembali daftar barang yang tersedia.';
+
+      await saveInferenceLog({
+        userId,
+        question,
+        intent,
+        confidence,
+        answer,
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: 'Pertanyaan AI berhasil diproses',
+        data: {
+          question,
+          intent,
+          confidence,
+          answer,
+          source: 'system',
+          references: [],
+          notice: null,
+          notice_code: null,
+        },
+      });
+    }
+
     // Tahap 2: Mengambil data sesuai intent dan hak akses pengguna.
     const data = await aiDataService.getAIData(
       intent,
