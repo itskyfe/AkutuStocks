@@ -42,13 +42,13 @@ function buildPageItems(current, total) {
 
 function Card({ title, subtitle, right, children, className }) {
   return (
-    <section className={cn("rounded-card bg-surface p-6 shadow-card", className)}>
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div>
+    <section className={cn("min-w-0 overflow-hidden rounded-card bg-surface p-4 shadow-card sm:p-6", className)}>
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap sm:gap-3">
+        <div className="min-w-0 flex-1">
           <h2 className="font-display text-base font-semibold">{title}</h2>
           {subtitle && <p className="mt-0.5 text-xs text-ink-muted">{subtitle}</p>}
         </div>
-        {right}
+        {right && <div className="shrink-0">{right}</div>}
       </div>
       {children}
     </section>
@@ -204,30 +204,34 @@ export default function ReportsPage() {
   );
 
   return (
-    <>
+    <div className="min-w-0">
       <div role="tablist" aria-label="Bagian laporan" className="mb-5 inline-flex gap-1 rounded-lg bg-surface p-1 shadow-card">
         {tabBtn("laporan", "Laporan")}
         {tabBtn("analisis", "Analisis")}
       </div>
 
       {tab === "analisis" ? (
-        <div role="tabpanel" id="panel-analisis" aria-labelledby="tab-analisis"><AnalysisTab /></div>
+        <div role="tabpanel" id="panel-analisis" aria-labelledby="tab-analisis" className="min-w-0"><AnalysisTab /></div>
       ) : (
-        <div role="tabpanel" id="panel-laporan" aria-labelledby="tab-laporan">
-          <section className="mb-5 flex flex-wrap items-center gap-2 rounded-card bg-surface p-4 shadow-card" aria-label="Filter laporan">
-            <div className="relative min-w-56 flex-1">
+        <div role="tabpanel" id="panel-laporan" aria-labelledby="tab-laporan" className="min-w-0">
+          <section className="mb-5 flex min-w-0 flex-col gap-2 rounded-card bg-surface p-4 shadow-card sm:flex-row sm:flex-wrap sm:items-center" aria-label="Filter laporan">
+            <div className="relative min-w-0 flex-1 sm:min-w-56">
               <label htmlFor="cari-laporan" className="sr-only">Cari nama barang atau kode pada tabel</label>
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
               <input id="cari-laporan" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari barang pada tabel…" className="h-11 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm" />
             </div>
-            <Select label="Kategori" hideLabel value={category} onChange={(e) => setCategory(e.target.value)} options={[{ value: "all", label: "Semua kategori" }, ...categories.map((c) => ({ value: c, label: c }))]} className="w-44" selectClassName="bg-canvas" />
-            <Select label="Periode" hideLabel value={days} onChange={(e) => setDays(e.target.value)} options={[{ value: "7", label: "7 hari terakhir" }, { value: "30", label: "30 hari terakhir" }, { value: "90", label: "90 hari terakhir" }]} className="w-44" selectClassName="bg-canvas" />
-            <Button variant="ghost" onClick={refresh} className="text-primary">
-              <RefreshCw className={cn("size-4", (summary.isFetching || products.isFetching) && "animate-spin")} aria-hidden="true" /> Refresh
-            </Button>
-            <Button variant="secondary" onClick={exportCsv} disabled={!attention.length}>
-              <Download className="size-4" aria-hidden="true" /> Unduh CSV
-            </Button>
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+              <Select label="Kategori" hideLabel value={category} onChange={(e) => setCategory(e.target.value)} options={[{ value: "all", label: "Semua kategori" }, ...categories.map((c) => ({ value: c, label: c }))]} className="w-full sm:w-44" selectClassName="bg-canvas" />
+              <Select label="Periode" hideLabel value={days} onChange={(e) => setDays(e.target.value)} options={[{ value: "7", label: "7 hari terakhir" }, { value: "30", label: "30 hari terakhir" }, { value: "90", label: "90 hari terakhir" }]} className="w-full sm:w-44" selectClassName="bg-canvas" />
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="ghost" onClick={refresh} className="text-primary">
+                <RefreshCw className={cn("size-4", (summary.isFetching || products.isFetching) && "animate-spin")} aria-hidden="true" /> Refresh
+              </Button>
+              <Button variant="secondary" onClick={exportCsv} disabled={!attention.length}>
+                <Download className="size-4" aria-hidden="true" /> Unduh CSV
+              </Button>
+            </div>
             {warehouseId !== "all" && <p className="w-full text-[13px] text-ink-muted">Grafik dan ringkasan mengikuti gudang yang dipilih di bagian atas.</p>}
           </section>
 
@@ -237,7 +241,7 @@ export default function ReportsPage() {
             <div className="rounded-card bg-surface shadow-card"><ErrorState message={getErrorMessage(summary.error)} onRetry={summary.refetch} /></div>
           ) : (
             <>
-              <div className="grid gap-5 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
                 <StatCard label="Total Barang" value={d.totals.skus} unit="SKU" caption={`${formatNumber(d.totals.units)} unit`} icon={Package} tone="info" />
                 <StatCard
                   label="Barang Masuk"
@@ -259,11 +263,11 @@ export default function ReportsPage() {
                 />
               </div>
 
-              <div className="mt-5 grid gap-5 lg:grid-cols-5">
-                <Card title="Distribusi Stok per Gudang" subtitle="Posisi stok saat ini" right={<span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{formatNumber(grand)} unit</span>} className="lg:col-span-2">
-                  <div role="img" aria-label="Diagram batang stok per gudang">
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-5">
+                <Card title="Distribusi Stok per Gudang" subtitle="Posisi stok saat ini" right={<span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary tabular-nums">{formatNumber(grand)} unit</span>} className="lg:col-span-2">
+                  <div role="img" aria-label="Diagram batang stok per gudang" className="min-w-0">
                     <ResponsiveContainer width="100%" height={220}>
-                      <BarChart data={d.by_warehouse} margin={{ top: 18, right: 8, left: 0, bottom: 0 }}>
+                      <BarChart data={d.by_warehouse} margin={{ top: 18, right: 8, left: -12, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e4e7ec" />
                         <XAxis dataKey="name" tickLine={false} axisLine={false} fontSize={12} />
                         <YAxis tickLine={false} axisLine={false} fontSize={12} width={38} />
@@ -277,10 +281,10 @@ export default function ReportsPage() {
                   </div>
                   <ul className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
                     {d.by_warehouse.map((w) => (
-                      <li key={w.warehouse_id} className="rounded-lg border border-line p-2">
-                        <p className="text-ink-muted">{w.name}</p>
+                      <li key={w.warehouse_id} className="min-w-0 rounded-lg border border-line p-2">
+                        <p className="truncate text-ink-muted">{w.name}</p>
                         <p className="mt-0.5 text-base font-semibold tabular-nums">{share(w.units)}%</p>
-                        <p className="text-ink-muted">{w.empty_skus} SKU kosong</p>
+                        <p className="truncate text-ink-muted">{w.empty_skus} SKU kosong</p>
                       </li>
                     ))}
                   </ul>
@@ -292,9 +296,9 @@ export default function ReportsPage() {
                     <span className="inline-flex items-center gap-1.5"><span className="w-5 border-t-2 border-dashed border-ink" aria-hidden="true" /> Keluar ({formatNumber(d.totals.out_units)})</span>
                     <span className="font-semibold text-ink">Selisih bersih: {net > 0 ? "+" : ""}{formatNumber(net)} unit</span>
                   </p>
-                  <div role="img" aria-label={`Grafik area barang masuk ${d.totals.in_units} unit dan keluar ${d.totals.out_units} unit`}>
+                  <div role="img" aria-label={`Grafik area barang masuk ${d.totals.in_units} unit dan keluar ${d.totals.out_units} unit`} className="min-w-0">
                     <ResponsiveContainer width="100%" height={250}>
-                      <AreaChart data={d.flow} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
+                      <AreaChart data={d.flow} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                         <defs>
                           <linearGradient id="gIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#29a8e0" stopOpacity={0.35} /><stop offset="100%" stopColor="#29a8e0" stopOpacity={0.02} /></linearGradient>
                         </defs>
@@ -310,20 +314,20 @@ export default function ReportsPage() {
                 </Card>
               </div>
 
-              <div className="mt-5 grid gap-5 lg:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
                 <Card title="Barang Paling Banyak Bergerak" subtitle={`Total mutasi masuk + keluar, ${days} hari terakhir`}>
                   {d.top_moved.length === 0 ? (
                     <p className="py-8 text-center text-sm text-ink-muted">Belum ada mutasi pada periode ini.</p>
                   ) : (
                     <ol className="space-y-4">
                       {d.top_moved.map((p, i) => (
-                        <li key={p.product.code}>
+                        <li key={p.product.code} className="min-w-0">
                           <div className="flex items-baseline justify-between gap-3 text-sm">
-                            <span className="flex min-w-0 items-center gap-2">
+                            <span className="flex min-w-0 flex-1 items-center gap-2">
                               <span className="grid size-5 shrink-0 place-items-center rounded bg-accent text-xs font-bold">{i + 1}</span>
                               <span className="truncate">{p.product.name}</span>
                             </span>
-                            <span className="shrink-0 text-xs font-semibold tabular-nums text-primary">{p.moved_units} unit</span>
+                            <span className="shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-primary">{p.moved_units} unit</span>
                           </div>
                           <div className="mt-1.5 h-2 overflow-hidden rounded-sm bg-line" aria-hidden="true">
                             <div className={i === 0 ? "h-full bg-primary" : "h-full bg-ink-muted/50"} style={{ width: `${Math.round((p.moved_units / maxMoved) * 100)}%` }} />
@@ -348,27 +352,27 @@ export default function ReportsPage() {
                       <div><p className="font-display text-xl font-semibold leading-none">{d.totals.skus}</p><p className="text-xs text-ink-muted">SKU</p></div>
                     </div>
                   </div>
-                  <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
+                  <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-1.5 text-xs sm:grid-cols-2">
                     {donut.map((c, i) => (
-                      <li key={c.category} className="flex items-center gap-2">
+                      <li key={c.category} className="flex min-w-0 items-center gap-2">
                         <span className="size-2.5 shrink-0 rounded-full" style={{ background: DONUT_COLORS[i % DONUT_COLORS.length] }} aria-hidden="true" />
-                        <span className="truncate">{c.category}</span>
-                        <span className="ml-auto shrink-0 tabular-nums text-ink-muted">{donutTotal ? Math.round((c.units / donutTotal) * 1000) / 10 : 0}%</span>
+                        <span className="min-w-0 flex-1 truncate">{c.category}</span>
+                        <span className="shrink-0 tabular-nums text-ink-muted">{donutTotal ? Math.round((c.units / donutTotal) * 1000) / 10 : 0}%</span>
                       </li>
                     ))}
                   </ul>
                 </Card>
 
-                <div className="grid gap-5">
-                  <Card title="Perpindahan Antar Gudang" right={<span className="rounded-full bg-info/12 px-3 py-1 text-xs font-semibold text-info-ink">{d.transfers.reduce((s, t) => s + t.count, 0)} aktivitas</span>}>
+                <div className="grid min-w-0 gap-4 sm:gap-5">
+                  <Card title="Perpindahan Antar Gudang" right={<span className="rounded-full bg-info/12 px-2.5 py-1 text-xs font-semibold text-info-ink tabular-nums">{d.transfers.reduce((s, t) => s + t.count, 0)} aktivitas</span>}>
                     {d.transfers.length === 0 ? (
                       <p className="py-3 text-sm text-ink-muted">Belum ada perpindahan pada periode ini.</p>
                     ) : (
                       <ul className="space-y-2">
                         {d.transfers.slice(0, 4).map((t) => (
-                          <li key={`${t.from.code}-${t.to.code}`} className="flex items-center justify-between gap-3 rounded-lg bg-canvas px-3 py-2 text-sm">
-                            <span className="inline-flex items-center gap-1.5 font-medium">{t.from.code} <ArrowRight className="size-3.5 text-ink-muted" aria-label="ke" /> {t.to.code}</span>
-                            <span className="text-xs text-ink-muted">{t.count} transaksi · {t.units} unit</span>
+                          <li key={`${t.from.code}-${t.to.code}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-canvas px-3 py-2 text-xs sm:text-sm">
+                            <span className="inline-flex shrink-0 items-center gap-1.5 font-medium">{t.from.code} <ArrowRight className="size-3.5 text-ink-muted" aria-label="ke" /> {t.to.code}</span>
+                            <span className="tabular-nums text-ink-muted">{t.count} transaksi · {t.units} unit</span>
                           </li>
                         ))}
                       </ul>
@@ -380,14 +384,14 @@ export default function ReportsPage() {
                       <>
                         <dl className="grid grid-cols-3 gap-2 text-center">
                           {[["matched", MATCH_STATUS.MATCHED.label, "bg-success/12 text-success-ink"], ["different", MATCH_STATUS.DIFFERENT.label, "bg-warning/18 text-warning-ink"], ["not_found", MATCH_STATUS.UNMATCHED.label, "bg-danger/12 text-danger-ink"]].map(([k, label, cls]) => (
-                            <div key={k} className={cn("rounded-lg px-1 py-2", cls)}>
+                            <div key={k} className={cn("min-w-0 rounded-lg px-1 py-2", cls)}>
                               <dd className="text-xl font-semibold tabular-nums">{d.reconciliation[k]}</dd>
-                              <dt className="text-[11px] font-medium leading-tight">{label}</dt>
+                              <dt className="truncate text-[11px] font-medium leading-tight">{label}</dt>
                             </div>
                           ))}
                         </dl>
                         {d.reconciliation.differences.length > 0 && (
-                          <p className="mt-3 text-xs text-ink-muted">Selisih: {d.reconciliation.differences.map((x) => `${x.name} (${x.diff > 0 ? "+" : ""}${x.diff})`).join(", ")}</p>
+                          <p className="mt-3 break-words text-xs text-ink-muted">Selisih: {d.reconciliation.differences.map((x) => `${x.name} (${x.diff > 0 ? "+" : ""}${x.diff})`).join(", ")}</p>
                         )}
                         <p className="mt-2 text-xs text-ink-muted">Terakhir diaudit: {fmtDate(d.reconciliation.last_audited_at)}</p>
                       </>
@@ -400,9 +404,9 @@ export default function ReportsPage() {
             </>
           )}
 
-          <section className="mt-5 rounded-card bg-surface p-6 shadow-card">
+          <section className="mt-5 min-w-0 overflow-hidden rounded-card bg-surface p-4 shadow-card sm:p-6">
             <div className="mb-5">
-              <h2 className="font-display text-xl font-semibold">Barang Stok Rendah</h2>
+              <h2 className="font-display text-lg font-semibold sm:text-xl">Barang Stok Rendah</h2>
               <p className="mt-1 text-sm text-ink-muted">Barang berstatus Menipis atau Habis yang perlu restock atau pengecekan fisik. Tabel mencakup semua gudang.</p>
             </div>
             {products.isLoading ? (
@@ -411,20 +415,22 @@ export default function ReportsPage() {
               <ErrorState message={getErrorMessage(products.error)} onRetry={products.refetch} />
             ) : (
               <>
-                <DataTable
-                  dense
-                  caption="Barang dengan stok menipis atau habis"
-                  columns={attentionColumns}
-                  rows={pagedAttention}
-                  emptyTitle="Tidak ada barang stok rendah"
-                  emptyDescription="Semua barang di atas batas minimum, atau tidak ada yang cocok dengan pencarian dan filter."
-                />
+                <div className="overflow-x-auto">
+                  <DataTable
+                    dense
+                    caption="Barang dengan stok menipis atau habis"
+                    columns={attentionColumns}
+                    rows={pagedAttention}
+                    emptyTitle="Tidak ada barang stok rendah"
+                    emptyDescription="Semua barang di atas batas minimum, atau tidak ada yang cocok dengan pencarian dan filter."
+                  />
+                </div>
                 {attention.length > 0 && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 pr-16 text-[13px] text-ink-muted sm:pr-20">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[13px] text-ink-muted sm:pr-20">
                     <p>
                       Menampilkan {from} - {to} dari {attention.length} barang
                     </p>
-                    <nav aria-label="Halaman barang stok rendah" className="flex items-center gap-1">
+                    <nav aria-label="Halaman barang stok rendah" className="flex max-w-full flex-wrap items-center gap-1">
                       <button
                         type="button"
                         onClick={() => setPage((p) => Math.max(1, p - 1))}
@@ -473,6 +479,6 @@ export default function ReportsPage() {
           </section>
         </div>
       )}
-    </>
+    </div>
   );
 }

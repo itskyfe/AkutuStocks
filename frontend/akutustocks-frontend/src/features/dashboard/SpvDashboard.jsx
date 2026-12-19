@@ -18,12 +18,13 @@ const signed = (n) => (n > 0 ? `+${n}` : String(n));
 
 function Panel({ title, to, cta, children }) {
   return (
-    <section className="rounded-card bg-surface p-6 shadow-card">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
-          <span className="h-5 w-1 rounded-full bg-primary" aria-hidden="true" /> {title}
+    <section className="min-w-0 overflow-hidden rounded-card bg-surface p-4 shadow-card sm:p-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="flex min-w-0 items-center gap-2 font-display text-base font-semibold sm:text-lg">
+          <span className="h-5 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+          <span className="truncate">{title}</span>
         </h2>
-        <Link to={to} className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
+        <Link to={to} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-primary">
           {cta} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
@@ -46,19 +47,21 @@ export default function SpvDashboard() {
   const hour = new Date().getHours();
 
   return (
-    <>
-      <section className="mb-5 rounded-card bg-surface p-6 shadow-card sm:p-8">
+    <div className="min-w-0">
+      <section className="mb-5 min-w-0 overflow-hidden rounded-card bg-surface p-5 shadow-card sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <span className="rounded-full bg-primary/10 px-3 py-1 text-primary">SUPERVISOR</span>
         </div>
-        <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-primary">
+        <h1 className="mt-3 font-display text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
           {hour < 11 ? "Selamat Pagi" : hour < 15 ? "Selamat Siang" : hour < 18 ? "Selamat Sore" : "Selamat Malam"}, {user.name}
         </h1>
-        <p className="mt-2 max-w-2xl text-ink-muted">Periksa aktivitas Staff, tindak lanjuti selisih stok, dan pantau hasil import Kasir Pintar.</p>
+        <p className="mt-2 max-w-2xl text-sm text-ink-muted sm:text-base">
+          Periksa aktivitas Staff, tindak lanjuti selisih stok, dan pantau hasil import Kasir Pintar.
+        </p>
       </section>
 
       {/* 2 kartu di atas, 2 kartu di bawah */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         <StatCard
           label="Menunggu Validasi"
           value={queue.data?.meta.total ?? "—"}
@@ -110,25 +113,28 @@ export default function SpvDashboard() {
         />
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      <div className="mt-6 grid min-w-0 gap-4 sm:gap-5 lg:grid-cols-2">
         <Panel title="Antrean Validasi" to="/aktivitas-staff" cta="Lihat semua">
           {queue.data?.data.length === 0 ? (
             <EmptyState title="Tidak ada laporan menunggu" description="Semua aktivitas Staff sudah diperiksa." />
           ) : (
             <ul className="divide-y divide-line">
               {(queue.data?.data ?? []).map((c) => (
-                <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                  <div className="min-w-0">
+                <li key={c.id} className="flex items-center justify-between gap-3 py-3">
+                  <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-bold text-primary">{activityCode(c.id)}</span>
                       <ActivityTypeBadge type={c.items[0].activity_type} />
                     </p>
                     <p className="mt-1 truncate text-sm font-medium">{c.items[0].product.name}</p>
-                    <p className="text-xs text-ink-muted">
+                    <p className="truncate text-xs text-ink-muted">
                       {c.user.name} · {fmtDateTime(c.created_at)}
                     </p>
                   </div>
-                  <Link to="/aktivitas-staff" className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-dark">
+                  <Link
+                    to="/aktivitas-staff"
+                    className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-primary px-3.5 text-sm font-semibold text-white hover:bg-primary-dark sm:px-4"
+                  >
                     Tinjau
                   </Link>
                 </li>
@@ -143,14 +149,14 @@ export default function SpvDashboard() {
           ) : (
             <ul className="divide-y divide-line">
               {(open.data?.data ?? []).map((d) => (
-                <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                  <div className="min-w-0">
+                <li key={d.id} className="flex items-center justify-between gap-3 py-3">
+                  <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{d.product.name}</p>
-                    <p className="text-xs text-ink-muted">
+                    <p className="truncate text-xs text-ink-muted">
                       {d.warehouse ? d.warehouse.name : "Total"} · {DISCREPANCY_SOURCE[d.source]} · {timeAgo(d.created_at)}
                     </p>
                   </div>
-                  <b className={d.difference < 0 ? "tabular-nums text-danger-ink" : "tabular-nums text-warning-ink"}>
+                  <b className={`shrink-0 whitespace-nowrap tabular-nums ${d.difference < 0 ? "text-danger-ink" : "text-warning-ink"}`}>
                     {signed(d.difference)} unit
                   </b>
                 </li>
@@ -159,6 +165,6 @@ export default function SpvDashboard() {
           )}
         </Panel>
       </div>
-    </>
+    </div>
   );
 }
